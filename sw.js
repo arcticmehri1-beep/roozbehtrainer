@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fit-trainer-fa-v3';
+const CACHE_NAME = 'fit-trainer-fa-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const ASSETS = [
   './js/animations.js',
   './js/generator.js',
   './js/importer.js',
+  './js/jalali.js',
   './js/app.js'
 ];
 

@@ -1,11 +1,12 @@
-// بانک اطلاعاتی حرکات ورزشی استاندارد باشگاه و خانه (فارسی / انگلیسی)
+// بانک اطلاعاتی جامع حرکات استاندارد باشگاهی (69 حرکت با تصاویر واقعی شروع و اوج حرکت)
 export const MUSCLE_GROUPS = {
   chest: { label: 'سینه', color: '#ff6b6b' },
   back: { label: 'پشت و زیربغل', color: '#38bdf8' },
   legs: { label: 'پا و باسن', color: '#c6ff4a' },
   shoulders: { label: 'سرشانه', color: '#f59e0b' },
   arms: { label: 'بازو', color: '#a78bfa' },
-  core: { label: 'شکم و مرکزی', color: '#34d399' }
+  core: { label: 'شکم و مرکزی', color: '#34d399' },
+  cardio: { label: 'هوازی و HIIT', color: '#f43f5e' }
 };
 
 export const EQUIPMENT_LABELS = {
@@ -17,453 +18,2660 @@ export const EQUIPMENT_LABELS = {
 
 export const EXERCISES = [
   {
-    id: 'bench_press',
-    nameFa: 'پرس سینه هالتر',
-    nameEn: 'Barbell Bench Press',
-    aliases: ['پرس سینه', 'بنچ پرس', 'پرس هالتر', 'bench press', 'barbell bench'],
-    muscleGroup: 'chest',
-    primaryMuscles: ['عضله سینه بزرگ'],
-    secondaryMuscles: ['سرشانه جلویی', 'پشت بازو'],
-    equipment: 'barbell',
-    difficulty: 'متوسط',
-    animType: 'bench_press',
-    bodyView: 'front',
-    highlightIds: ['chest'],
-    breathing: 'هنگام پایین آوردن هالتر دم (نفس داخل) و هنگام پرس کردن به بالا بازدم.',
-    steps: [
-      'روی نیمکت صاف دراز بکشید و کف پاها را محکم روی زمین بگذارید.',
-      'کتف‌ها را به هم نزدیک و به سمت پایین جمع کنید تا قوس طبیعی کمر حفظ شود.',
-      'میله را کمی بازتر از عرض شانه بگیرید و با کنترل تا نزدیکی وسط سینه پایین بیاورید.',
-      'با فشار یکنواخت و بدون قفل کردن کامل آرنج، هالتر را به بالا پرس کنید.'
+    "id": "bench_press",
+    "nameFa": "پرس سینه هالتر",
+    "nameEn": "Barbell Bench Press",
+    "aliases": [
+      "پرس سینه",
+      "بنچ پرس",
+      "bench press",
+      "flat barbell bench"
     ],
-    mistakes: [
-      'باز کردن بیش‌ازحد آرنج‌ها (زاویه ۹۰ درجه) که به مفصل شانه فشار می‌آورد.',
-      'ضربه زدن هالتر به سینه یا بلند کردن باسن از روی نیمکت.'
+    "muscleGroup": "chest",
+    "primaryMuscles": [
+      "عضله سینه بزرگ"
+    ],
+    "secondaryMuscles": [
+      "سرشانه جلویی",
+      "پشت بازو"
+    ],
+    "equipment": "barbell",
+    "difficulty": "متوسط",
+    "animType": "bench_press",
+    "bodyView": "front",
+    "highlightIds": [
+      "chest"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Bench_Press_-_Medium_Grip/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Bench_Press_-_Medium_Grip/1.jpg"
+    ],
+    "breathing": "هنگام پایین آوردن هالتر دم و هنگام پرس به بالا بازدم.",
+    "steps": [
+      "روی نیمکت صاف دراز بکشید و کف پاها را محکم روی زمین بگذارید.",
+      "کتف‌ها را به هم نزدیک کنید و قوس طبیعی کمر را حفظ نمایید.",
+      "هالتر را با کنترل تا وسط سینه پایین بیاورید و سپس به بالا پرس کنید."
+    ],
+    "mistakes": [
+      "باز کردن بیش‌ازحد آرنج‌ها (۹۰ درجه).",
+      "ضربه زدن میله به سینه یا بلند شدن باسن."
     ]
   },
   {
-    id: 'incline_db_press',
-    nameFa: 'پرس بالاسینه دمبل',
-    nameEn: 'Incline Dumbbell Press',
-    aliases: ['بالاسینه دمبل', 'پرس بالاسینه', 'incline press', 'incline dumbbell'],
-    muscleGroup: 'chest',
-    primaryMuscles: ['بخش بالایی سینه'],
-    secondaryMuscles: ['سرشانه جلویی', 'پشت بازو'],
-    equipment: 'dumbbell',
-    difficulty: 'مبتدی',
-    animType: 'bench_press',
-    bodyView: 'front',
-    highlightIds: ['chest', 'shoulders'],
-    breathing: 'هنگام پایین آمدن دمبل‌ها دم و هنگام بالا بردن بازدم.',
-    steps: [
-      'زاویه نیمکت را روی ۳۰ تا ۴۵ درجه تنظیم کنید.',
-      'دمبل‌ها را بالای سینه نگه دارید و کتف‌ها را به پشتی نیمکت بچسبانید.',
-      'آرنج‌ها را با زاویه تقریبی ۴۵ درجه به پایین بیاورید تا کشش خوبی در بالاسینه حس شود.',
-      'دمبل‌ها را بدون برخورد شدید در بالای حرکت به هم نزدیک کنید.'
+    "id": "incline_db_press",
+    "nameFa": "پرس بالاسینه دمبل",
+    "nameEn": "Incline Dumbbell Press",
+    "aliases": [
+      "بالاسینه دمبل",
+      "incline dumbbell press",
+      "incline db press"
     ],
-    mistakes: [
-      'تنظیم زاویه نیمکت خیلی زیاد (بالای ۶۰ درجه) که فشار را به سرشانه می‌برد.',
-      'انجام حرکت خیلی سریع و بدون کنترل.'
+    "muscleGroup": "chest",
+    "primaryMuscles": [
+      "بخش بالایی سینه"
+    ],
+    "secondaryMuscles": [
+      "سرشانه جلویی",
+      "پشت بازو"
+    ],
+    "equipment": "dumbbell",
+    "difficulty": "مبتدی",
+    "animType": "bench_press",
+    "bodyView": "front",
+    "highlightIds": [
+      "chest",
+      "shoulders"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Press/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Press/1.jpg"
+    ],
+    "breathing": "هنگام پایین آوردن دمبل‌ها دم و هنگام بالا بردن بازدم.",
+    "steps": [
+      "زاویه نیمکت را روی ۳۰ تا ۴۵ درجه تنظیم کنید.",
+      "آرنج‌ها را با زاویه حدود ۴۵ درجه به پایین بیاورید تا کشش در بالاسینه حس شود.",
+      "دمبل‌ها را بدون کوبیدن به هم در بالا پرس کنید."
+    ],
+    "mistakes": [
+      "تنظیم شیب نیمکت خیلی تند (فشار بیش‌ازحد روی سرشانه).",
+      "انجام حرکت سریع و بدون کنترل."
     ]
   },
   {
-    id: 'pushup',
-    nameFa: 'شنا سوئدی',
-    nameEn: 'Push-Up',
-    aliases: ['شنا', 'پوش آپ', 'push up', 'pushup', 'push-up'],
-    muscleGroup: 'chest',
-    primaryMuscles: ['سینه', 'پشت بازو'],
-    secondaryMuscles: ['سرشانه جلویی', 'عضلات شکم'],
-    equipment: 'bodyweight',
-    difficulty: 'مبتدی',
-    animType: 'pushup',
-    bodyView: 'front',
-    highlightIds: ['chest', 'arms', 'core'],
-    breathing: 'موقع پایین رفتن دم و موقع هل دادن زمین به بالا بازدم.',
-    steps: [
-      'بدن را در یک خط مستقیم از سر تا پاشنه پا قرار دهید.',
-      'کف دست‌ها را کمی بازتر از عرض شانه روی زمین بگذارید.',
-      'عضلات شکم و باسن را سفت کنید و سینه را تا نزدیکی زمین پایین بیاورید.',
-      'با قدرت زمین را هل دهید و به وضعیت شروع برگردید.'
+    "id": "incline_bb_press",
+    "nameFa": "پرس بالاسینه هالتر",
+    "nameEn": "Incline Barbell Press",
+    "aliases": [
+      "بالاسینه هالتر",
+      "incline barbell press",
+      "incline bench"
     ],
-    mistakes: [
-      'افتادن کمر به سمت پایین یا بالا بردن بیش‌ازحد باسن.',
-      'انجام حرکت نصفه و نرساندن سینه نزدیک زمین.'
+    "muscleGroup": "chest",
+    "primaryMuscles": [
+      "بخش بالایی سینه"
+    ],
+    "secondaryMuscles": [
+      "سرشانه جلویی",
+      "پشت بازو"
+    ],
+    "equipment": "barbell",
+    "difficulty": "متوسط",
+    "animType": "bench_press",
+    "bodyView": "front",
+    "highlightIds": [
+      "chest",
+      "shoulders"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Incline_Bench_Press_-_Medium_Grip/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Incline_Bench_Press_-_Medium_Grip/1.jpg"
+    ],
+    "breathing": "پایین آوردن هالتر با دم و پرس کردن با بازدم.",
+    "steps": [
+      "نیمکت را ۳۰ تا ۴۵ درجه تنظیم کنید و کتف‌ها را قفل نمایید.",
+      "هالتر را با کنترل به سمت بالای قفسه سینه پایین بیاورید.",
+      "بدون قفل کامل آرنج به بالا پرس کنید."
+    ],
+    "mistakes": [
+      "جدا شدن شانه از پشتی نیمکت.",
+      "ضربه زدن میله به قفسه سینه."
     ]
   },
   {
-    id: 'cable_fly',
-    nameFa: 'قفسه سینه سیم‌کش (فلای)',
-    nameEn: 'Cable Chest Fly',
-    aliases: ['فلای سینه', 'قفسه سینه', 'کراس اور', 'cable fly', 'crossover'],
-    muscleGroup: 'chest',
-    primaryMuscles: ['سینه (بخش داخلی و میانی)'],
-    secondaryMuscles: ['سرشانه جلویی'],
-    equipment: 'machine',
-    difficulty: 'مبتدی',
-    animType: 'fly',
-    bodyView: 'front',
-    highlightIds: ['chest'],
-    breathing: 'هنگام باز کردن دست‌ها دم و هنگام جمع کردن دست‌ها مقابل سینه بازدم.',
-    steps: [
-      'یک پا را کمی جلوتر بگذارید و بالا‌تنه را با زاویه کم رو به جلو نگه دارید.',
-      'آرنج‌ها را کمی خم نگه دارید و در کل حرکت این زاویه را ثابت کنید.',
-      'دست‌ها را به صورت قوسی جلوی سینه به هم نزدیک کنید و ۱ ثانیه مکث کنید.',
-      'با کنترل کامل به حالت کشش اولیه برگردید.'
+    "id": "decline_bb_press",
+    "nameFa": "پرس زیرسینه هالتر",
+    "nameEn": "Decline Barbell Press",
+    "aliases": [
+      "زیرسینه هالتر",
+      "زیر سینه",
+      "decline bench press"
     ],
-    mistakes: [
-      'تبدیل حرکت قفسه به پرس سینه با خم و راست کردن زیاد آرنج.',
-      'استفاده از وزنه‌های خیلی سنگین و تاب دادن کمر.'
+    "muscleGroup": "chest",
+    "primaryMuscles": [
+      "بخش پایینی سینه"
+    ],
+    "secondaryMuscles": [
+      "پشت بازو",
+      "سرشانه جلویی"
+    ],
+    "equipment": "barbell",
+    "difficulty": "متوسط",
+    "animType": "bench_press",
+    "bodyView": "front",
+    "highlightIds": [
+      "chest"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Barbell_Bench_Press/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Barbell_Bench_Press/1.jpg"
+    ],
+    "breathing": "هنگام پایین آوردن دم و هنگام پرس بازدم.",
+    "steps": [
+      "پاها را زیر بالشتک نیمکت شیب‌منفی ثابت کنید.",
+      "هالتر را با کنترل به بخش پایین سینه پایین بیاورید.",
+      "مستقیم به سمت بالا پرس کنید."
+    ],
+    "mistakes": [
+      "استفاده از وزنه خیلی سنگین بدون مراقب.",
+      "قفل شدید آرنج‌ها."
     ]
   },
   {
-    id: 'lat_pulldown',
-    nameFa: 'زیربغل سیم‌کش دست‌باز',
-    nameEn: 'Lat Pulldown',
-    aliases: ['زیربغل سیم کش', 'لت پولدان', 'زیربغل', 'lat pulldown', 'pulldown'],
-    muscleGroup: 'back',
-    primaryMuscles: ['عضله پشتی بزرگ (زیربغل)'],
-    secondaryMuscles: ['جلو بازو', 'پشت سرشانه'],
-    equipment: 'machine',
-    difficulty: 'مبتدی',
-    animType: 'pulldown',
-    bodyView: 'back',
-    highlightIds: ['back'],
-    breathing: 'هنگام کشیدن میله به سمت پایین بازدم و هنگام برگشت دم.',
-    steps: [
-      'میله را بازتر از عرض شانه بگیرید و روی صندلی دستگاه ثابت بنشینید.',
-      'سینه را کمی بالا و کمر را صاف نگه دارید (انحراف جزئی به عقب مجاز است).',
-      'با پایین کشیدن کتف‌ها، میله را تا بالای قفسه سینه بکشید.',
-      'با کنترل کامل و کشش در زیربغل، میله را به آرامی به بالا برگردانید.'
+    "id": "flat_db_press",
+    "nameFa": "پرس سینه دمبل",
+    "nameEn": "Flat Dumbbell Press",
+    "aliases": [
+      "پرس سینه دمبل",
+      "dumbbell bench press",
+      "flat db press"
     ],
-    mistakes: [
-      'کشیدن میله به پشت گردن (ریسک آسیب شانه و گردن).',
-      'تاب خوردن شدید به عقب برای جبران سنگینی وزنه.'
+    "muscleGroup": "chest",
+    "primaryMuscles": [
+      "عضله سینه بزرگ"
+    ],
+    "secondaryMuscles": [
+      "سرشانه جلویی",
+      "پشت بازو"
+    ],
+    "equipment": "dumbbell",
+    "difficulty": "مبتدی",
+    "animType": "bench_press",
+    "bodyView": "front",
+    "highlightIds": [
+      "chest"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+    ],
+    "breathing": "پایین آوردن دمبل با دم و فشار به بالا با بازدم.",
+    "steps": [
+      "روی نیمکت صاف دراز بکشید و دمبل‌ها را کنار سینه نگه دارید.",
+      "با دامنه حرکتی کامل دمبل‌ها را پایین بیاورید.",
+      "با کنترل به بالا پرس کنید."
+    ],
+    "mistakes": [
+      "افتادن بیش‌ازحد مچ دست‌ها به عقب.",
+      "کوبیدن دمبل‌ها در بالای حرکت."
     ]
   },
   {
-    id: 'barbell_row',
-    nameFa: 'زیربغل هالتر خم',
-    nameEn: 'Barbell Bent-Over Row',
-    aliases: ['هالتر خم', 'زیربغل هالتر', 'رو هالتر', 'barbell row', 'bent over row'],
-    muscleGroup: 'back',
-    primaryMuscles: ['پشت میانی', 'زیربغل'],
-    secondaryMuscles: ['جلو بازو', 'فیله کمر', 'همسترینگ'],
-    equipment: 'barbell',
-    difficulty: 'متوسط',
-    animType: 'row',
-    bodyView: 'back',
-    highlightIds: ['back'],
-    breathing: 'هنگام کشیدن هالتر به سمت شکم بازدم و هنگام پایین آوردن دم.',
-    steps: [
-      'زانوها را کمی خم کنید و بالا‌تنه را با کمر کاملاً صاف حدود ۴۵ درجه خم کنید.',
-      'میله را نزدیک بدن نگه دارید و آرنج‌ها را به سمت عقب و بالا بکشید.',
-      'هالتر را تا ناحیه ناف یا پایین قفسه سینه بالا بیاورید و کتف‌ها را منقبض کنید.',
-      'با کنترل به سمت پایین برگردانید بدون اینکه کمر قوز کند.'
+    "id": "db_fly",
+    "nameFa": "قفسه سینه دمبل",
+    "nameEn": "Dumbbell Flyes",
+    "aliases": [
+      "قفسه دمبل",
+      "فلای دمبل",
+      "dumbbell fly",
+      "flyes"
     ],
-    mistakes: [
-      'قوز کردن کمر و گرد شدن ستون فقرات.',
-      'بلند کردن بیش‌ازحد بالاتنه و کمک گرفتن از ضربه زانوها.'
+    "muscleGroup": "chest",
+    "primaryMuscles": [
+      "سینه (بخش داخلی و کشش)"
+    ],
+    "secondaryMuscles": "[سرشانه جلویی]",
+    "equipment": "dumbbell",
+    "difficulty": "مبتدی",
+    "animType": "fly",
+    "bodyView": "front",
+    "highlightIds": [
+      "chest"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/1.jpg"
+    ],
+    "breathing": "باز کردن دست‌ها با دم و جمع کردن با بازدم.",
+    "steps": [
+      "آرنج‌ها را کمی خم ثابت نگه دارید.",
+      "دمبل‌ها را با قوس نرم تا هم‌سطح سینه باز کنید.",
+      "با انقباض سینه دست‌ها را بالا جمع کنید."
+    ],
+    "mistakes": [
+      "پایین آوردن بیش‌ازحد دست‌ها و آسیب شانه.",
+      "تبدیل حرکت به پرس سینه."
     ]
   },
   {
-    id: 'pullup',
-    nameFa: 'بارفیکس دست‌باز',
-    nameEn: 'Pull-Up',
-    aliases: ['بارفیکس', 'پول آپ', 'pull up', 'pullup', 'pull-up'],
-    muscleGroup: 'back',
-    primaryMuscles: ['زیربغل', 'پشت بالایی'],
-    secondaryMuscles: ['جلو بازو', 'ساعد', 'شکم'],
-    equipment: 'bodyweight',
-    difficulty: 'حرفه‌ای',
-    animType: 'pulldown',
-    bodyView: 'back',
-    highlightIds: ['back', 'arms'],
-    breathing: 'هنگام بالا کشیدن بدن بازدم و هنگام پایین آمدن دم.',
-    steps: [
-      'میله را کمی بازتر از عرض شانه بگیرید و کاملاً آویزان شوید.',
-      'ابتدا کتف‌ها را به پایین و عقب بکشید، سپس سینه را به سمت میله بالا ببرید.',
-      'وقتی چانه از میله عبور کرد، لحظه‌ای مکث کنید.',
-      'به آرامی و بدون رها کردن بدن به وضعیت اولیه برگردید.'
+    "id": "cable_crossover",
+    "nameFa": "قفسه سینه سیم‌کش (کراس‌اور)",
+    "nameEn": "Cable Crossover",
+    "aliases": [
+      "کراس اور",
+      "فلای سیم کش",
+      "cable crossover",
+      "cable fly"
     ],
-    mistakes: [
-      'ضربه زدن با پاها (تاب خوردن) برای بالا رفتن.',
-      'انجام حرکت در دامنه ناقص.'
+    "muscleGroup": "chest",
+    "primaryMuscles": [
+      "سینه (میانی و داخلی)"
+    ],
+    "secondaryMuscles": [
+      "سرشانه جلویی"
+    ],
+    "equipment": "machine",
+    "difficulty": "مبتدی",
+    "animType": "fly",
+    "bodyView": "front",
+    "highlightIds": [
+      "chest"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
+    ],
+    "breathing": "باز کردن دست‌ها دم و جمع کردن مقابل سینه بازدم.",
+    "steps": [
+      "یک پا را جلوتر بگذارید و بالاتنه را کمی متمایل کنید.",
+      "آرنج‌ها را کمی خم نگه دارید.",
+      "دستگیره‌ها را جلوی سینه به هم نزدیک و ۱ ثانیه مکث کنید."
+    ],
+    "mistakes": [
+      "تاب دادن کمر برای کشیدن وزنه سنگین."
     ]
   },
   {
-    id: 'db_row',
-    nameFa: 'زیربغل دمبل تک‌خم',
-    nameEn: 'Single-Arm Dumbbell Row',
-    aliases: ['دمبل تک خم', 'زیربغل دمبل', 'dumbbell row', 'db row'],
-    muscleGroup: 'back',
-    primaryMuscles: ['زیربغل', 'پشت میانی'],
-    secondaryMuscles: ['جلو بازو', 'پشت سرشانه'],
-    equipment: 'dumbbell',
-    difficulty: 'مبتدی',
-    animType: 'row',
-    bodyView: 'back',
-    highlightIds: ['back'],
-    breathing: 'موقع بالا کشیدن دمبل بازدم و موقع پایین آوردن دم.',
-    steps: [
-      'یک زانو و کف دست مخالف را روی نیمکت قرار دهید تا کمر صاف بماند.',
-      'دمبل را به سمت پهلو و لگن بکشید، نه مستقیم به سمت شانه.',
-      'در بالای حرکت یک ثانیه عضله زیربغل را منقبض کنید.',
-      'به آرامی دمبل را پایین بیاورید تا کشش کامل حس شود.'
+    "id": "pec_deck",
+    "nameFa": "فلای دستگاه (پک‌دک)",
+    "nameEn": "Pec Deck Machine Fly",
+    "aliases": [
+      "پک دک",
+      "قفسه دستگاه",
+      "butterfly",
+      "pec deck"
     ],
-    mistakes: [
-      'چرخاندن زیاد تنه هنگام بالا کشیدن دمبل.',
-      'کشیدن وزنه صرفاً با قدرت بازو به جای آرنج و زیربغل.'
+    "muscleGroup": "chest",
+    "primaryMuscles": [
+      "عضله سینه"
+    ],
+    "secondaryMuscles": [
+      "سرشانه جلویی"
+    ],
+    "equipment": "machine",
+    "difficulty": "مبتدی",
+    "animType": "fly",
+    "bodyView": "front",
+    "highlightIds": [
+      "chest"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/1.jpg"
+    ],
+    "breathing": "باز شدن دسته‌ها دم و نزدیک شدن بازدم.",
+    "steps": [
+      "ارتفاع صندلی را طوری تنظیم کنید که دسته‌ها هم‌سطح وسط سینه باشند.",
+      "دست‌ها را با کنترل جلوی سینه جمع کنید.",
+      "در برگشت اجازه کشش کنترل‌شده بدهید."
+    ],
+    "mistakes": [
+      "بالا انداختن شانه‌ها هنگام انقباض."
     ]
   },
   {
-    id: 'squat',
-    nameFa: 'اسکوات هالتر',
-    nameEn: 'Barbell Back Squat',
-    aliases: ['اسکوات', 'اسکوات هالتر', 'اسکات', 'squat', 'barbell squat'],
-    muscleGroup: 'legs',
-    primaryMuscles: ['چهارسر ران', 'باسن (سرینی)'],
-    secondaryMuscles: ['همسترینگ', 'مرکز بدن (Core)', 'فیله کمر'],
-    equipment: 'barbell',
-    difficulty: 'متوسط',
-    animType: 'squat',
-    bodyView: 'front',
-    highlightIds: ['legs'],
-    breathing: 'قبل از نشستن دم عمیق بگیرید، شکم را سفت کنید و هنگام بالا آمدن بازدم کنید.',
-    steps: [
-      'پاها را به اندازه عرض شانه یا کمی بیشتر باز کنید و پنجه پا کمی رو به بیرون باشد.',
-      'هالتر را روی عضلات ذوزنقه پشت قرار دهید و سینه را بالا نگه دارید.',
-      'لگن را به عقب و پایین ببرید تا حداقل ران‌ها موازی زمین شوند.',
-      'با فشار از کل کف پا (به‌ویژه پاشنه و میانه پا) به بالا برگردید.'
+    "id": "pushup",
+    "nameFa": "شنا سوئدی",
+    "nameEn": "Push-Up",
+    "aliases": [
+      "شنا",
+      "پوش آپ",
+      "push up",
+      "pushup"
     ],
-    mistakes: [
-      'جمع شدن زانوها به سمت داخل هنگام بالا آمدن.',
-      'بلند شدن پاشنه پا از روی زمین یا قوز کردن کمر.'
+    "muscleGroup": "chest",
+    "primaryMuscles": [
+      "سینه",
+      "پشت بازو"
+    ],
+    "secondaryMuscles": [
+      "سرشانه جلویی",
+      "شکم"
+    ],
+    "equipment": "bodyweight",
+    "difficulty": "مبتدی",
+    "animType": "pushup",
+    "bodyView": "front",
+    "highlightIds": [
+      "chest",
+      "arms",
+      "core"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/1.jpg"
+    ],
+    "breathing": "پایین رفتن دم و هل دادن زمین به بالا بازدم.",
+    "steps": [
+      "بدن را در یک خط مستقیم از سر تا پاشنه نگه دارید.",
+      "آرنج‌ها حدود ۴۵ درجه باز شوند و سینه تا نزدیک زمین برود.",
+      "با قدرت زمین را هل دهید."
+    ],
+    "mistakes": [
+      "افتادن کمر یا بالا بردن زیاد باسن."
     ]
   },
   {
-    id: 'rdl',
-    nameFa: 'ددلیفت رومانیایی',
-    nameEn: 'Romanian Deadlift (RDL)',
-    aliases: ['ددلیفت', 'ددلیفت رومانیایی', 'پشت پا هالتر', 'deadlift', 'rdl'],
-    muscleGroup: 'legs',
-    primaryMuscles: ['همسترینگ (پشت پا)', 'باسن'],
-    secondaryMuscles: ['فیله کمر', 'ساعد'],
-    equipment: 'barbell',
-    difficulty: 'متوسط',
-    animType: 'deadlift',
-    bodyView: 'back',
-    highlightIds: ['legs', 'back'],
-    breathing: 'هنگام پایین بردن وزنه دم و هنگام برگشت به حالت ایستاده بازدم.',
-    steps: [
-      'پاها را به اندازه عرض لگن باز کنید و زانوها را کمی خم ثابت نگه دارید.',
-      'لگن را به سمت عقب هل دهید و هالتر را نزدیک به ران‌ها و ساق پا پایین ببرید.',
-      'تا جایی پایین بروید که کشش عمیقی در پشت پا حس شود بدون اینکه کمر گرد شود.',
-      'با انقباض باسن، لگن را به جلو بیاورید و صاف بایستید.'
+    "id": "chest_dips",
+    "nameFa": "پارالل سینه (دیپ)",
+    "nameEn": "Chest Dips",
+    "aliases": [
+      "پارالل",
+      "دیپ سینه",
+      "dips"
     ],
-    mistakes: [
-      'خم کردن بیش‌ازحد زانوها (تبدیل به اسکوات).',
-      'فاصله گرفتن هالتر از بدن که به کمر فشار زیادی می‌آورد.'
+    "muscleGroup": "chest",
+    "primaryMuscles": [
+      "بخش پایینی سینه",
+      "پشت بازو"
+    ],
+    "secondaryMuscles": [
+      "سرشانه جلویی"
+    ],
+    "equipment": "bodyweight",
+    "difficulty": "متوسط",
+    "animType": "pushup",
+    "bodyView": "front",
+    "highlightIds": [
+      "chest",
+      "arms"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dips_-_Chest_Version/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dips_-_Chest_Version/1.jpg"
+    ],
+    "breathing": "پایین آمدن دم و بالا آمدن بازدم.",
+    "steps": [
+      "بالاتنه را کمی به جلو متمایل کنید تا فشار بیشتر روی سینه باشد.",
+      "با کنترل تا زاویه ۹۰ درجه آرنج پایین بیایید.",
+      "با انقباض سینه و پشت بازو بالا بروید."
+    ],
+    "mistakes": [
+      "پایین رفتن بیش‌ازحد و فشار روی مفصل شانه."
     ]
   },
   {
-    id: 'lunges',
-    nameFa: 'لانچ دمبل (جلو پا قدم)',
-    nameEn: 'Dumbbell Lunges',
-    aliases: ['لانچ', 'لانگز', 'لانج دمبل', 'lunge', 'lunges'],
-    muscleGroup: 'legs',
-    primaryMuscles: ['چهارسر ران', 'باسن'],
-    secondaryMuscles: ['همسترینگ', 'تعادل مرکزی'],
-    equipment: 'dumbbell',
-    difficulty: 'مبتدی',
-    animType: 'squat',
-    bodyView: 'front',
-    highlightIds: ['legs'],
-    breathing: 'هنگام پایین رفتن دم و هنگام بازگشت به بالا بازدم.',
-    steps: [
-      'دمبل‌ها را در کنار بدن نگه دارید و یک قدم بلند به جلو بردارید.',
-      'بدن را عمودی پایین ببرید تا هر دو زانو زاویه حدود ۹۰ درجه بگیرند.',
-      'زانوی عقب را نزدیک زمین نگه دارید اما به آن نکوبید.',
-      'با فشار پاشنه پای جلو به حالت ایستاده برگردید و پا را عوض کنید.'
+    "id": "lat_pulldown",
+    "nameFa": "زیربغل سیم‌کش دست‌باز",
+    "nameEn": "Wide-Grip Lat Pulldown",
+    "aliases": [
+      "زیربغل سیم کش",
+      "لت پولدان",
+      "lat pulldown"
     ],
-    mistakes: [
-      'برخورد شدید زانوی عقب با زمین.',
-      'انحراف زانوی جلو به سمت داخل.'
+    "muscleGroup": "back",
+    "primaryMuscles": [
+      "زیربغل (لت)"
+    ],
+    "secondaryMuscles": [
+      "جلو بازو",
+      "پشت سرشانه"
+    ],
+    "equipment": "machine",
+    "difficulty": "مبتدی",
+    "animType": "pulldown",
+    "bodyView": "back",
+    "highlightIds": [
+      "back"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wide-Grip_Lat_Pulldown/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wide-Grip_Lat_Pulldown/1.jpg"
+    ],
+    "breathing": "کشیدن میله پایین بازدم و بازگشت دم.",
+    "steps": [
+      "میله را بازتر از عرض شانه بگیرید و سینه را بالا نگه دارید.",
+      "کتف‌ها را پایین بکشید و میله را تا بالای سینه بیاورید.",
+      "با کنترل کامل به بالا برگردانید."
+    ],
+    "mistakes": [
+      "کشیدن میله به پشت گردن.",
+      "تاب خوردن شدید به عقب."
     ]
   },
   {
-    id: 'leg_press',
-    nameFa: 'پرس پا دستگاه',
-    nameEn: 'Leg Press',
-    aliases: ['پرس پا', 'لگ پرس', 'leg press'],
-    muscleGroup: 'legs',
-    primaryMuscles: ['چهارسر ران', 'باسن'],
-    secondaryMuscles: ['همسترینگ'],
-    equipment: 'machine',
-    difficulty: 'مبتدی',
-    animType: 'squat',
-    bodyView: 'front',
-    highlightIds: ['legs'],
-    breathing: 'موقع پایین آمدن صفحه دستگاه دم و موقع هل دادن بازدم.',
-    steps: [
-      'کمر و باسن را کاملاً به تکیه‌گاه دستگاه بچسبانید.',
-      'پاها را به اندازه عرض شانه روی صفحه دستگاه قرار دهید.',
-      'صفحه را با کنترل تا زاویه ۹۰ درجه زانو پایین بیاورید.',
-      'با فشار پاها صفحه را بالا ببرید اما زانوها را در انتها قفل نکنید.'
+    "id": "close_lat_pulldown",
+    "nameFa": "زیربغل سیم‌کش دست‌جمع",
+    "nameEn": "Close-Grip Lat Pulldown",
+    "aliases": [
+      "زیربغل دست جمع",
+      "لت دست جمع",
+      "close grip pulldown"
     ],
-    mistakes: [
-      'قفل کردن کامل زانوها در بالاترین نقطه (بسیار خطرناک).',
-      'جدا شدن باسن از صندلی در انتهای حرکت.'
+    "muscleGroup": "back",
+    "primaryMuscles": [
+      "زیربغل (بخش پایینی)"
+    ],
+    "secondaryMuscles": [
+      "جلو بازو"
+    ],
+    "equipment": "machine",
+    "difficulty": "مبتدی",
+    "animType": "pulldown",
+    "bodyView": "back",
+    "highlightIds": [
+      "back",
+      "arms"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Front_Lat_Pulldown/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Front_Lat_Pulldown/1.jpg"
+    ],
+    "breathing": "کشیدن به پایین بازدم و برگشت دم.",
+    "steps": [
+      "دستگیره V شکل را بگیرید و بالاتنه را ثابت نگه دارید.",
+      "آرنج‌ها را نزدیک پهلو به سمت پایین بکشید.",
+      "در پایین ۱ ثانیه مکث کنید."
+    ],
+    "mistakes": [
+      "قوز کردن شانه یا استفاده از ضربه کمر."
     ]
   },
   {
-    id: 'ohp',
-    nameFa: 'پرس سرشانه هالتر/دمبل',
-    nameEn: 'Overhead Press',
-    aliases: ['پرس سرشانه', 'سرشانه دمبل', 'سرشانه هالتر', 'overhead press', 'shoulder press', 'ohp'],
-    muscleGroup: 'shoulders',
-    primaryMuscles: ['سرشانه جلویی و میانی'],
-    secondaryMuscles: ['پشت بازو', 'عضلات مرکزی'],
-    equipment: 'dumbbell',
-    difficulty: 'متوسط',
-    animType: 'ohp',
-    bodyView: 'front',
-    highlightIds: ['shoulders'],
-    breathing: 'هنگام پرس کردن به بالای سر بازدم و هنگام پایین آوردن دم.',
-    steps: [
-      'شکم و باسن را منقبض کنید تا کمر گود نشود.',
-      'دمبل‌ها یا هالتر را در راستای سرشانه نگه دارید.',
-      'وزنه را مستقیم به سمت بالای سر پرس کنید.',
-      'با کنترل کامل به وضعیت اولیه در سطح شانه برگردانید.'
+    "id": "barbell_row",
+    "nameFa": "زیربغل هالتر خم",
+    "nameEn": "Bent-Over Barbell Row",
+    "aliases": [
+      "هالتر خم",
+      "زیربغل هالتر",
+      "barbell row"
     ],
-    mistakes: [
-      'ایجاد قوس بیش‌ازحد در کمر به جای انقباض شکم.',
-      'ضربه زدن با زانوها در پرس ایستاده.'
+    "muscleGroup": "back",
+    "primaryMuscles": [
+      "پشت میانی",
+      "زیربغل"
+    ],
+    "secondaryMuscles": [
+      "جلو بازو",
+      "فیله کمر"
+    ],
+    "equipment": "barbell",
+    "difficulty": "متوسط",
+    "animType": "row",
+    "bodyView": "back",
+    "highlightIds": [
+      "back"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/1.jpg"
+    ],
+    "breathing": "کشیدن به سمت شکم بازدم و پایین آوردن دم.",
+    "steps": [
+      "کمر کاملاً صاف و بالاتنه حدود ۴۵ درجه خم باشد.",
+      "هالتر را نزدیک بدن به سمت ناف بکشید.",
+      "کتف‌ها را منقبض کرده و با کنترل پایین بیاورید."
+    ],
+    "mistakes": [
+      "قوز کردن کمر و گرد شدن ستون فقرات."
     ]
   },
   {
-    id: 'lateral_raise',
-    nameFa: 'نشر از جانب دمبل',
-    nameEn: 'Dumbbell Lateral Raise',
-    aliases: ['نشر از جانب', 'نشر جانب', 'lateral raise', 'side raise'],
-    muscleGroup: 'shoulders',
-    primaryMuscles: ['سرشانه میانی (جانبی)'],
-    secondaryMuscles: ['ذوزنقه'],
-    equipment: 'dumbbell',
-    difficulty: 'مبتدی',
-    animType: 'fly',
-    bodyView: 'front',
-    highlightIds: ['shoulders'],
-    breathing: 'هنگام بالا بردن دمبل‌ها بازدم و هنگام پایین آوردن دم.',
-    steps: [
-      'صاف بایستید و دمبل‌ها را در کنار ران‌ها نگه دارید.',
-      'با خمیدگی بسیار جزئی در آرنج، دست‌ها را تا هم‌سطح شانه به طرفین بالا ببرید.',
-      'بالای حرکت یک لحظه مکث کنید تا سرشانه میانی کاملاً درگیر شود.',
-      'با کنترل آهسته دمبل‌ها را پایین بیاورید.'
+    "id": "db_row",
+    "nameFa": "زیربغل دمبل تک‌خم",
+    "nameEn": "Single-Arm Dumbbell Row",
+    "aliases": [
+      "دمبل تک خم",
+      "زیربغل دمبل",
+      "dumbbell row",
+      "db row"
     ],
-    mistakes: [
-      'بالا انداختن شانه‌ها به سمت گوش‌ها.',
-      'استفاده از وزنه‌های سنگین و تاب دادن بالاتنه.'
+    "muscleGroup": "back",
+    "primaryMuscles": [
+      "زیربغل",
+      "پشت میانی"
+    ],
+    "secondaryMuscles": [
+      "جلو بازو"
+    ],
+    "equipment": "dumbbell",
+    "difficulty": "مبتدی",
+    "animType": "row",
+    "bodyView": "back",
+    "highlightIds": [
+      "back"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/1.jpg"
+    ],
+    "breathing": "بالا کشیدن دمبل بازدم و پایین آوردن دم.",
+    "steps": [
+      "یک دست و زانو روی نیمکت باشد تا کمر کاملاً صاف بماند.",
+      "آرنج را به سمت لگن عقب بکشید.",
+      "با کنترل به پایین برگردانید."
+    ],
+    "mistakes": [
+      "چرخاندن زیاد تنه هنگام بالا کشیدن."
     ]
   },
   {
-    id: 'bicep_curl',
-    nameFa: 'جلو بازو دمبل ایستاده',
-    nameEn: 'Dumbbell Bicep Curl',
-    aliases: ['جلو بازو', 'جلو بازو دمبل', 'جلوبازو', 'bicep curl', 'curl'],
-    muscleGroup: 'arms',
-    primaryMuscles: ['جلو بازو (دوسر بازویی)'],
-    secondaryMuscles: ['ساعد'],
-    equipment: 'dumbbell',
-    difficulty: 'مبتدی',
-    animType: 'curl',
-    bodyView: 'front',
-    highlightIds: ['arms'],
-    breathing: 'هنگام بالا آوردن دمبل بازدم و هنگام پایین بردن دم.',
-    steps: [
-      'آرنج‌ها را نزدیک به پهلوها ثابت نگه دارید.',
-      'کف دست‌ها رو به جلو باشد و دمبل‌ها را با کنترل به سمت شانه بالا بیاورید.',
-      'در نقطه اوج ۱ ثانیه عضله جلو بازو را منقبض کنید.',
-      'به آرامی دمبل‌ها را تا باز شدن تقریباً کامل آرنج پایین ببرید.'
+    "id": "seated_cable_row",
+    "nameFa": "زیربغل قایقی (سیم‌کش نشسته)",
+    "nameEn": "Seated Cable Row",
+    "aliases": [
+      "قایقی",
+      "سیم کش نشسته",
+      "seated row",
+      "cable row"
     ],
-    mistakes: [
-      'حرکت دادن آرنج‌ها به جلو و عقب یا کمک گرفتن از کمر.',
-      'رها کردن سریع وزنه هنگام پایین آمدن.'
+    "muscleGroup": "back",
+    "primaryMuscles": [
+      "پشت میانی",
+      "زیربغل"
+    ],
+    "secondaryMuscles": [
+      "جلو بازو",
+      "پشت سرشانه"
+    ],
+    "equipment": "machine",
+    "difficulty": "مبتدی",
+    "animType": "row",
+    "bodyView": "back",
+    "highlightIds": [
+      "back"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Cable_Rows/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Cable_Rows/1.jpg"
+    ],
+    "breathing": "کشیدن دستگیره به سمت شکم بازدم و برگشت دم.",
+    "steps": [
+      "کمر را صاف و سینه را بالا نگه دارید.",
+      "آرنج‌ها را نزدیک بدن عقب بکشید و کتف‌ها را به هم فشار دهید.",
+      "با کشش کنترل‌شده به جلو برگردید."
+    ],
+    "mistakes": [
+      "خم و راست کردن بیش‌ازحد کمر به عقب و جلو."
     ]
   },
   {
-    id: 'tricep_pushdown',
-    nameFa: 'پشت بازو سیم‌کش',
-    nameEn: 'Tricep Cable Pushdown',
-    aliases: ['پشت بازو', 'پشت بازو سیم کش', 'پشت بازو طناب', 'tricep pushdown', 'pushdown'],
-    muscleGroup: 'arms',
-    primaryMuscles: ['پشت بازو (سه‌سر بازویی)'],
-    secondaryMuscles: ['ساعد'],
-    equipment: 'machine',
-    difficulty: 'مبتدی',
-    animType: 'curl',
-    bodyView: 'back',
-    highlightIds: ['arms'],
-    breathing: 'هنگام فشار به پایین بازدم و هنگام برگشت دم.',
-    steps: [
-      'رو به دستگاه سیم‌کش بایستید و کمی از لگن به جلو متمایل شوید.',
-      'آرنج‌ها را کاملاً به پهلو بچسبانید و ثابت نگه دارید.',
-      'دستگیره را تا صاف شدن کامل آرنج‌ها به پایین فشار دهید.',
-      'با کنترل تا زاویه ۹۰ درجه آرنج به بالا برگردید.'
+    "id": "t_bar_row",
+    "nameFa": "زیربغل تی‌بار (T-Bar)",
+    "nameEn": "T-Bar Row",
+    "aliases": [
+      "تی بار",
+      "t-bar row",
+      "t bar row"
     ],
-    mistakes: [
-      'جدا کردن آرنج از بدن و تبدیل حرکت به پرس.',
-      'تاب دادن تنه روی دستگیره.'
+    "muscleGroup": "back",
+    "primaryMuscles": [
+      "ضخامت پشت",
+      "زیربغل"
+    ],
+    "secondaryMuscles": [
+      "جلو بازو",
+      "فیله کمر"
+    ],
+    "equipment": "barbell",
+    "difficulty": "متوسط",
+    "animType": "row",
+    "bodyView": "back",
+    "highlightIds": [
+      "back"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/T-Bar_Row_with_Handle/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/T-Bar_Row_with_Handle/1.jpg"
+    ],
+    "breathing": "کشیدن وزنه بالا بازدم و پایین آوردن دم.",
+    "steps": [
+      "پاها را ثابت و کمر را صاف نگه دارید.",
+      "وزنه را با قدرت پشت و عقب کشیدن آرنج بالا بیاورید.",
+      "در اوج انقباض مکث کوتاه کنید."
+    ],
+    "mistakes": [
+      "گرد شدن کمر در انتهای ست."
     ]
   },
   {
-    id: 'plank',
-    nameFa: 'پلانک (ثابت)',
-    nameEn: 'Forearm Plank',
-    aliases: ['پلانک', 'plank'],
-    muscleGroup: 'core',
-    primaryMuscles: ['شکم عمقی', 'عضلات مرکزی'],
-    secondaryMuscles: ['سرشانه', 'باسن', 'کمر'],
-    equipment: 'bodyweight',
-    difficulty: 'مبتدی',
-    animType: 'plank',
-    bodyView: 'front',
-    highlightIds: ['core'],
-    breathing: 'تنفس منظم، آرام و عمیق در تمام مدت نگه‌داشتن حرکت.',
-    steps: [
-      'ساعدها را روی زمین بگذارید به‌طوری که آرنج دقیقاً زیر شانه باشد.',
-      'بدن را در یک خط مستقیم از سر تا پاشنه پا نگه دارید.',
-      'عضلات شکم و باسن را کاملاً منقبض کنید.',
-      'نگاهتان به زمین باشد تا گردن در راستای ستون فقرات بماند.'
+    "id": "pullup",
+    "nameFa": "بارفیکس دست‌باز",
+    "nameEn": "Pull-Up",
+    "aliases": [
+      "بارفیکس",
+      "پول آپ",
+      "pullup",
+      "pull up"
     ],
-    mistakes: [
-      'افتادن لگن به سمت پایین (فشار به گودی کمر).',
-      'حبس کردن نفس.'
+    "muscleGroup": "back",
+    "primaryMuscles": [
+      "زیربغل",
+      "پشت بالایی"
+    ],
+    "secondaryMuscles": [
+      "جلو بازو",
+      "شکم"
+    ],
+    "equipment": "bodyweight",
+    "difficulty": "حرفه‌ای",
+    "animType": "pulldown",
+    "bodyView": "back",
+    "highlightIds": [
+      "back",
+      "arms"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pullups/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pullups/1.jpg"
+    ],
+    "breathing": "بالا کشیدن بدن بازدم و پایین آمدن دم.",
+    "steps": [
+      "ابتدا کتف‌ها را پایین بکشید، سپس سینه را به سمت میله بالا ببرید.",
+      "تا عبور چانه از میله ادامه دهید.",
+      "با کنترل کامل پایین بیایید."
+    ],
+    "mistakes": [
+      "تاب خوردن با پاها.",
+      "دامنه حرکتی ناقص."
     ]
   },
   {
-    id: 'crunch',
-    nameFa: 'کرانچ شکم',
-    nameEn: 'Abdominal Crunch',
-    aliases: ['کرانچ', 'دراز نشست', 'شکم', 'crunch', 'abs'],
-    muscleGroup: 'core',
-    primaryMuscles: ['عضله راست شکمی'],
-    secondaryMuscles: ['عضلات مورب شکم'],
-    equipment: 'bodyweight',
-    difficulty: 'مبتدی',
-    animType: 'crunch',
-    bodyView: 'front',
-    highlightIds: ['core'],
-    breathing: 'هنگام بالا آمدن و انقباض شکم بازدم و هنگام برگشت دم.',
-    steps: [
-      'به پشت دراز بکشید و زانوها را خم کنید.',
-      'دست‌ها را کنار گوش‌ها یا ضربدری روی سینه بگذارید.',
-      'با منقبض کردن عضلات شکم، فقط سر و کتف‌ها را از زمین بلند کنید.',
-      'کمر را روی زمین نگه دارید و به آرامی پایین بیایید.'
+    "id": "straight_arm_pulldown",
+    "nameFa": "زیربغل پول‌اور سیم‌کش (دست‌صاف)",
+    "nameEn": "Straight-Arm Pulldown",
+    "aliases": [
+      "پول اور سیم کش",
+      "زیربغل دست صاف",
+      "straight arm pulldown"
     ],
-    mistakes: [
-      'کشیدن گردن با دست‌ها به سمت جلو.',
-      'بلند کردن سریع کل تنه با ضربه.'
+    "muscleGroup": "back",
+    "primaryMuscles": [
+      "زیربغل (ایزوله)"
+    ],
+    "secondaryMuscles": [
+      "پشت بازو",
+      "شکم"
+    ],
+    "equipment": "machine",
+    "difficulty": "مبتدی",
+    "animType": "pulldown",
+    "bodyView": "back",
+    "highlightIds": [
+      "back"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Straight-Arm_Pulldown/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Straight-Arm_Pulldown/1.jpg"
+    ],
+    "breathing": "کشیدن به پایین بازدم و بالا رفتن دم.",
+    "steps": [
+      "آرنج‌ها را تقریباً صاف با خمیدگی جزئی ثابت نگه دارید.",
+      "میله را به صورت قوسی تا جلوی ران پایین بکشید.",
+      "در برگشت کشش کامل زیربغل را حس کنید."
+    ],
+    "mistakes": [
+      "خم کردن زیاد آرنج و درگیر کردن پشت بازو."
+    ]
+  },
+  {
+    "id": "face_pull",
+    "nameFa": "فیس‌پول سیم‌کش",
+    "nameEn": "Face Pull",
+    "aliases": [
+      "فیس پول",
+      "face pull",
+      "rear delt cable"
+    ],
+    "muscleGroup": "back",
+    "primaryMuscles": [
+      "پشت سرشانه",
+      "پشت بالایی"
+    ],
+    "secondaryMuscles": [
+      "ذوزنقه"
+    ],
+    "equipment": "machine",
+    "difficulty": "مبتدی",
+    "animType": "row",
+    "bodyView": "back",
+    "highlightIds": [
+      "shoulders",
+      "back"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Face_Pull/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Face_Pull/1.jpg"
+    ],
+    "breathing": "کشیدن طناب سمت صورت بازدم و برگشت دم.",
+    "steps": [
+      "طناب را هم‌سطح پیشانی قرار دهید.",
+      "آرنج‌ها را بالا و عقب بکشید و طناب را به طرفین صورت باز کنید.",
+      "۱ ثانیه در پشت شانه مکث کنید."
+    ],
+    "mistakes": [
+      "استفاده از وزنه‌های سنگین و افتادن کمر به عقب."
+    ]
+  },
+  {
+    "id": "squat",
+    "nameFa": "اسکوات هالتر",
+    "nameEn": "Barbell Back Squat",
+    "aliases": [
+      "اسکوات",
+      "اسکات",
+      "اسکوات هالتر",
+      "barbell squat",
+      "squat"
+    ],
+    "muscleGroup": "legs",
+    "primaryMuscles": [
+      "چهارسر ران",
+      "باسن"
+    ],
+    "secondaryMuscles": [
+      "همسترینگ",
+      "مرکز بدن"
+    ],
+    "equipment": "barbell",
+    "difficulty": "متوسط",
+    "animType": "squat",
+    "bodyView": "front",
+    "highlightIds": [
+      "legs"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Squat/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Squat/1.jpg"
+    ],
+    "breathing": "قبل از نشستن دم عمیق بگیرید و هنگام بالا آمدن بازدم.",
+    "steps": [
+      "پاها کمی بازتر از عرض شانه و پنجه‌ها کمی رو به بیرون.",
+      "لگن را به عقب و پایین ببرید تا ران حداقل موازی زمین شود.",
+      "با فشار کل کف پا به بالا برگردید."
+    ],
+    "mistakes": [
+      "جمع شدن زانوها به داخل یا بلند شدن پاشنه."
+    ]
+  },
+  {
+    "id": "front_squat",
+    "nameFa": "اسکوات از جلو هالتر",
+    "nameEn": "Front Barbell Squat",
+    "aliases": [
+      "اسکوات جلو",
+      "فرانت اسکوات",
+      "front squat"
+    ],
+    "muscleGroup": "legs",
+    "primaryMuscles": [
+      "چهارسر ران"
+    ],
+    "secondaryMuscles": [
+      "مرکز بدن",
+      "باسن"
+    ],
+    "equipment": "barbell",
+    "difficulty": "حرفه‌ای",
+    "animType": "squat",
+    "bodyView": "front",
+    "highlightIds": [
+      "legs",
+      "core"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Front_Barbell_Squat/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Front_Barbell_Squat/1.jpg"
+    ],
+    "breathing": "دم در بالا، بازدم هنگام برخاستن.",
+    "steps": [
+      "هالتر را روی سرشانه جلویی نگه دارید و آرنج‌ها را بالا بیاورید.",
+      "بالاتنه را تا حد ممکن عمودی نگه دارید و پایین بنشینید.",
+      "با قدرت از زمین بلند شوید."
+    ],
+    "mistakes": [
+      "افتادن آرنج‌ها و گرد شدن پشت."
+    ]
+  },
+  {
+    "id": "goblet_squat",
+    "nameFa": "گابلت اسکوات دمبل",
+    "nameEn": "Goblet Squat",
+    "aliases": [
+      "گابلت اسکوات",
+      "اسکوات دمبل",
+      "goblet squat"
+    ],
+    "muscleGroup": "legs",
+    "primaryMuscles": [
+      "چهارسر ران",
+      "باسن"
+    ],
+    "secondaryMuscles": [
+      "مرکز بدن"
+    ],
+    "equipment": "dumbbell",
+    "difficulty": "مبتدی",
+    "animType": "squat",
+    "bodyView": "front",
+    "highlightIds": [
+      "legs"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Goblet_Squat/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Goblet_Squat/1.jpg"
+    ],
+    "breathing": "پایین رفتن دم و بالا آمدن بازدم.",
+    "steps": [
+      "یک دمبل را عمودی نزدیک سینه نگه دارید.",
+      "سینه بالا و زانوها هم‌راستا با پنجه‌ها پایین بنشینید.",
+      "با کنترل برخیزید."
+    ],
+    "mistakes": [
+      "قوز کردن کمر به جلو."
+    ]
+  },
+  {
+    "id": "leg_press",
+    "nameFa": "پرس پا دستگاه",
+    "nameEn": "Leg Press",
+    "aliases": [
+      "پرس پا",
+      "لگ پرس",
+      "leg press"
+    ],
+    "muscleGroup": "legs",
+    "primaryMuscles": [
+      "چهارسر ران",
+      "باسن"
+    ],
+    "secondaryMuscles": [
+      "همسترینگ"
+    ],
+    "equipment": "machine",
+    "difficulty": "مبتدی",
+    "animType": "squat",
+    "bodyView": "front",
+    "highlightIds": [
+      "legs"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Press/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Press/1.jpg"
+    ],
+    "breathing": "پایین آمدن صفحه دم و هل دادن بازدم.",
+    "steps": [
+      "کمر و باسن را کاملاً به تکیه‌گاه بچسبانید.",
+      "صفحه را تا زاویه ۹۰ درجه زانو پایین بیاورید.",
+      "بدون قفل کردن زانوها به بالا هل دهید."
+    ],
+    "mistakes": [
+      "قفل کردن کامل زانوها یا جدا شدن باسن."
+    ]
+  },
+  {
+    "id": "rdl",
+    "nameFa": "ددلیفت رومانیایی",
+    "nameEn": "Romanian Deadlift",
+    "aliases": [
+      "ددلیفت رومانیایی",
+      "پشت پا هالتر",
+      "rdl",
+      "romanian deadlift"
+    ],
+    "muscleGroup": "legs",
+    "primaryMuscles": [
+      "همسترینگ",
+      "باسن"
+    ],
+    "secondaryMuscles": [
+      "فیله کمر"
+    ],
+    "equipment": "barbell",
+    "difficulty": "متوسط",
+    "animType": "deadlift",
+    "bodyView": "back",
+    "highlightIds": [
+      "legs",
+      "back"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Romanian_Deadlift/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Romanian_Deadlift/1.jpg"
+    ],
+    "breathing": "پایین رفتن دم و بالا آمدن بازدم.",
+    "steps": [
+      "زانوها را کمی خم ثابت نگه دارید و لگن را عقب هل دهید.",
+      "میله را نزدیک ران‌ها و ساق پایین ببرید تا کشش همسترینگ حس شود.",
+      "با انقباض باسن صاف بایستید."
+    ],
+    "mistakes": [
+      "قوز کردن کمر یا فاصله گرفتن هالتر از بدن."
+    ]
+  },
+  {
+    "id": "deadlift",
+    "nameFa": "ددلیفت کلاسیک هالتر",
+    "nameEn": "Barbell Deadlift",
+    "aliases": [
+      "ددلیفت",
+      "ددلیفت کلاسیک",
+      "conventional deadlift",
+      "deadlift"
+    ],
+    "muscleGroup": "legs",
+    "primaryMuscles": [
+      "پشت پا",
+      "باسن",
+      "فیله کمر"
+    ],
+    "secondaryMuscles": [
+      "پشت",
+      "ساعد",
+      "شکم"
+    ],
+    "equipment": "barbell",
+    "difficulty": "حرفه‌ای",
+    "animType": "deadlift",
+    "bodyView": "back",
+    "highlightIds": [
+      "legs",
+      "back"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/1.jpg"
+    ],
+    "breathing": "قبل از بلند کردن دم عمیق بگیرید و در بالا بازدم کنید.",
+    "steps": [
+      "میله دقیقاً روی میانه کف پا باشد و کمر کاملاً صاف شود.",
+      "با فشار پاها به زمین و نزدیک نگه داشتن میله به بدن بلند شوید.",
+      "با کنترل روی زمین برگردانید."
+    ],
+    "mistakes": [
+      "کشیدن وزنه با کمر گرد."
+    ]
+  },
+  {
+    "id": "lunges",
+    "nameFa": "لانچ دمبل (جلو پا قدم)",
+    "nameEn": "Dumbbell Lunges",
+    "aliases": [
+      "لانچ",
+      "لانگز",
+      "لانج دمبل",
+      "lunge",
+      "lunges"
+    ],
+    "muscleGroup": "legs",
+    "primaryMuscles": [
+      "چهارسر ران",
+      "باسن"
+    ],
+    "secondaryMuscles": [
+      "همسترینگ"
+    ],
+    "equipment": "dumbbell",
+    "difficulty": "مبتدی",
+    "animType": "squat",
+    "bodyView": "front",
+    "highlightIds": [
+      "legs"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Lunges/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Lunges/1.jpg"
+    ],
+    "breathing": "پایین رفتن دم و برگشت به بالا بازدم.",
+    "steps": [
+      "یک قدم بلند بردارید و بدن را عمودی پایین ببرید.",
+      "هر دو زانو زاویه حدود ۹۰ درجه بگیرند.",
+      "با فشار پاشنه پای جلو برگردید."
+    ],
+    "mistakes": [
+      "برخورد شدید زانوی عقب به زمین."
+    ]
+  },
+  {
+    "id": "leg_extension",
+    "nameFa": "جلو پا دستگاه",
+    "nameEn": "Leg Extension",
+    "aliases": [
+      "جلو پا",
+      "اکستنشن پا",
+      "leg extension"
+    ],
+    "muscleGroup": "legs",
+    "primaryMuscles": [
+      "چهارسر ران (ایزوله)"
+    ],
+    "secondaryMuscles": [
+      "-"
+    ],
+    "equipment": "machine",
+    "difficulty": "مبتدی",
+    "animType": "squat",
+    "bodyView": "front",
+    "highlightIds": [
+      "legs"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Extensions/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Extensions/1.jpg"
+    ],
+    "breathing": "بالا آوردن پا بازدم و پایین آوردن دم.",
+    "steps": [
+      "پشت زانو را دقیقاً لب صندلی تنظیم کنید.",
+      "پاها را تا صاف شدن کامل بالا بیاورید و ۱ ثانیه منقبض کنید.",
+      "با کنترل پایین ببرید."
+    ],
+    "mistakes": [
+      "ضربه زدن سریع برای بالا بردن وزنه."
+    ]
+  },
+  {
+    "id": "lying_leg_curl",
+    "nameFa": "پشت پا دستگاه خوابیده",
+    "nameEn": "Lying Leg Curl",
+    "aliases": [
+      "پشت پا خوابیده",
+      "پشت پا دستگاه",
+      "leg curl",
+      "lying leg curl"
+    ],
+    "muscleGroup": "legs",
+    "primaryMuscles": [
+      "همسترینگ (پشت پا)"
+    ],
+    "secondaryMuscles": [
+      "ساق پا"
+    ],
+    "equipment": "machine",
+    "difficulty": "مبتدی",
+    "animType": "deadlift",
+    "bodyView": "back",
+    "highlightIds": [
+      "legs"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Leg_Curls/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Leg_Curls/1.jpg"
+    ],
+    "breathing": "جمع کردن پاها بازدم و برگشت دم.",
+    "steps": [
+      "لگن را کاملاً روی تشک بچسبانید.",
+      "پاشنه‌ها را به سمت باسن جمع کنید.",
+      "با کنترل کامل پایین بیاورید."
+    ],
+    "mistakes": [
+      "بلند کردن باسن از روی تشک دستگاه."
+    ]
+  },
+  {
+    "id": "seated_leg_curl",
+    "nameFa": "پشت پا دستگاه نشسته",
+    "nameEn": "Seated Leg Curl",
+    "aliases": [
+      "پشت پا نشسته",
+      "seated leg curl"
+    ],
+    "muscleGroup": "legs",
+    "primaryMuscles": [
+      "همسترینگ"
+    ],
+    "secondaryMuscles": [
+      "ساق پا"
+    ],
+    "equipment": "machine",
+    "difficulty": "مبتدی",
+    "animType": "deadlift",
+    "bodyView": "back",
+    "highlightIds": [
+      "legs"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Leg_Curl/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Leg_Curl/1.jpg"
+    ],
+    "breathing": "خم کردن پا بازدم و باز کردن دم.",
+    "steps": [
+      "بالشتک روی ران را محکم قفل کنید.",
+      "با کنترل پاشنه‌ها را به سمت زیر صندلی جمع کنید.",
+      "کشش آرامی در برگشت بدهید."
+    ],
+    "mistakes": [
+      "رها کردن ناگهانی وزنه."
+    ]
+  },
+  {
+    "id": "hip_thrust",
+    "nameFa": "هیپ‌تراست هالتر (باسن)",
+    "nameEn": "Barbell Hip Thrust",
+    "aliases": [
+      "هیپ تراست",
+      "باسن هالتر",
+      "hip thrust",
+      "glute bridge"
+    ],
+    "muscleGroup": "legs",
+    "primaryMuscles": [
+      "باسن (سرینی)"
+    ],
+    "secondaryMuscles": [
+      "همسترینگ"
+    ],
+    "equipment": "barbell",
+    "difficulty": "متوسط",
+    "animType": "deadlift",
+    "bodyView": "back",
+    "highlightIds": [
+      "legs"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Hip_Thrust/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Hip_Thrust/1.jpg"
+    ],
+    "breathing": "بالا آوردن لگن بازدم و پایین آمدن دم.",
+    "steps": [
+      "تیغه شانه روی نیمکت و پاها به عرض لگن روی زمین باشد.",
+      "با فشار پاشنه‌ها لگن را تا هم‌راستا شدن بدن بالا ببرید.",
+      "در اوج ۲ ثانیه باسن را منقبض نگه دارید."
+    ],
+    "mistakes": [
+      "قوس بیش‌ازحد کمر به جای انقباض باسن."
+    ]
+  },
+  {
+    "id": "standing_calf_raise",
+    "nameFa": "ساق پا ایستاده",
+    "nameEn": "Standing Calf Raise",
+    "aliases": [
+      "ساق پا",
+      "ساق ایستاده",
+      "calf raise"
+    ],
+    "muscleGroup": "legs",
+    "primaryMuscles": [
+      "دوقلوی ساق پا"
+    ],
+    "secondaryMuscles": [
+      "-"
+    ],
+    "equipment": "machine",
+    "difficulty": "مبتدی",
+    "animType": "squat",
+    "bodyView": "back",
+    "highlightIds": [
+      "legs"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Calf_Raises/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Calf_Raises/1.jpg"
+    ],
+    "breathing": "بالا رفتن روی پنجه بازدم و پایین آمدن دم.",
+    "steps": [
+      "پاشنه‌ها را با کنترل تا حداکثر کشش پایین بیاورید.",
+      "تا بالاترین نقطه روی پنجه بالا بروید و مکث کنید."
+    ],
+    "mistakes": [
+      "انجام حرکت با ضربه و پرش سریع."
+    ]
+  },
+  {
+    "id": "seated_calf_raise",
+    "nameFa": "ساق پا نشسته",
+    "nameEn": "Seated Calf Raise",
+    "aliases": [
+      "ساق نشسته",
+      "seated calf raise"
+    ],
+    "muscleGroup": "legs",
+    "primaryMuscles": [
+      "نعل‌اسبی ساق پا"
+    ],
+    "secondaryMuscles": [
+      "-"
+    ],
+    "equipment": "machine",
+    "difficulty": "مبتدی",
+    "animType": "squat",
+    "bodyView": "back",
+    "highlightIds": [
+      "legs"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Calf_Raise/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Calf_Raise/1.jpg"
+    ],
+    "breathing": "بالا آوردن پاشنه بازدم و پایین آوردن دم.",
+    "steps": [
+      "زانوها را زیر بالشتک قرار دهید.",
+      "با دامنه حرکتی کامل پاشنه را پایین و بالا ببرید."
+    ],
+    "mistakes": [
+      "حرکت نصفه و خیلی سریع."
+    ]
+  },
+  {
+    "id": "ohp",
+    "nameFa": "پرس سرشانه هالتر ایستاده",
+    "nameEn": "Standing Military Press",
+    "aliases": [
+      "پرس سرشانه",
+      "سرشانه هالتر",
+      "military press",
+      "overhead press",
+      "ohp"
+    ],
+    "muscleGroup": "shoulders",
+    "primaryMuscles": [
+      "سرشانه جلویی و میانی"
+    ],
+    "secondaryMuscles": [
+      "پشت بازو",
+      "مرکز بدن"
+    ],
+    "equipment": "barbell",
+    "difficulty": "متوسط",
+    "animType": "ohp",
+    "bodyView": "front",
+    "highlightIds": [
+      "shoulders"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Military_Press/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Military_Press/1.jpg"
+    ],
+    "breathing": "پرس به بالا بازدم و پایین آوردن دم.",
+    "steps": [
+      "شکم و باسن را سفت کنید تا کمر گود نشود.",
+      "هالتر را مستقیم به بالای سر پرس کنید.",
+      "با کنترل تا سطح ترقوه پایین بیاورید."
+    ],
+    "mistakes": [
+      "خم کردن بیش‌ازحد کمر به عقب."
+    ]
+  },
+  {
+    "id": "db_shoulder_press",
+    "nameFa": "پرس سرشانه دمبل",
+    "nameEn": "Dumbbell Shoulder Press",
+    "aliases": [
+      "سرشانه دمبل",
+      "پرس سرشانه دمبل",
+      "shoulder press"
+    ],
+    "muscleGroup": "shoulders",
+    "primaryMuscles": [
+      "سرشانه جلویی و میانی"
+    ],
+    "secondaryMuscles": [
+      "پشت بازو"
+    ],
+    "equipment": "dumbbell",
+    "difficulty": "مبتدی",
+    "animType": "ohp",
+    "bodyView": "front",
+    "highlightIds": [
+      "shoulders"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Shoulder_Press/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Shoulder_Press/1.jpg"
+    ],
+    "breathing": "بالا بردن دمبل‌ها بازدم و پایین آوردن دم.",
+    "steps": [
+      "پشتی صندلی را عمودی یا کمی متمایل کنید.",
+      "دمبل‌ها را از کنار گوش مستقیم به بالا پرس کنید.",
+      "با کنترل پایین بیاورید."
+    ],
+    "mistakes": [
+      "قفل کردن شدید آرنج در بالای حرکت."
+    ]
+  },
+  {
+    "id": "arnold_press",
+    "nameFa": "پرس سرشانه آرنولدی",
+    "nameEn": "Arnold Dumbbell Press",
+    "aliases": [
+      "آرنولدی",
+      "سرشانه آرنولدی",
+      "arnold press"
+    ],
+    "muscleGroup": "shoulders",
+    "primaryMuscles": [
+      "سرشانه جلویی و میانی"
+    ],
+    "secondaryMuscles": [
+      "پشت بازو"
+    ],
+    "equipment": "dumbbell",
+    "difficulty": "متوسط",
+    "animType": "ohp",
+    "bodyView": "front",
+    "highlightIds": [
+      "shoulders"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Arnold_Dumbbell_Press/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Arnold_Dumbbell_Press/1.jpg"
+    ],
+    "breathing": "چرخاندن و پرس کردن به بالا بازدم.",
+    "steps": [
+      "شروع حرکت کف دست رو به صورت باشد.",
+      "هنگام پرس به بالا دست‌ها را بچرخانید تا کف دست رو به جلو شود.",
+      "برعکس به حالت شروع برگردید."
+    ],
+    "mistakes": [
+      "تاب خوردن گردن و کمر."
+    ]
+  },
+  {
+    "id": "lateral_raise",
+    "nameFa": "نشر از جانب دمبل",
+    "nameEn": "Dumbbell Lateral Raise",
+    "aliases": [
+      "نشر جانب",
+      "نشر از جانب",
+      "lateral raise",
+      "side raise"
+    ],
+    "muscleGroup": "shoulders",
+    "primaryMuscles": [
+      "سرشانه میانی (جانبی)"
+    ],
+    "secondaryMuscles": [
+      "ذوزنقه"
+    ],
+    "equipment": "dumbbell",
+    "difficulty": "مبتدی",
+    "animType": "fly",
+    "bodyView": "front",
+    "highlightIds": [
+      "shoulders"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Lateral_Raise/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Lateral_Raise/1.jpg"
+    ],
+    "breathing": "بالا بردن دست‌ها بازدم و پایین آوردن دم.",
+    "steps": [
+      "با خمیدگی جزئی آرنج دمبل‌ها را تا سطح شانه به طرفین ببرید.",
+      "مکث کوتاه در اوج انقباض.",
+      "با کنترل آهسته پایین بیاورید."
+    ],
+    "mistakes": [
+      "بالا انداختن شانه یا تاب دادن بالاتنه."
+    ]
+  },
+  {
+    "id": "front_raise",
+    "nameFa": "نشر از جلو دمبل",
+    "nameEn": "Front Dumbbell Raise",
+    "aliases": [
+      "نشر جلو",
+      "نشر از جلو",
+      "front raise"
+    ],
+    "muscleGroup": "shoulders",
+    "primaryMuscles": [
+      "سرشانه جلویی"
+    ],
+    "secondaryMuscles": [
+      "بالاسینه"
+    ],
+    "equipment": "dumbbell",
+    "difficulty": "مبتدی",
+    "animType": "ohp",
+    "bodyView": "front",
+    "highlightIds": [
+      "shoulders"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Front_Dumbbell_Raise/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Front_Dumbbell_Raise/1.jpg"
+    ],
+    "breathing": "بالا بردن بازدم و پایین آوردن دم.",
+    "steps": [
+      "دمبل‌ها را تا هم‌سطح شانه مستقیم به جلو بالا ببرید.",
+      "بدون ضربه کمر پایین برگردانید."
+    ],
+    "mistakes": [
+      "بالا بردن بیش‌ازحد وزنه با ضربه."
+    ]
+  },
+  {
+    "id": "rear_delt_raise",
+    "nameFa": "نشر خم دمبل (پشت سرشانه)",
+    "nameEn": "Rear Delt Raise",
+    "aliases": [
+      "پشت سرشانه دمبل",
+      "نشر خم",
+      "rear delt fly",
+      "bent over raise"
+    ],
+    "muscleGroup": "shoulders",
+    "primaryMuscles": [
+      "پشت سرشانه"
+    ],
+    "secondaryMuscles": [
+      "پشت بالایی"
+    ],
+    "equipment": "dumbbell",
+    "difficulty": "مبتدی",
+    "animType": "fly",
+    "bodyView": "back",
+    "highlightIds": [
+      "shoulders",
+      "back"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Bent-Over_Rear_Delt_Raise/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Bent-Over_Rear_Delt_Raise/1.jpg"
+    ],
+    "breathing": "باز کردن دست‌ها بازدم و برگشت دم.",
+    "steps": [
+      "بالاتنه را رو به جلو خم کنید.",
+      "دمبل‌ها را با قوس نرم به طرفین بالا ببرید.",
+      "روی پشت سرشانه تمرکز کنید."
+    ],
+    "mistakes": [
+      "استفاده از وزنه‌های سنگین و بالا آمدن تنه."
+    ]
+  },
+  {
+    "id": "shrug",
+    "nameFa": "شراگ هالتر (کول)",
+    "nameEn": "Barbell Shrug",
+    "aliases": [
+      "شراگ",
+      "کول هالتر",
+      "shrug",
+      "barbell shrug"
+    ],
+    "muscleGroup": "shoulders",
+    "primaryMuscles": [
+      "ذوزنقه (کول)"
+    ],
+    "secondaryMuscles": [
+      "ساعد"
+    ],
+    "equipment": "barbell",
+    "difficulty": "مبتدی",
+    "animType": "ohp",
+    "bodyView": "back",
+    "highlightIds": [
+      "shoulders",
+      "back"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Shrug/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Shrug/1.jpg"
+    ],
+    "breathing": "بالا کشیدن شانه‌ها بازدم و پایین آوردن دم.",
+    "steps": [
+      "بازوها صاف باشند و فقط شانه‌ها را مستقیم به سمت گوش‌ها بالا بکشید.",
+      "۱ ثانیه در اوج مکث کنید."
+    ],
+    "mistakes": [
+      "چرخاندن دایره‌ای شانه‌ها."
+    ]
+  },
+  {
+    "id": "barbell_curl",
+    "nameFa": "جلو بازو هالتر ایستاده",
+    "nameEn": "Barbell Bicep Curl",
+    "aliases": [
+      "جلو بازو هالتر",
+      "جلوبازو هالتر",
+      "barbell curl"
+    ],
+    "muscleGroup": "arms",
+    "primaryMuscles": [
+      "جلو بازو (دوسر)"
+    ],
+    "secondaryMuscles": [
+      "ساعد"
+    ],
+    "equipment": "barbell",
+    "difficulty": "مبتدی",
+    "animType": "curl",
+    "bodyView": "front",
+    "highlightIds": [
+      "arms"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Curl/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Curl/1.jpg"
+    ],
+    "breathing": "بالا آوردن هالتر بازدم و پایین آوردن دم.",
+    "steps": [
+      "آرنج‌ها را کنار پهلو ثابت نگه دارید.",
+      "هالتر را تا انقباض کامل جلو بازو بالا بیاورید.",
+      "آرام پایین ببرید."
+    ],
+    "mistakes": [
+      "تاب دادن کمر برای بالا بردن وزنه."
+    ]
+  },
+  {
+    "id": "bicep_curl",
+    "nameFa": "جلو بازو دمبل ایستاده",
+    "nameEn": "Dumbbell Bicep Curl",
+    "aliases": [
+      "جلو بازو",
+      "جلو بازو دمبل",
+      "bicep curl",
+      "curl"
+    ],
+    "muscleGroup": "arms",
+    "primaryMuscles": [
+      "جلو بازو"
+    ],
+    "secondaryMuscles": [
+      "ساعد"
+    ],
+    "equipment": "dumbbell",
+    "difficulty": "مبتدی",
+    "animType": "curl",
+    "bodyView": "front",
+    "highlightIds": [
+      "arms"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bicep_Curl/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bicep_Curl/1.jpg"
+    ],
+    "breathing": "بالا آوردن دمبل بازدم و پایین آوردن دم.",
+    "steps": [
+      "آرنج‌ها نزدیک پهلو ثابت بمانند.",
+      "دمبل‌ها را با کنترل به سمت شانه بچرخانید و بالا ببرید.",
+      "با کنترل کامل پایین بیاورید."
+    ],
+    "mistakes": [
+      "حرکت دادن آرنج به جلو و عقب."
+    ]
+  },
+  {
+    "id": "hammer_curl",
+    "nameFa": "جلو بازو دمبل چکشی",
+    "nameEn": "Hammer Curls",
+    "aliases": [
+      "چکشی",
+      "جلو بازو چکشی",
+      "hammer curl"
+    ],
+    "muscleGroup": "arms",
+    "primaryMuscles": [
+      "جلو بازو",
+      "بازویی (براکیالیس)"
+    ],
+    "secondaryMuscles": [
+      "ساعد"
+    ],
+    "equipment": "dumbbell",
+    "difficulty": "مبتدی",
+    "animType": "curl",
+    "bodyView": "front",
+    "highlightIds": [
+      "arms"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/1.jpg"
+    ],
+    "breathing": "بالا آوردن بازدم و پایین آوردن دم.",
+    "steps": [
+      "کف دست‌ها در طول حرکت رو به هم باشند.",
+      "دمبل‌ها را تا سطح سینه بالا بیاورید.",
+      "آرام برگردانید."
+    ],
+    "mistakes": [
+      "تاب دادن بالاتنه."
+    ]
+  },
+  {
+    "id": "preacher_curl",
+    "nameFa": "جلو بازو لاری",
+    "nameEn": "Preacher Curl",
+    "aliases": [
+      "لاری",
+      "جلو بازو لاری",
+      "preacher curl"
+    ],
+    "muscleGroup": "arms",
+    "primaryMuscles": [
+      "جلو بازو (ایزوله)"
+    ],
+    "secondaryMuscles": [
+      "ساعد"
+    ],
+    "equipment": "barbell",
+    "difficulty": "مبتدی",
+    "animType": "curl",
+    "bodyView": "front",
+    "highlightIds": [
+      "arms"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Preacher_Curl/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Preacher_Curl/1.jpg"
+    ],
+    "breathing": "جمع کردن بازو بازدم و برگشت دم.",
+    "steps": [
+      "زیر بغل و پشت بازو کاملاً روی میز لاری فیکس شود.",
+      "با کنترل پایین ببرید اما آرنج را ناگهانی قفل نکنید."
+    ],
+    "mistakes": [
+      "رها کردن سریع وزنه در پایین‌ترین نقطه."
+    ]
+  },
+  {
+    "id": "tricep_pushdown",
+    "nameFa": "پشت بازو سیم‌کش میله",
+    "nameEn": "Triceps Cable Pushdown",
+    "aliases": [
+      "پشت بازو سیم کش",
+      "پشت بازو",
+      "tricep pushdown",
+      "pushdown"
+    ],
+    "muscleGroup": "arms",
+    "primaryMuscles": [
+      "پشت بازو (سه‌سر)"
+    ],
+    "secondaryMuscles": [
+      "ساعد"
+    ],
+    "equipment": "machine",
+    "difficulty": "مبتدی",
+    "animType": "curl",
+    "bodyView": "back",
+    "highlightIds": [
+      "arms"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/1.jpg"
+    ],
+    "breathing": "فشار به پایین بازدم و بازگشت دم.",
+    "steps": [
+      "آرنج‌ها کاملاً به پهلو چسبیده باشند.",
+      "دستگیره را تا صاف شدن کامل دست پایین فشار دهید.",
+      "تا زاویه ۹۰ درجه برگردید."
+    ],
+    "mistakes": [
+      "جدا کردن آرنج از بدن."
+    ]
+  },
+  {
+    "id": "rope_pushdown",
+    "nameFa": "پشت بازو طنابی سیم‌کش",
+    "nameEn": "Rope Triceps Pushdown",
+    "aliases": [
+      "پشت بازو طناب",
+      "پشت بازو طنابی",
+      "rope pushdown"
+    ],
+    "muscleGroup": "arms",
+    "primaryMuscles": [
+      "پشت بازو (سر جانبی)"
+    ],
+    "secondaryMuscles": [
+      "ساعد"
+    ],
+    "equipment": "machine",
+    "difficulty": "مبتدی",
+    "animType": "curl",
+    "bodyView": "back",
+    "highlightIds": [
+      "arms"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown_-_Rope_Attachment/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown_-_Rope_Attachment/1.jpg"
+    ],
+    "breathing": "فشار به پایین بازدم و بازگشت دم.",
+    "steps": [
+      "در انتهای حرکت طناب را به طرفین باز کنید.",
+      "آرنج‌ها را ثابت نگه دارید."
+    ],
+    "mistakes": [
+      "خم شدن بیش‌ازحد روی طناب."
+    ]
+  },
+  {
+    "id": "overhead_tricep",
+    "nameFa": "پشت بازو دمبل بالای سر",
+    "nameEn": "Overhead Tricep Extension",
+    "aliases": [
+      "پشت بازو بالای سر",
+      "پشت بازو دمبل",
+      "overhead tricep"
+    ],
+    "muscleGroup": "arms",
+    "primaryMuscles": [
+      "پشت بازو (سر بلند)"
+    ],
+    "secondaryMuscles": [
+      "-"
+    ],
+    "equipment": "dumbbell",
+    "difficulty": "متوسط",
+    "animType": "ohp",
+    "bodyView": "back",
+    "highlightIds": [
+      "arms"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Triceps_Extension/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Triceps_Extension/1.jpg"
+    ],
+    "breathing": "بالا بردن دمبل بازدم و پایین آوردن دم.",
+    "steps": [
+      "آرنج‌ها را نزدیک به گوش‌ها ثابت نگه دارید.",
+      "دمبل را پشت سر پایین ببرید و با انقباض پشت بازو بالا بیاورید."
+    ],
+    "mistakes": [
+      "باز شدن بیش‌ازحد آرنج‌ها به طرفین."
+    ]
+  },
+  {
+    "id": "skull_crusher",
+    "nameFa": "پشت بازو هالتر خوابیده (اسکال‌کراشر)",
+    "nameEn": "Lying Triceps Press (Skull Crusher)",
+    "aliases": [
+      "پشت بازو خوابیده",
+      "اسکال کراشر",
+      "skull crusher",
+      "lying tricep"
+    ],
+    "muscleGroup": "arms",
+    "primaryMuscles": [
+      "پشت بازو (سه‌سر)"
+    ],
+    "secondaryMuscles": [
+      "-"
+    ],
+    "equipment": "barbell",
+    "difficulty": "متوسط",
+    "animType": "bench_press",
+    "bodyView": "back",
+    "highlightIds": [
+      "arms"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Triceps_Press/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Triceps_Press/1.jpg"
+    ],
+    "breathing": "پایین آوردن دم و پرس به بالا بازدم.",
+    "steps": [
+      "روی نیمکت صاف دراز بکشید و هالتر را بالای سینه نگه دارید.",
+      "فقط از آرنج خم کنید و میله را با کنترل سمت پیشانی پایین بیاورید."
+    ],
+    "mistakes": [
+      "باز شدن زیاد آرنج‌ها و فشار به مفصل."
+    ]
+  },
+  {
+    "id": "plank",
+    "nameFa": "پلانک (ثابت)",
+    "nameEn": "Forearm Plank",
+    "aliases": [
+      "پلانک",
+      "plank"
+    ],
+    "muscleGroup": "core",
+    "primaryMuscles": [
+      "شکم عمقی",
+      "مرکز بدن"
+    ],
+    "secondaryMuscles": [
+      "سرشانه",
+      "باسن"
+    ],
+    "equipment": "bodyweight",
+    "difficulty": "مبتدی",
+    "animType": "plank",
+    "bodyView": "front",
+    "highlightIds": [
+      "core"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/1.jpg"
+    ],
+    "breathing": "تنفس منظم و آرام در تمام مدت.",
+    "steps": [
+      "آرنج دقیقاً زیر شانه باشد و بدن در یک خط مستقیم بماند.",
+      "شکم و باسن را کاملاً منقبض کنید."
+    ],
+    "mistakes": [
+      "افتادن لگن به پایین یا حبس نفس."
+    ]
+  },
+  {
+    "id": "side_plank",
+    "nameFa": "پلانک پهلو",
+    "nameEn": "Side Plank",
+    "aliases": [
+      "پلانک پهلو",
+      "side plank",
+      "side bridge"
+    ],
+    "muscleGroup": "core",
+    "primaryMuscles": [
+      "عضلات مورب شکم"
+    ],
+    "secondaryMuscles": [
+      "سرشانه",
+      "لگن"
+    ],
+    "equipment": "bodyweight",
+    "difficulty": "متوسط",
+    "animType": "plank",
+    "bodyView": "front",
+    "highlightIds": [
+      "core"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Bridge/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Bridge/1.jpg"
+    ],
+    "breathing": "تنفس منظم و کنترل‌شده.",
+    "steps": [
+      "روی یک ساعد قرار بگیرید و بدن را در یک خط مستقیم صاف کنید.",
+      "برای هر دو سمت به‌صورت مساوی اجرا نمایید."
+    ],
+    "mistakes": [
+      "افتادن لگن به سمت زمین."
+    ]
+  },
+  {
+    "id": "crunch",
+    "nameFa": "کرانچ شکم",
+    "nameEn": "Abdominal Crunch",
+    "aliases": [
+      "کرانچ",
+      "شکم",
+      "دراز نشست",
+      "crunch",
+      "abs"
+    ],
+    "muscleGroup": "core",
+    "primaryMuscles": [
+      "راست شکمی"
+    ],
+    "secondaryMuscles": [
+      "مورب شکم"
+    ],
+    "equipment": "bodyweight",
+    "difficulty": "مبتدی",
+    "animType": "crunch",
+    "bodyView": "front",
+    "highlightIds": [
+      "core"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Crunches/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Crunches/1.jpg"
+    ],
+    "breathing": "بالا آمدن بازدم و برگشت دم.",
+    "steps": [
+      "با انقباض شکم فقط سر و کتف‌ها را از زمین جدا کنید.",
+      "کمر روی زمین باقی بماند."
+    ],
+    "mistakes": [
+      "کشیدن گردن با دست‌ها."
+    ]
+  },
+  {
+    "id": "hanging_leg_raise",
+    "nameFa": "زیرشکم آویزان (لگ‌ریز بارفیکس)",
+    "nameEn": "Hanging Leg Raise",
+    "aliases": [
+      "زیرشکم آویزان",
+      "لگ ریز",
+      "hanging leg raise",
+      "leg raise"
+    ],
+    "muscleGroup": "core",
+    "primaryMuscles": [
+      "بخش پایینی شکم"
+    ],
+    "secondaryMuscles": [
+      "خم‌کننده‌های لگن",
+      "ساعد"
+    ],
+    "equipment": "bodyweight",
+    "difficulty": "حرفه‌ای",
+    "animType": "crunch",
+    "bodyView": "front",
+    "highlightIds": [
+      "core"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hanging_Leg_Raise/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hanging_Leg_Raise/1.jpg"
+    ],
+    "breathing": "بالا آوردن پاها بازدم و پایین آوردن دم.",
+    "steps": [
+      "از میله آویزان شوید و بدون تاب خوردن، پاها یا زانوها را به سمت سینه بالا ببرید.",
+      "با کنترل پایین بیاورید."
+    ],
+    "mistakes": [
+      "تاب خوردن و استفاده از شتاب بدن."
+    ]
+  },
+  {
+    "id": "russian_twist",
+    "nameFa": "چرخش روسی شکم",
+    "nameEn": "Russian Twist",
+    "aliases": [
+      "چرخش روسی",
+      "شکم مورب",
+      "russian twist"
+    ],
+    "muscleGroup": "core",
+    "primaryMuscles": [
+      "عضلات مورب شکم"
+    ],
+    "secondaryMuscles": [
+      "راست شکمی"
+    ],
+    "equipment": "bodyweight",
+    "difficulty": "مبتدی",
+    "animType": "crunch",
+    "bodyView": "front",
+    "highlightIds": [
+      "core"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Russian_Twist/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Russian_Twist/1.jpg"
+    ],
+    "breathing": "تنفس ریتمیک در هر چرخش.",
+    "steps": [
+      "بنشینید، تنه را حدود ۴۵ درجه عقب ببرید و به چپ و راست بچرخید.",
+      "می‌توانید برای شدت بیشتر دمبل یا صفحه نگه دارید."
+    ],
+    "mistakes": [
+      "فقط دست‌ها را حرکت دادن بدون چرخش تنه."
+    ]
+  },
+  {
+    "id": "cable_crunch",
+    "nameFa": "کرانچ سیم‌کش",
+    "nameEn": "Cable Crunch",
+    "aliases": [
+      "کرانچ سیم کش",
+      "شکم سیم کش",
+      "cable crunch"
+    ],
+    "muscleGroup": "core",
+    "primaryMuscles": [
+      "راست شکمی"
+    ],
+    "secondaryMuscles": [
+      "مورب شکم"
+    ],
+    "equipment": "machine",
+    "difficulty": "متوسط",
+    "animType": "crunch",
+    "bodyView": "front",
+    "highlightIds": [
+      "core"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crunch/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crunch/1.jpg"
+    ],
+    "breathing": "جمع شدن شکم بازدم و برگشت دم.",
+    "steps": [
+      "روی زانو جلوی سیم‌کش بنشینید و طناب را کنار سر نگه دارید.",
+      "با خم کردن ستون فقرات، آرنج‌ها را به سمت زانوها جمع کنید."
+    ],
+    "mistakes": [
+      "عقب بردن باسن به جای منقبض کردن شکم."
+    ]
+  },
+  {
+    "id": "mountain_climbers",
+    "nameFa": "کوهنوردی (ماونتین کلایمبر)",
+    "nameEn": "Mountain Climbers",
+    "aliases": [
+      "کوهنوردی",
+      "ماونتین کلایمبر",
+      "mountain climber"
+    ],
+    "muscleGroup": "cardio",
+    "primaryMuscles": [
+      "قلبی‌عروقی",
+      "شکم"
+    ],
+    "secondaryMuscles": [
+      "سرشانه",
+      "چهارسر ران"
+    ],
+    "equipment": "bodyweight",
+    "difficulty": "مبتدی",
+    "animType": "pushup",
+    "bodyView": "front",
+    "highlightIds": [
+      "core",
+      "legs"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Mountain_Climbers/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Mountain_Climbers/1.jpg"
+    ],
+    "breathing": "تنفس سریع و منظم در تمام طول حرکت.",
+    "steps": [
+      "در وضعیت پلانک دست‌صاف قرار بگیرید.",
+      "زانوها را به نوبت و با سرعت کنترل‌شده به سمت سینه بیاورید.",
+      "لگن را ثابت نگه دارید و بالا و پایین نکنید."
+    ],
+    "mistakes": [
+      "بالا رفتن بیش‌ازحد باسن یا افتادن کمر."
+    ]
+  },
+  {
+    "id": "running_treadmill",
+    "nameFa": "دویدن روی تردمیل",
+    "nameEn": "Running (Treadmill)",
+    "aliases": [
+      "دویدن",
+      "تردمیل",
+      "دو",
+      "running",
+      "treadmill",
+      "cardio"
+    ],
+    "muscleGroup": "cardio",
+    "primaryMuscles": [
+      "قلبی‌عروقی",
+      "استقامت"
+    ],
+    "secondaryMuscles": [
+      "ساق پا",
+      "همسترینگ",
+      "چهارسر"
+    ],
+    "equipment": "machine",
+    "difficulty": "مبتدی",
+    "animType": "squat",
+    "bodyView": "front",
+    "highlightIds": [
+      "legs"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Running_Treadmill/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Running_Treadmill/1.jpg"
+    ],
+    "breathing": "تنفس عمیق و ریتمیک (بینی و دهان).",
+    "steps": [
+      "بدن را صاف نگه دارید و به زمین خیره نشوید.",
+      "گام‌ها را نرم و روی میانه کف پا بردارید.",
+      "بازوها را در زاویه ۹۰ درجه کنار بدن حرکت دهید."
+    ],
+    "mistakes": [
+      "چسبیدن به دسته‌های تردمیل یا گام‌های بیش‌ازحد بلند."
+    ]
+  },
+  {
+    "id": "jogging_treadmill",
+    "nameFa": "دویدن آرام (جاگینگ)",
+    "nameEn": "Jogging (Treadmill)",
+    "aliases": [
+      "جاگینگ",
+      "دویدن آرام",
+      "گرم کردن",
+      "jogging"
+    ],
+    "muscleGroup": "cardio",
+    "primaryMuscles": [
+      "قلبی‌عروقی",
+      "چربی‌سوزی هوازی"
+    ],
+    "secondaryMuscles": [
+      "پاها"
+    ],
+    "equipment": "machine",
+    "difficulty": "مبتدی",
+    "animType": "squat",
+    "bodyView": "front",
+    "highlightIds": [
+      "legs"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Jogging_Treadmill/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Jogging_Treadmill/1.jpg"
+    ],
+    "breathing": "تنفس آرام و یکنواخت (باید بتوانید جمله کوتاه بگویید).",
+    "steps": [
+      "سرعت متوسط و پایدار انتخاب کنید.",
+      "شانه‌ها را رها و آرام نگه دارید."
+    ],
+    "mistakes": [
+      "شروع با سرعت خیلی زیاد و خستگی زودهنگام."
+    ]
+  },
+  {
+    "id": "rowing_cardio",
+    "nameFa": "دستگاه قایقی (روئینگ هوازی)",
+    "nameEn": "Stationary Rowing",
+    "aliases": [
+      "روئینگ",
+      "قایقی هوازی",
+      "rowing machine",
+      "rower"
+    ],
+    "muscleGroup": "cardio",
+    "primaryMuscles": [
+      "قلبی‌عروقی",
+      "پشت",
+      "پاها"
+    ],
+    "secondaryMuscles": [
+      "شکم",
+      "بازو"
+    ],
+    "equipment": "machine",
+    "difficulty": "متوسط",
+    "animType": "row",
+    "bodyView": "back",
+    "highlightIds": [
+      "back",
+      "legs"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Rowing_Stationary/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Rowing_Stationary/1.jpg"
+    ],
+    "breathing": "بازدم هنگام کشش و دم هنگام برگشت.",
+    "steps": [
+      "ابتدا با فشار پاها شروع کنید، سپس بالاتنه را کمی عقب بکشید و در آخر دست‌ها را جمع کنید.",
+      "در برگشت دقیقاً برعکس عمل کنید."
+    ],
+    "mistakes": [
+      "کشیدن زودهنگام با بازو و خم کردن کمر."
+    ]
+  },
+  {
+    "id": "cycling_cardio",
+    "nameFa": "دوچرخه ثابت",
+    "nameEn": "Stationary Cycling",
+    "aliases": [
+      "دوچرخه",
+      "دوچرخه ثابت",
+      "اسپینینگ",
+      "cycling",
+      "bike"
+    ],
+    "muscleGroup": "cardio",
+    "primaryMuscles": [
+      "قلبی‌عروقی",
+      "چهارسر ران"
+    ],
+    "secondaryMuscles": [
+      "همسترینگ",
+      "ساق پا"
+    ],
+    "equipment": "machine",
+    "difficulty": "مبتدی",
+    "animType": "squat",
+    "bodyView": "front",
+    "highlightIds": [
+      "legs"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bicycling_Stationary/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bicycling_Stationary/1.jpg"
+    ],
+    "breathing": "تنفس منظم و عمیق متناسب با شدت رکاب زدن.",
+    "steps": [
+      "ارتفاع زین را طوری تنظیم کنید که در پایین‌ترین نقطه زانو کمی خم بماند.",
+      "پشت را صاف نگه دارید."
+    ],
+    "mistakes": [
+      "تنظیم بیش‌ازحد پایین یا بالای زین و درد زانو."
+    ]
+  },
+  {
+    "id": "elliptical",
+    "nameFa": "الپتیکال (اسکی فضایی)",
+    "nameEn": "Elliptical Trainer",
+    "aliases": [
+      "الپتیکال",
+      "اسکی فضایی",
+      "elliptical"
+    ],
+    "muscleGroup": "cardio",
+    "primaryMuscles": [
+      "قلبی‌عروقی",
+      "استقامت کل بدن"
+    ],
+    "secondaryMuscles": [
+      "پاها",
+      "سرشانه"
+    ],
+    "equipment": "machine",
+    "difficulty": "مبتدی",
+    "animType": "squat",
+    "bodyView": "front",
+    "highlightIds": [
+      "legs"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Elliptical_Trainer/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Elliptical_Trainer/1.jpg"
+    ],
+    "breathing": "تنفس پیوسته و آرام.",
+    "steps": [
+      "پاشنه پا را روی پدال نگه دارید و بالاتنه را صاف بگذارید.",
+      "از دسته‌ها برای درگیری بیشتر بالاتنه کمک بگیرید."
+    ],
+    "mistakes": [
+      "تکیه دادن بیش‌ازحد وزن بدن روی دسته‌ها."
+    ]
+  },
+  {
+    "id": "jump_rope",
+    "nameFa": "طناب زدن",
+    "nameEn": "Jump Rope",
+    "aliases": [
+      "طناب",
+      "طناب زدن",
+      "jump rope",
+      "skipping"
+    ],
+    "muscleGroup": "cardio",
+    "primaryMuscles": [
+      "قلبی‌عروقی",
+      "چابکی"
+    ],
+    "secondaryMuscles": [
+      "ساق پا",
+      "ساعد",
+      "شکم"
+    ],
+    "equipment": "bodyweight",
+    "difficulty": "متوسط",
+    "animType": "squat",
+    "bodyView": "front",
+    "highlightIds": [
+      "legs",
+      "core"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Rope_Jumping/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Rope_Jumping/1.jpg"
+    ],
+    "breathing": "تنفس کوتاه و ریتمیک هم‌زمان با پرش‌ها.",
+    "steps": [
+      "آرنج‌ها را نزدیک پهلو نگه دارید و طناب را با مچ بچرخانید.",
+      "فقط ۲ تا ۳ سانتی‌متر از زمین جدا شوید و روی پنجه فرود بیایید."
+    ],
+    "mistakes": [
+      "پریدن بیش‌ازحد بلند یا چرخاندن کامل بازوها."
+    ]
+  },
+  {
+    "id": "box_jump",
+    "nameFa": "پرش روی جعبه (باکس جامپ)",
+    "nameEn": "Box Jump",
+    "aliases": [
+      "باکس جامپ",
+      "پرش جعبه",
+      "box jump",
+      "plyo"
+    ],
+    "muscleGroup": "cardio",
+    "primaryMuscles": [
+      "توان انفجاری",
+      "پاها"
+    ],
+    "secondaryMuscles": [
+      "قلبی‌عروقی",
+      "مرکز بدن"
+    ],
+    "equipment": "bodyweight",
+    "difficulty": "متوسط",
+    "animType": "squat",
+    "bodyView": "front",
+    "highlightIds": [
+      "legs"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Box_Jump_Multiple_Response/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Box_Jump_Multiple_Response/1.jpg"
+    ],
+    "breathing": "دم قبل از پرش و بازدم هنگام انفجار به بالا.",
+    "steps": [
+      "کمی اسکوات بزنید، با کمک پرتاب دست‌ها روی جعبه بپرید.",
+      "با هر دو پا و زانوهای کمی خم نرم فرود بیایید."
+    ],
+    "mistakes": [
+      "پریدن پایین با سرعت بدون کنترل (بهتر است پله‌ای پایین بیایید)."
+    ]
+  },
+  {
+    "id": "bodyweight_squat",
+    "nameFa": "اسکوات وزن بدن (ایراسکوات)",
+    "nameEn": "Bodyweight Squat",
+    "aliases": [
+      "اسکوات وزن بدن",
+      "ایراسکوات",
+      "bodyweight squat",
+      "air squat"
+    ],
+    "muscleGroup": "legs",
+    "primaryMuscles": [
+      "چهارسر ران",
+      "باسن"
+    ],
+    "secondaryMuscles": [
+      "مرکز بدن"
+    ],
+    "equipment": "bodyweight",
+    "difficulty": "مبتدی",
+    "animType": "squat",
+    "bodyView": "front",
+    "highlightIds": [
+      "legs"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Squat/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Squat/1.jpg"
+    ],
+    "breathing": "پایین رفتن دم و بالا آمدن بازدم.",
+    "steps": [
+      "پاها به اندازه عرض شانه، سینه بالا و وزن روی کل کف پا.",
+      "تا موازی شدن ران با زمین بنشینید و بالا بیایید."
+    ],
+    "mistakes": [
+      "جمع شدن زانوها به داخل یا قوز کردن کمر."
+    ]
+  },
+  {
+    "id": "bodyweight_lunges",
+    "nameFa": "لانچ راه‌رفتنی (وزن بدن)",
+    "nameEn": "Bodyweight Walking Lunge",
+    "aliases": [
+      "لانچ وزن بدن",
+      "لانگز وزن بدن",
+      "walking lunge"
+    ],
+    "muscleGroup": "legs",
+    "primaryMuscles": [
+      "چهارسر ران",
+      "باسن"
+    ],
+    "secondaryMuscles": [
+      "همسترینگ",
+      "تعادل"
+    ],
+    "equipment": "bodyweight",
+    "difficulty": "مبتدی",
+    "animType": "squat",
+    "bodyView": "front",
+    "highlightIds": [
+      "legs"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Walking_Lunge/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Walking_Lunge/1.jpg"
+    ],
+    "breathing": "دم هنگام پایین آمدن و بازدم هنگام ایستادن.",
+    "steps": [
+      "گام بلند رو به جلو بردارید و بدن را عمودی پایین ببرید.",
+      "با فشار پاشنه پای جلو به گام بعدی بروید."
+    ],
+    "mistakes": [
+      "کوبیدن زانوی عقب به زمین."
+    ]
+  },
+  {
+    "id": "inverted_row",
+    "nameFa": "زیربغل افقی با وزن بدن (اینورتد رو)",
+    "nameEn": "Inverted Row",
+    "aliases": [
+      "اینورتد رو",
+      "زیربغل وزن بدن",
+      "inverted row",
+      "australian pullup"
+    ],
+    "muscleGroup": "back",
+    "primaryMuscles": [
+      "پشت میانی",
+      "زیربغل"
+    ],
+    "secondaryMuscles": [
+      "جلو بازو",
+      "شکم"
+    ],
+    "equipment": "bodyweight",
+    "difficulty": "مبتدی",
+    "animType": "row",
+    "bodyView": "back",
+    "highlightIds": [
+      "back",
+      "arms"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Inverted_Row/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Inverted_Row/1.jpg"
+    ],
+    "breathing": "کشیدن سینه به سمت میله بازدم و پایین آمدن دم.",
+    "steps": [
+      "زیر میله ثابت قرار بگیرید و بدن را در یک خط مستقیم نگه دارید.",
+      "کتف‌ها را جمع کرده و سینه را به میله نزدیک کنید."
+    ],
+    "mistakes": [
+      "افتادن لگن به سمت زمین."
+    ]
+  },
+  {
+    "id": "incline_pushup",
+    "nameFa": "شنا دست‌بالا (اینکلاین)",
+    "nameEn": "Incline Push-Up",
+    "aliases": [
+      "شنا ساده",
+      "شنا دست بالا",
+      "incline pushup"
+    ],
+    "muscleGroup": "chest",
+    "primaryMuscles": [
+      "سینه",
+      "پشت بازو"
+    ],
+    "secondaryMuscles": [
+      "سرشانه",
+      "شکم"
+    ],
+    "equipment": "bodyweight",
+    "difficulty": "مبتدی",
+    "animType": "pushup",
+    "bodyView": "front",
+    "highlightIds": [
+      "chest",
+      "arms"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Push-Up/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Push-Up/1.jpg"
+    ],
+    "breathing": "پایین رفتن دم و فشار به بالا بازدم.",
+    "steps": [
+      "کف دست‌ها را روی نیمکت یا لبه محکم بگذارید.",
+      "بدن را کاملاً صاف نگه دارید و سینه را تا نزدیک لبه پایین بیاورید."
+    ],
+    "mistakes": [
+      "خم کردن گردن یا افتادن کمر."
+    ]
+  },
+  {
+    "id": "decline_pushup",
+    "nameFa": "شنا پا بالا (دیکلاین)",
+    "nameEn": "Decline Push-Up",
+    "aliases": [
+      "شنا پا بالا",
+      "دیکلاین پوش آپ",
+      "decline pushup"
+    ],
+    "muscleGroup": "chest",
+    "primaryMuscles": [
+      "بالاسینه",
+      "سرشانه جلویی"
+    ],
+    "secondaryMuscles": [
+      "پشت بازو",
+      "شکم"
+    ],
+    "equipment": "bodyweight",
+    "difficulty": "متوسط",
+    "animType": "pushup",
+    "bodyView": "front",
+    "highlightIds": [
+      "chest",
+      "shoulders"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Push-Up/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Push-Up/1.jpg"
+    ],
+    "breathing": "پایین رفتن دم و بالا آمدن بازدم.",
+    "steps": [
+      "پاها را روی نیمکت یا سطح بلند قرار دهید.",
+      "بدن را صاف نگه دارید و سینه را تا نزدیک زمین پایین ببرید."
+    ],
+    "mistakes": [
+      "گود کردن کمر در طول حرکت."
+    ]
+  },
+  {
+    "id": "chin_up",
+    "nameFa": "بارفیکس دست‌معکوس (چین‌آپ)",
+    "nameEn": "Chin-Up",
+    "aliases": [
+      "چین آپ",
+      "بارفیکس دست معکوس",
+      "بارفیکس جلو بازو",
+      "chin up",
+      "chinup"
+    ],
+    "muscleGroup": "back",
+    "primaryMuscles": [
+      "زیربغل",
+      "جلو بازو"
+    ],
+    "secondaryMuscles": [
+      "پشت بالایی",
+      "شکم"
+    ],
+    "equipment": "bodyweight",
+    "difficulty": "متوسط",
+    "animType": "pulldown",
+    "bodyView": "back",
+    "highlightIds": [
+      "back",
+      "arms"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chin-Up/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chin-Up/1.jpg"
+    ],
+    "breathing": "بالا رفتن بازدم و پایین آمدن دم.",
+    "steps": [
+      "کف دست‌ها رو به صورت و به عرض شانه باشد.",
+      "بدن را تا عبور چانه از میله بالا بکشید و با کنترل پایین بیایید."
+    ],
+    "mistakes": [
+      "ضربه زدن با پاها."
+    ]
+  },
+  {
+    "id": "flutter_kicks",
+    "nameFa": "قیچی پا (فلاتر کیک)",
+    "nameEn": "Flutter Kicks",
+    "aliases": [
+      "قیچی پا",
+      "فلاتر کیک",
+      "flutter kicks",
+      "زیرشکم خوابیده"
+    ],
+    "muscleGroup": "core",
+    "primaryMuscles": [
+      "بخش پایینی شکم"
+    ],
+    "secondaryMuscles": [
+      "خم‌کننده لگن"
+    ],
+    "equipment": "bodyweight",
+    "difficulty": "مبتدی",
+    "animType": "crunch",
+    "bodyView": "front",
+    "highlightIds": [
+      "core"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Flutter_Kicks/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Flutter_Kicks/1.jpg"
+    ],
+    "breathing": "تنفس منظم و پیوسته (نفس را حبس نکنید).",
+    "steps": [
+      "به پشت دراز بکشید و کمر را کاملاً به زمین بچسبانید.",
+      "پاهای صاف را با کنترل به‌صورت متناوب بالا و پایین ببرید."
+    ],
+    "mistakes": [
+      "جدا شدن گودی کمر از روی زمین."
+    ]
+  },
+  {
+    "id": "air_bike",
+    "nameFa": "دوچرخه شکم (ایر بایک)",
+    "nameEn": "Air Bike (Bicycle Crunch)",
+    "aliases": [
+      "دوچرخه شکم",
+      "ایر بایک",
+      "bicycle crunch",
+      "air bike"
+    ],
+    "muscleGroup": "core",
+    "primaryMuscles": [
+      "مورب شکم",
+      "راست شکمی"
+    ],
+    "secondaryMuscles": [
+      "خم‌کننده لگن"
+    ],
+    "equipment": "bodyweight",
+    "difficulty": "مبتدی",
+    "animType": "crunch",
+    "bodyView": "front",
+    "highlightIds": [
+      "core"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Air_Bike/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Air_Bike/1.jpg"
+    ],
+    "breathing": "بازدم در هر چرخش و برخورد آرنج و زانو.",
+    "steps": [
+      "دست‌ها را کنار سر قرار دهید و به نوبت آرنج را به سمت زانوی مخالف ببرید.",
+      "پای دیگر را به‌صورت کنترل‌شده صاف کنید."
+    ],
+    "mistakes": [
+      "کشیدن گردن با دست‌ها و عجله در انجام حرکت."
     ]
   }
 ];
@@ -474,7 +2682,7 @@ export function findExerciseById(id) {
 
 export function matchExerciseByName(rawName) {
   if (!rawName) return null;
-  const clean = rawName
+  const clean = String(rawName)
     .toLowerCase()
     .replace(/ي/g, 'ی')
     .replace(/ك/g, 'ک')
@@ -482,9 +2690,9 @@ export function matchExerciseByName(rawName) {
     .replace(/\s+/g, ' ')
     .trim();
 
-  // Exact match
   for (const ex of EXERCISES) {
     if (
+      ex.id.toLowerCase() === clean ||
       ex.nameFa.toLowerCase().replace(/\u200c/g, ' ') === clean ||
       ex.nameEn.toLowerCase() === clean ||
       ex.aliases.some((a) => a.toLowerCase().replace(/[\u200c\-_]/g, ' ') === clean)
@@ -492,7 +2700,6 @@ export function matchExerciseByName(rawName) {
       return ex;
     }
   }
-  // Substring match
   for (const ex of EXERCISES) {
     const names = [ex.nameFa, ex.nameEn, ...ex.aliases];
     if (

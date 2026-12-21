@@ -397,32 +397,77 @@ export function getSampleMonthlyJSON() {
   );
 }
 
-export function getGeminiMonthlyPrompt() {
-  const catalog = EXERCISES.map((e) => `${e.id}: ${e.nameFa}`).join('\n');
-  return `به‌عنوان مربی حرفه‌ای بدنسازی، یک برنامه کامل ۱ ماهه (۴ هفته‌ای) با اضافه بار تدریجی برای من طراحی کن.
-خروجی را فقط و فقط به صورت یک JSON معتبر (بدون توضیح اضافی) مطابق این ساختار بده:
+export function getGeminiMonthlyPrompt(opts = {}) {
+  const {
+    goal = 'عضله‌سازی و تناسب اندام',
+    level = 'متوسط',
+    daysPerWeek = 4,
+    sessionMinutes = 60,
+    equipment = 'باشگاه کامل (دستگاه، هالتر، دمبل، هوازی)',
+    includeCardio = true,
+    includeBodyweight = true,
+    notes = ''
+  } = opts;
+
+  const grouped = {};
+  for (const e of EXERCISES) {
+    if (!grouped[e.muscleGroup]) grouped[e.muscleGroup] = [];
+    grouped[e.muscleGroup].push(`${e.id} (${e.nameFa})`);
+  }
+  const groupNames = {
+    chest: 'سینه',
+    back: 'پشت و زیربغل',
+    legs: 'پا و باسن',
+    shoulders: 'سرشانه',
+    arms: 'بازو',
+    core: 'شکم و مرکزی',
+    cardio: 'هوازی و HIIT'
+  };
+  const catalog = Object.entries(grouped)
+    .map(([k, list]) => `- ${groupNames[k] || k}: ${list.join(', ')}`)
+    .join('\n');
+
+  const prefs = [
+    `• هدف اصلی: ${goal}`,
+    `• سطح تجربه: ${level}`,
+    `• تعداد روز تمرین در هفته: ${daysPerWeek} روز`,
+    `• مدت زمان تقریبی هر جلسه: حدود ${sessionMinutes} دقیقه`,
+    `• تجهیزات در دسترس: ${equipment}`,
+    `• حرکات هوازی / HIIT: ${includeCardio ? 'حتماً در برنامه گنجانده شود' : 'اختیاری / حداقلی'}`,
+    `• حرکات وزن بدن / فانکشنال: ${includeBodyweight ? 'ترکیب خوبی از حرکات وزن بدن هم وجود داشته باشد' : 'ترجیحاً تمرکز روی وزنه و دستگاه'}`
+  ];
+  if (notes && notes.trim()) {
+    prefs.push(`• توضیحات، آسیب‌دیدگی‌ها یا ترجیحات خاص: ${notes.trim()}`);
+  }
+
+  return `به‌عنوان مربی حرفه‌ای بدنسازی و علوم تمرین، یک برنامه کامل و اصولی ۱ ماهه (۴ هفته‌ای) با ساختار و متدولوژی تمرینی دلخواه خودت (هر نوع اسپلیت، مدل تمرین، شدت، ست/تکرار، زمان استراحت و روند پیشرفتی که برای هدف من بهترین است) طراحی کن. هیچ محدودیتی در انتخاب مدل تمرین یا چیدمان جلسات نیست — فقط خود حرکات را تا جای ممکن از لیست استاندارد زیر انتخاب کن تا آموزش تصویری و گیف واقعی آن‌ها داخل اپلیکیشن من به‌طور خودکار نمایش داده شود.
+
+مشخصات و ترجیحات من:
+${prefs.join('\n')}
+
+خروجی را فقط و فقط به صورت یک JSON معتبر مطابق این ساختار بده:
 
 {
-  "name": "نام برنامه ۱ ماهه",
-  "description": "توضیح کوتاه هدف برنامه",
+  "name": "نام برنامه",
+  "description": "توضیح کوتاه درباره منطق و مدل تمرین انتخاب‌شده",
   "weeks": [
     {
       "weekNumber": 1,
       "title": "هفته ۱ — عنوان",
-      "notes": "نکته کلیدی هفته",
+      "notes": "راهنمای شدت، ریکاوری و هدف این هفته",
       "days": [
         {
-          "title": "جلسه ۱ — نام جلسه",
-          "focus": "عضلات هدف",
+          "title": "جلسه ۱ — عنوان آزاد",
+          "focus": "تمرکز جلسه",
           "exercises": [
             {
               "exerciseId": "شناسه از لیست زیر",
               "name": "نام فارسی حرکت",
               "sets": 4,
-              "reps": "8-12",
+              "reps": "8-12 یا 20 دقیقه",
               "restSec": 75,
               "targetWeight": "",
-              "note": "نکته اجرایی کوتاه"
+              "note": "نکته اجرایی، تمپو یا RPE"
             }
           ]
         }
@@ -431,8 +476,6 @@ export function getGeminiMonthlyPrompt() {
   ]
 }
 
-شناسه‌های مجاز برای اتصال خودکار به آموزش تصویری داخل اپ:
-${catalog}
-
-مشخصات من: [اینجا هدف، سطح، تعداد روز در هفته و تجهیزاتت را بنویس]`;
+لیست کامل ${EXERCISES.length} حرکت استاندارد (بدنسازی، وزن بدن و هوازی) متصل به گیف و آموزش تصویری در اپ من:
+${catalog}`;
 }
