@@ -1,0 +1,442 @@
+{
+  "name": "برنامه ۱ ماهه نمونه (۴ هفته)",
+  "description": "این فایل را در ریشه ریپازیتوری roozbehtrainer با نام plan.json قرار بده تا اپ مستقیم بخواند.",
+  "weeks": [
+    {
+      "weekNumber": 1,
+      "title": "هفته 1",
+      "notes": "تمرکز روی اجرای صحیح و اضافه بار تدریجی",
+      "days": [
+        {
+          "title": "جلسه ۱ — فشار (Push)",
+          "focus": "سینه، سرشانه، پشت بازو",
+          "exercises": [
+            {
+              "exerciseId": "bench_press",
+              "name": "پرس سینه هالتر",
+              "sets": 3,
+              "reps": "8-12",
+              "restSec": 90
+            },
+            {
+              "exerciseId": "incline_db_press",
+              "name": "پرس بالاسینه دمبل",
+              "sets": 3,
+              "reps": "10-12",
+              "restSec": 75
+            },
+            {
+              "exerciseId": "ohp",
+              "name": "پرس سرشانه هالتر/دمبل",
+              "sets": 3,
+              "reps": "8-10",
+              "restSec": 75
+            },
+            {
+              "exerciseId": "tricep_pushdown",
+              "name": "پشت بازو سیم‌کش",
+              "sets": 3,
+              "reps": "12",
+              "restSec": 60
+            }
+          ]
+        },
+        {
+          "title": "جلسه ۲ — کشش (Pull)",
+          "focus": "زیربغل، پشت، جلو بازو",
+          "exercises": [
+            {
+              "exerciseId": "lat_pulldown",
+              "name": "زیربغل سیم‌کش دست‌باز",
+              "sets": 3,
+              "reps": "10-12",
+              "restSec": 75
+            },
+            {
+              "exerciseId": "barbell_row",
+              "name": "زیربغل هالتر خم",
+              "sets": 3,
+              "reps": "8-10",
+              "restSec": 90
+            },
+            {
+              "exerciseId": "bicep_curl",
+              "name": "جلو بازو دمبل ایستاده",
+              "sets": 3,
+              "reps": "10-12",
+              "restSec": 60
+            },
+            {
+              "exerciseId": "plank",
+              "name": "پلانک (ثابت)",
+              "sets": 3,
+              "reps": "45 ثانیه",
+              "restSec": 45
+            }
+          ]
+        },
+        {
+          "title": "جلسه ۳ — پا و شکم (Legs)",
+          "focus": "چهارسر، همسترینگ، مرکزی",
+          "exercises": [
+            {
+              "exerciseId": "squat",
+              "name": "اسکوات هالتر",
+              "sets": 3,
+              "reps": "8-12",
+              "restSec": 90
+            },
+            {
+              "exerciseId": "rdl",
+              "name": "ددلیفت رومانیایی",
+              "sets": 3,
+              "reps": "10",
+              "restSec": 90
+            },
+            {
+              "exerciseId": "leg_press",
+              "name": "پرس پا دستگاه",
+              "sets": 3,
+              "reps": "12",
+              "restSec": 75
+            },
+            {
+              "exerciseId": "crunch",
+              "name": "کرانچ شکم",
+              "sets": 3,
+              "reps": "15-20",
+              "restSec": 45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekNumber": 2,
+      "title": "هفته 2",
+      "notes": "تمرکز روی اجرای صحیح و اضافه بار تدریجی",
+      "days": [
+        {
+          "title": "جلسه ۱ — فشار (Push)",
+          "focus": "سینه، سرشانه، پشت بازو",
+          "exercises": [
+            {
+              "exerciseId": "bench_press",
+              "name": "پرس سینه هالتر",
+              "sets": 4,
+              "reps": "8-12",
+              "restSec": 90
+            },
+            {
+              "exerciseId": "incline_db_press",
+              "name": "پرس بالاسینه دمبل",
+              "sets": 3,
+              "reps": "10-12",
+              "restSec": 75
+            },
+            {
+              "exerciseId": "ohp",
+              "name": "پرس سرشانه هالتر/دمبل",
+              "sets": 3,
+              "reps": "8-10",
+              "restSec": 75
+            },
+            {
+              "exerciseId": "tricep_pushdown",
+              "name": "پشت بازو سیم‌کش",
+              "sets": 3,
+              "reps": "12",
+              "restSec": 60
+            }
+          ]
+        },
+        {
+          "title": "جلسه ۲ — کشش (Pull)",
+          "focus": "زیربغل، پشت، جلو بازو",
+          "exercises": [
+            {
+              "exerciseId": "lat_pulldown",
+              "name": "زیربغل سیم‌کش دست‌باز",
+              "sets": 4,
+              "reps": "10-12",
+              "restSec": 75
+            },
+            {
+              "exerciseId": "barbell_row",
+              "name": "زیربغل هالتر خم",
+              "sets": 3,
+              "reps": "8-10",
+              "restSec": 90
+            },
+            {
+              "exerciseId": "bicep_curl",
+              "name": "جلو بازو دمبل ایستاده",
+              "sets": 3,
+              "reps": "10-12",
+              "restSec": 60
+            },
+            {
+              "exerciseId": "plank",
+              "name": "پلانک (ثابت)",
+              "sets": 3,
+              "reps": "45 ثانیه",
+              "restSec": 45
+            }
+          ]
+        },
+        {
+          "title": "جلسه ۳ — پا و شکم (Legs)",
+          "focus": "چهارسر، همسترینگ، مرکزی",
+          "exercises": [
+            {
+              "exerciseId": "squat",
+              "name": "اسکوات هالتر",
+              "sets": 4,
+              "reps": "8-12",
+              "restSec": 90
+            },
+            {
+              "exerciseId": "rdl",
+              "name": "ددلیفت رومانیایی",
+              "sets": 3,
+              "reps": "10",
+              "restSec": 90
+            },
+            {
+              "exerciseId": "leg_press",
+              "name": "پرس پا دستگاه",
+              "sets": 3,
+              "reps": "12",
+              "restSec": 75
+            },
+            {
+              "exerciseId": "crunch",
+              "name": "کرانچ شکم",
+              "sets": 3,
+              "reps": "15-20",
+              "restSec": 45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekNumber": 3,
+      "title": "هفته 3",
+      "notes": "تمرکز روی اجرای صحیح و اضافه بار تدریجی",
+      "days": [
+        {
+          "title": "جلسه ۱ — فشار (Push)",
+          "focus": "سینه، سرشانه، پشت بازو",
+          "exercises": [
+            {
+              "exerciseId": "bench_press",
+              "name": "پرس سینه هالتر",
+              "sets": 4,
+              "reps": "8-12",
+              "restSec": 90
+            },
+            {
+              "exerciseId": "incline_db_press",
+              "name": "پرس بالاسینه دمبل",
+              "sets": 3,
+              "reps": "10-12",
+              "restSec": 75
+            },
+            {
+              "exerciseId": "ohp",
+              "name": "پرس سرشانه هالتر/دمبل",
+              "sets": 3,
+              "reps": "8-10",
+              "restSec": 75
+            },
+            {
+              "exerciseId": "tricep_pushdown",
+              "name": "پشت بازو سیم‌کش",
+              "sets": 3,
+              "reps": "12",
+              "restSec": 60
+            }
+          ]
+        },
+        {
+          "title": "جلسه ۲ — کشش (Pull)",
+          "focus": "زیربغل، پشت، جلو بازو",
+          "exercises": [
+            {
+              "exerciseId": "lat_pulldown",
+              "name": "زیربغل سیم‌کش دست‌باز",
+              "sets": 4,
+              "reps": "10-12",
+              "restSec": 75
+            },
+            {
+              "exerciseId": "barbell_row",
+              "name": "زیربغل هالتر خم",
+              "sets": 3,
+              "reps": "8-10",
+              "restSec": 90
+            },
+            {
+              "exerciseId": "bicep_curl",
+              "name": "جلو بازو دمبل ایستاده",
+              "sets": 3,
+              "reps": "10-12",
+              "restSec": 60
+            },
+            {
+              "exerciseId": "plank",
+              "name": "پلانک (ثابت)",
+              "sets": 3,
+              "reps": "45 ثانیه",
+              "restSec": 45
+            }
+          ]
+        },
+        {
+          "title": "جلسه ۳ — پا و شکم (Legs)",
+          "focus": "چهارسر، همسترینگ، مرکزی",
+          "exercises": [
+            {
+              "exerciseId": "squat",
+              "name": "اسکوات هالتر",
+              "sets": 4,
+              "reps": "8-12",
+              "restSec": 90
+            },
+            {
+              "exerciseId": "rdl",
+              "name": "ددلیفت رومانیایی",
+              "sets": 3,
+              "reps": "10",
+              "restSec": 90
+            },
+            {
+              "exerciseId": "leg_press",
+              "name": "پرس پا دستگاه",
+              "sets": 3,
+              "reps": "12",
+              "restSec": 75
+            },
+            {
+              "exerciseId": "crunch",
+              "name": "کرانچ شکم",
+              "sets": 3,
+              "reps": "15-20",
+              "restSec": 45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekNumber": 4,
+      "title": "هفته 4",
+      "notes": "تمرکز روی اجرای صحیح و اضافه بار تدریجی",
+      "days": [
+        {
+          "title": "جلسه ۱ — فشار (Push)",
+          "focus": "سینه، سرشانه، پشت بازو",
+          "exercises": [
+            {
+              "exerciseId": "bench_press",
+              "name": "پرس سینه هالتر",
+              "sets": 3,
+              "reps": "8-12",
+              "restSec": 90
+            },
+            {
+              "exerciseId": "incline_db_press",
+              "name": "پرس بالاسینه دمبل",
+              "sets": 3,
+              "reps": "10-12",
+              "restSec": 75
+            },
+            {
+              "exerciseId": "ohp",
+              "name": "پرس سرشانه هالتر/دمبل",
+              "sets": 3,
+              "reps": "8-10",
+              "restSec": 75
+            },
+            {
+              "exerciseId": "tricep_pushdown",
+              "name": "پشت بازو سیم‌کش",
+              "sets": 3,
+              "reps": "12",
+              "restSec": 60
+            }
+          ]
+        },
+        {
+          "title": "جلسه ۲ — کشش (Pull)",
+          "focus": "زیربغل، پشت، جلو بازو",
+          "exercises": [
+            {
+              "exerciseId": "lat_pulldown",
+              "name": "زیربغل سیم‌کش دست‌باز",
+              "sets": 3,
+              "reps": "10-12",
+              "restSec": 75
+            },
+            {
+              "exerciseId": "barbell_row",
+              "name": "زیربغل هالتر خم",
+              "sets": 3,
+              "reps": "8-10",
+              "restSec": 90
+            },
+            {
+              "exerciseId": "bicep_curl",
+              "name": "جلو بازو دمبل ایستاده",
+              "sets": 3,
+              "reps": "10-12",
+              "restSec": 60
+            },
+            {
+              "exerciseId": "plank",
+              "name": "پلانک (ثابت)",
+              "sets": 3,
+              "reps": "45 ثانیه",
+              "restSec": 45
+            }
+          ]
+        },
+        {
+          "title": "جلسه ۳ — پا و شکم (Legs)",
+          "focus": "چهارسر، همسترینگ، مرکزی",
+          "exercises": [
+            {
+              "exerciseId": "squat",
+              "name": "اسکوات هالتر",
+              "sets": 3,
+              "reps": "8-12",
+              "restSec": 90
+            },
+            {
+              "exerciseId": "rdl",
+              "name": "ددلیفت رومانیایی",
+              "sets": 3,
+              "reps": "10",
+              "restSec": 90
+            },
+            {
+              "exerciseId": "leg_press",
+              "name": "پرس پا دستگاه",
+              "sets": 3,
+              "reps": "12",
+              "restSec": 75
+            },
+            {
+              "exerciseId": "crunch",
+              "name": "کرانچ شکم",
+              "sets": 3,
+              "reps": "15-20",
+              "restSec": 45
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "مربی من | پرسونال ترینر هوشمند",
+  "short_name": "مربی من",
+  "description": "اپلیکیشن مربی شخصی فارسی با تولید برنامه، ایمپورت و آموزش تصویری حرکات",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "fa",
+  "background_color": "#090d12",
+  "theme_color": "#090d12",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
