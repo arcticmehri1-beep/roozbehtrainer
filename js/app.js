@@ -264,8 +264,9 @@ function openExerciseModal(exerciseId) {
   document.getElementById('modalExTitle').textContent = ex.nameFa;
   document.getElementById('modalExEn').textContent = ex.nameEn;
 
+  const hasRealGif = Boolean(ex.gifUrl);
   const hasPhotos = Array.isArray(ex.images) && ex.images.length >= 2;
-  let mode = hasPhotos ? 'photo' : 'svg';
+  let mode = hasRealGif ? 'gif' : 'svg';
   let paused = false;
   let slow = false;
   let frameIdx = 0;
@@ -278,7 +279,32 @@ function openExerciseModal(exerciseId) {
     if (!slot) return;
     stopModalMedia();
 
-    if (mode === 'photo' && hasPhotos) {
+    if (mode === 'gif' && hasRealGif) {
+      slot.innerHTML = `
+        <div class="photo-gif-stage" style="background:#ffffff;">
+          <img src="${ex.gifUrl}" alt="${ex.nameFa}" class="active" id="realGifImg" style="object-fit:contain;" />
+          <div class="anim-phase-badge">گیف واقعی حرکت</div>
+        </div>
+        <div class="anim-controls">
+          <div class="btn-row" style="flex-wrap:wrap;">
+            <button class="btn btn-secondary btn-sm" id="switchModeBtn">🦴 شماتیک آفلاین (حرفه‌ای)</button>
+          </div>
+          <span class="pill-badge" style="margin:0;">${groupInfo.label}</span>
+        </div>
+        <div class="muted" style="font-size:10px; text-align:center; margin-top:4px;">
+          © Gym visual — <a href="https://gymvisual.com/" target="_blank" rel="noopener" style="color:var(--cyan);">gymvisual.com</a>
+        </div>
+      `;
+      const gifEl = document.getElementById('realGifImg');
+      gifEl.onerror = () => {
+        mode = 'svg';
+        renderVisual();
+      };
+      document.getElementById('switchModeBtn').onclick = () => {
+        mode = 'svg';
+        renderVisual();
+      };
+    } else if (mode === 'photo' && hasPhotos) {
       slot.innerHTML = `
         <div class="photo-gif-stage" id="photoGifStage">
           <img src="${ex.images[0]}" alt="${ex.nameFa} - شروع" class="active" id="gifImg0" />
@@ -346,7 +372,7 @@ function openExerciseModal(exerciseId) {
           <div class="btn-row" style="flex-wrap:wrap;">
             <button class="btn btn-secondary btn-sm" id="toggleAnimBtn">⏸ توقف</button>
             <button class="btn btn-secondary btn-sm" id="toggleSlowBtn">🐢 آهسته</button>
-            ${hasPhotos ? `<button class="btn btn-secondary btn-sm" id="switchModeBtn">🖼 نمایش واقعی</button>` : ''}
+            ${hasRealGif ? `<button class="btn btn-secondary btn-sm" id="switchModeBtn">🎬 گیف واقعی</button>` : hasPhotos ? `<button class="btn btn-secondary btn-sm" id="switchModeBtn">🖼 عکس واقعی</button>` : ''}
           </div>
           <span class="pill-badge" style="margin:0;">${groupInfo.label} • ${EQUIPMENT_LABELS[ex.equipment] || ex.equipment}</span>
         </div>
@@ -363,7 +389,7 @@ function openExerciseModal(exerciseId) {
       const switchBtn = document.getElementById('switchModeBtn');
       if (switchBtn) {
         switchBtn.onclick = () => {
-          mode = 'photo';
+          mode = hasRealGif ? 'gif' : 'photo';
           renderVisual();
         };
       }

@@ -55,7 +55,9 @@ export const EXERCISES = [
     "mistakes": [
       "باز کردن بیش‌ازحد آرنج‌ها (۹۰ درجه).",
       "ضربه زدن میله به سینه یا بلند شدن باسن."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0025-EIeI8Vf.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0025-EIeI8Vf.jpg"
   },
   {
     "id": "incline_db_press",
@@ -76,7 +78,7 @@ export const EXERCISES = [
     ],
     "equipment": "dumbbell",
     "difficulty": "مبتدی",
-    "animType": "bench_press",
+    "animType": "incline_press",
     "bodyView": "front",
     "highlightIds": [
       "chest",
@@ -95,7 +97,9 @@ export const EXERCISES = [
     "mistakes": [
       "تنظیم شیب نیمکت خیلی تند (فشار بیش‌ازحد روی سرشانه).",
       "انجام حرکت سریع و بدون کنترل."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0314-ns0SIbU.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0314-ns0SIbU.jpg"
   },
   {
     "id": "incline_bb_press",
@@ -116,7 +120,7 @@ export const EXERCISES = [
     ],
     "equipment": "barbell",
     "difficulty": "متوسط",
-    "animType": "bench_press",
+    "animType": "incline_bb_press",
     "bodyView": "front",
     "highlightIds": [
       "chest",
@@ -135,7 +139,9 @@ export const EXERCISES = [
     "mistakes": [
       "جدا شدن شانه از پشتی نیمکت.",
       "ضربه زدن میله به قفسه سینه."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0047-3TZduzM.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0047-3TZduzM.jpg"
   },
   {
     "id": "decline_bb_press",
@@ -156,7 +162,7 @@ export const EXERCISES = [
     ],
     "equipment": "barbell",
     "difficulty": "متوسط",
-    "animType": "bench_press",
+    "animType": "decline_press",
     "bodyView": "front",
     "highlightIds": [
       "chest"
@@ -174,7 +180,9 @@ export const EXERCISES = [
     "mistakes": [
       "استفاده از وزنه خیلی سنگین بدون مراقب.",
       "قفل شدید آرنج‌ها."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0033-GrO65fd.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0033-GrO65fd.jpg"
   },
   {
     "id": "flat_db_press",
@@ -195,7 +203,7 @@ export const EXERCISES = [
     ],
     "equipment": "dumbbell",
     "difficulty": "مبتدی",
-    "animType": "bench_press",
+    "animType": "flat_db_press",
     "bodyView": "front",
     "highlightIds": [
       "chest"
@@ -213,7 +221,9 @@ export const EXERCISES = [
     "mistakes": [
       "افتادن بیش‌ازحد مچ دست‌ها به عقب.",
       "کوبیدن دمبل‌ها در بالای حرکت."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0289-SpYC0Kp.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0289-SpYC0Kp.jpg"
   },
   {
     "id": "db_fly",
@@ -250,7 +260,9 @@ export const EXERCISES = [
     "mistakes": [
       "پایین آوردن بیش‌ازحد دست‌ها و آسیب شانه.",
       "تبدیل حرکت به پرس سینه."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0308-yz9nUhF.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0308-yz9nUhF.jpg"
   },
   {
     "id": "cable_crossover",
@@ -271,7 +283,7 @@ export const EXERCISES = [
     ],
     "equipment": "machine",
     "difficulty": "مبتدی",
-    "animType": "fly",
+    "animType": "cable_crossover",
     "bodyView": "front",
     "highlightIds": [
       "chest"
@@ -288,7 +300,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "تاب دادن کمر برای کشیدن وزنه سنگین."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0227-Pr9Rhf4.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0227-Pr9Rhf4.jpg"
   },
   {
     "id": "pec_deck",
@@ -309,7 +323,7 @@ export const EXERCISES = [
     ],
     "equipment": "machine",
     "difficulty": "مبتدی",
-    "animType": "fly",
+    "animType": "pec_deck",
     "bodyView": "front",
     "highlightIds": [
       "chest"
@@ -326,7 +340,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "بالا انداختن شانه‌ها هنگام انقباض."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0596-v3xmPAR.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0596-v3xmPAR.jpg"
   },
   {
     "id": "pushup",
@@ -368,7 +384,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "افتادن کمر یا بالا بردن زیاد باسن."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0662-I4hDWkc.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0662-I4hDWkc.jpg"
   },
   {
     "id": "chest_dips",
@@ -389,7 +407,7 @@ export const EXERCISES = [
     ],
     "equipment": "bodyweight",
     "difficulty": "متوسط",
-    "animType": "pushup",
+    "animType": "dips",
     "bodyView": "front",
     "highlightIds": [
       "chest",
@@ -407,7 +425,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "پایین رفتن بیش‌ازحد و فشار روی مفصل شانه."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0251-9WTm7dq.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0251-9WTm7dq.jpg"
   },
   {
     "id": "lat_pulldown",
@@ -446,7 +466,9 @@ export const EXERCISES = [
     "mistakes": [
       "کشیدن میله به پشت گردن.",
       "تاب خوردن شدید به عقب."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/2330-LEprlgG.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/2330-LEprlgG.jpg"
   },
   {
     "id": "close_lat_pulldown",
@@ -466,7 +488,7 @@ export const EXERCISES = [
     ],
     "equipment": "machine",
     "difficulty": "مبتدی",
-    "animType": "pulldown",
+    "animType": "close_lat_pulldown",
     "bodyView": "back",
     "highlightIds": [
       "back",
@@ -484,7 +506,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "قوز کردن شانه یا استفاده از ضربه کمر."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/2616-4c9BhzB.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Front_Lat_Pulldown/0.jpg"
   },
   {
     "id": "barbell_row",
@@ -506,7 +530,7 @@ export const EXERCISES = [
     ],
     "equipment": "barbell",
     "difficulty": "متوسط",
-    "animType": "row",
+    "animType": "barbell_row",
     "bodyView": "back",
     "highlightIds": [
       "back"
@@ -523,7 +547,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "قوز کردن کمر و گرد شدن ستون فقرات."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0027-eZyBC3j.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0027-eZyBC3j.jpg"
   },
   {
     "id": "db_row",
@@ -545,7 +571,7 @@ export const EXERCISES = [
     ],
     "equipment": "dumbbell",
     "difficulty": "مبتدی",
-    "animType": "row",
+    "animType": "db_row",
     "bodyView": "back",
     "highlightIds": [
       "back"
@@ -562,7 +588,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "چرخاندن زیاد تنه هنگام بالا کشیدن."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0293-BJ0Hz5L.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0293-BJ0Hz5L.jpg"
   },
   {
     "id": "seated_cable_row",
@@ -585,7 +613,7 @@ export const EXERCISES = [
     ],
     "equipment": "machine",
     "difficulty": "مبتدی",
-    "animType": "row",
+    "animType": "seated_row",
     "bodyView": "back",
     "highlightIds": [
       "back"
@@ -602,7 +630,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "خم و راست کردن بیش‌ازحد کمر به عقب و جلو."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0861-fUBheHs.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0861-fUBheHs.jpg"
   },
   {
     "id": "t_bar_row",
@@ -624,7 +654,7 @@ export const EXERCISES = [
     ],
     "equipment": "barbell",
     "difficulty": "متوسط",
-    "animType": "row",
+    "animType": "t_bar_row",
     "bodyView": "back",
     "highlightIds": [
       "back"
@@ -641,7 +671,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "گرد شدن کمر در انتهای ست."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0606-aaXr7ld.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0606-aaXr7ld.jpg"
   },
   {
     "id": "pullup",
@@ -664,7 +696,7 @@ export const EXERCISES = [
     ],
     "equipment": "bodyweight",
     "difficulty": "حرفه‌ای",
-    "animType": "pulldown",
+    "animType": "pullup",
     "bodyView": "back",
     "highlightIds": [
       "back",
@@ -683,7 +715,9 @@ export const EXERCISES = [
     "mistakes": [
       "تاب خوردن با پاها.",
       "دامنه حرکتی ناقص."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0652-lBDjFxJ.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0652-lBDjFxJ.jpg"
   },
   {
     "id": "straight_arm_pulldown",
@@ -704,7 +738,7 @@ export const EXERCISES = [
     ],
     "equipment": "machine",
     "difficulty": "مبتدی",
-    "animType": "pulldown",
+    "animType": "straight_arm_pd",
     "bodyView": "back",
     "highlightIds": [
       "back"
@@ -721,7 +755,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "خم کردن زیاد آرنج و درگیر کردن پشت بازو."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0238-x69MAlq.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0238-x69MAlq.jpg"
   },
   {
     "id": "face_pull",
@@ -742,7 +778,7 @@ export const EXERCISES = [
     ],
     "equipment": "machine",
     "difficulty": "مبتدی",
-    "animType": "row",
+    "animType": "face_pull",
     "bodyView": "back",
     "highlightIds": [
       "shoulders",
@@ -760,7 +796,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "استفاده از وزنه‌های سنگین و افتادن کمر به عقب."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0202-yUdIGNs.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0202-yUdIGNs.jpg"
   },
   {
     "id": "squat",
@@ -801,7 +839,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "جمع شدن زانوها به داخل یا بلند شدن پاشنه."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0043-qXTaZnJ.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0043-qXTaZnJ.jpg"
   },
   {
     "id": "front_squat",
@@ -822,7 +862,7 @@ export const EXERCISES = [
     ],
     "equipment": "barbell",
     "difficulty": "حرفه‌ای",
-    "animType": "squat",
+    "animType": "front_squat",
     "bodyView": "front",
     "highlightIds": [
       "legs",
@@ -840,7 +880,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "افتادن آرنج‌ها و گرد شدن پشت."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0042-zG0zs85.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0042-zG0zs85.jpg"
   },
   {
     "id": "goblet_squat",
@@ -861,7 +903,7 @@ export const EXERCISES = [
     ],
     "equipment": "dumbbell",
     "difficulty": "مبتدی",
-    "animType": "squat",
+    "animType": "goblet_squat",
     "bodyView": "front",
     "highlightIds": [
       "legs"
@@ -878,7 +920,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "قوز کردن کمر به جلو."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1760-yn8yg1r.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/1760-yn8yg1r.jpg"
   },
   {
     "id": "leg_press",
@@ -899,7 +943,7 @@ export const EXERCISES = [
     ],
     "equipment": "machine",
     "difficulty": "مبتدی",
-    "animType": "squat",
+    "animType": "leg_press",
     "bodyView": "front",
     "highlightIds": [
       "legs"
@@ -916,7 +960,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "قفل کردن کامل زانوها یا جدا شدن باسن."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1463-2Qh2J1e.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/1463-2Qh2J1e.jpg"
   },
   {
     "id": "rdl",
@@ -938,7 +984,7 @@ export const EXERCISES = [
     ],
     "equipment": "barbell",
     "difficulty": "متوسط",
-    "animType": "deadlift",
+    "animType": "rdl",
     "bodyView": "back",
     "highlightIds": [
       "legs",
@@ -956,7 +1002,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "قوز کردن کمر یا فاصله گرفتن هالتر از بدن."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0085-wQ2c4XD.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0085-wQ2c4XD.jpg"
   },
   {
     "id": "deadlift",
@@ -999,7 +1047,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "کشیدن وزنه با کمر گرد."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0032-ila4NZS.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0032-ila4NZS.jpg"
   },
   {
     "id": "lunges",
@@ -1022,7 +1072,7 @@ export const EXERCISES = [
     ],
     "equipment": "dumbbell",
     "difficulty": "مبتدی",
-    "animType": "squat",
+    "animType": "lunges",
     "bodyView": "front",
     "highlightIds": [
       "legs"
@@ -1039,7 +1089,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "برخورد شدید زانوی عقب به زمین."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0336-RRWFUcw.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0336-RRWFUcw.jpg"
   },
   {
     "id": "leg_extension",
@@ -1059,7 +1111,7 @@ export const EXERCISES = [
     ],
     "equipment": "machine",
     "difficulty": "مبتدی",
-    "animType": "squat",
+    "animType": "leg_extension",
     "bodyView": "front",
     "highlightIds": [
       "legs"
@@ -1076,7 +1128,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "ضربه زدن سریع برای بالا بردن وزنه."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0585-my33uHU.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0585-my33uHU.jpg"
   },
   {
     "id": "lying_leg_curl",
@@ -1097,7 +1151,7 @@ export const EXERCISES = [
     ],
     "equipment": "machine",
     "difficulty": "مبتدی",
-    "animType": "deadlift",
+    "animType": "leg_curl",
     "bodyView": "back",
     "highlightIds": [
       "legs"
@@ -1114,7 +1168,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "بلند کردن باسن از روی تشک دستگاه."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0586-17lJ1kr.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0586-17lJ1kr.jpg"
   },
   {
     "id": "seated_leg_curl",
@@ -1133,7 +1189,7 @@ export const EXERCISES = [
     ],
     "equipment": "machine",
     "difficulty": "مبتدی",
-    "animType": "deadlift",
+    "animType": "seated_leg_curl",
     "bodyView": "back",
     "highlightIds": [
       "legs"
@@ -1150,7 +1206,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "رها کردن ناگهانی وزنه."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0599-Zg3XY7P.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0599-Zg3XY7P.jpg"
   },
   {
     "id": "hip_thrust",
@@ -1171,7 +1229,7 @@ export const EXERCISES = [
     ],
     "equipment": "barbell",
     "difficulty": "متوسط",
-    "animType": "deadlift",
+    "animType": "hip_thrust",
     "bodyView": "back",
     "highlightIds": [
       "legs"
@@ -1188,7 +1246,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "قوس بیش‌ازحد کمر به جای انقباض باسن."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1409-qKBpF7I.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/1409-qKBpF7I.jpg"
   },
   {
     "id": "standing_calf_raise",
@@ -1208,7 +1268,7 @@ export const EXERCISES = [
     ],
     "equipment": "machine",
     "difficulty": "مبتدی",
-    "animType": "squat",
+    "animType": "calf_raise",
     "bodyView": "back",
     "highlightIds": [
       "legs"
@@ -1224,7 +1284,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "انجام حرکت با ضربه و پرش سریع."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0605-ykUOVze.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0605-ykUOVze.jpg"
   },
   {
     "id": "seated_calf_raise",
@@ -1243,7 +1305,7 @@ export const EXERCISES = [
     ],
     "equipment": "machine",
     "difficulty": "مبتدی",
-    "animType": "squat",
+    "animType": "seated_calf_raise",
     "bodyView": "back",
     "highlightIds": [
       "legs"
@@ -1259,7 +1321,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "حرکت نصفه و خیلی سریع."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0594-bOOdeyc.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0594-bOOdeyc.jpg"
   },
   {
     "id": "ohp",
@@ -1299,7 +1363,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "خم کردن بیش‌ازحد کمر به عقب."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0091-kTbSH9h.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0091-kTbSH9h.jpg"
   },
   {
     "id": "db_shoulder_press",
@@ -1319,7 +1385,7 @@ export const EXERCISES = [
     ],
     "equipment": "dumbbell",
     "difficulty": "مبتدی",
-    "animType": "ohp",
+    "animType": "db_shoulder_press",
     "bodyView": "front",
     "highlightIds": [
       "shoulders"
@@ -1336,7 +1402,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "قفل کردن شدید آرنج در بالای حرکت."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0405-znQUdHY.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0405-znQUdHY.jpg"
   },
   {
     "id": "arnold_press",
@@ -1356,7 +1424,7 @@ export const EXERCISES = [
     ],
     "equipment": "dumbbell",
     "difficulty": "متوسط",
-    "animType": "ohp",
+    "animType": "arnold_press",
     "bodyView": "front",
     "highlightIds": [
       "shoulders"
@@ -1373,7 +1441,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "تاب خوردن گردن و کمر."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/2137-Xy4jlWA.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/2137-Xy4jlWA.jpg"
   },
   {
     "id": "lateral_raise",
@@ -1394,7 +1464,7 @@ export const EXERCISES = [
     ],
     "equipment": "dumbbell",
     "difficulty": "مبتدی",
-    "animType": "fly",
+    "animType": "lateral_raise",
     "bodyView": "front",
     "highlightIds": [
       "shoulders"
@@ -1411,7 +1481,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "بالا انداختن شانه یا تاب دادن بالاتنه."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0334-DsgkuIt.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0334-DsgkuIt.jpg"
   },
   {
     "id": "front_raise",
@@ -1431,7 +1503,7 @@ export const EXERCISES = [
     ],
     "equipment": "dumbbell",
     "difficulty": "مبتدی",
-    "animType": "ohp",
+    "animType": "front_raise",
     "bodyView": "front",
     "highlightIds": [
       "shoulders"
@@ -1447,7 +1519,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "بالا بردن بیش‌ازحد وزنه با ضربه."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0310-3eGE2JC.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0310-3eGE2JC.jpg"
   },
   {
     "id": "rear_delt_raise",
@@ -1468,7 +1542,7 @@ export const EXERCISES = [
     ],
     "equipment": "dumbbell",
     "difficulty": "مبتدی",
-    "animType": "fly",
+    "animType": "rear_delt_raise",
     "bodyView": "back",
     "highlightIds": [
       "shoulders",
@@ -1486,7 +1560,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "استفاده از وزنه‌های سنگین و بالا آمدن تنه."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0380-v1qBec9.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0380-v1qBec9.jpg"
   },
   {
     "id": "shrug",
@@ -1507,7 +1583,7 @@ export const EXERCISES = [
     ],
     "equipment": "barbell",
     "difficulty": "مبتدی",
-    "animType": "ohp",
+    "animType": "shrug",
     "bodyView": "back",
     "highlightIds": [
       "shoulders",
@@ -1524,7 +1600,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "چرخاندن دایره‌ای شانه‌ها."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0095-dG7tG5y.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0095-dG7tG5y.jpg"
   },
   {
     "id": "barbell_curl",
@@ -1544,7 +1622,7 @@ export const EXERCISES = [
     ],
     "equipment": "barbell",
     "difficulty": "مبتدی",
-    "animType": "curl",
+    "animType": "barbell_curl",
     "bodyView": "front",
     "highlightIds": [
       "arms"
@@ -1561,7 +1639,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "تاب دادن کمر برای بالا بردن وزنه."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0031-25GPyDY.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0031-25GPyDY.jpg"
   },
   {
     "id": "bicep_curl",
@@ -1599,7 +1679,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "حرکت دادن آرنج به جلو و عقب."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1651-1VpF8db.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/1651-1VpF8db.jpg"
   },
   {
     "id": "hammer_curl",
@@ -1620,7 +1702,7 @@ export const EXERCISES = [
     ],
     "equipment": "dumbbell",
     "difficulty": "مبتدی",
-    "animType": "curl",
+    "animType": "hammer_curl",
     "bodyView": "front",
     "highlightIds": [
       "arms"
@@ -1637,7 +1719,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "تاب دادن بالاتنه."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0313-slDvUAU.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0313-slDvUAU.jpg"
   },
   {
     "id": "preacher_curl",
@@ -1657,7 +1741,7 @@ export const EXERCISES = [
     ],
     "equipment": "barbell",
     "difficulty": "مبتدی",
-    "animType": "curl",
+    "animType": "preacher_curl",
     "bodyView": "front",
     "highlightIds": [
       "arms"
@@ -1673,7 +1757,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "رها کردن سریع وزنه در پایین‌ترین نقطه."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0070-qOgPVf6.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0070-qOgPVf6.jpg"
   },
   {
     "id": "tricep_pushdown",
@@ -1694,7 +1780,7 @@ export const EXERCISES = [
     ],
     "equipment": "machine",
     "difficulty": "مبتدی",
-    "animType": "curl",
+    "animType": "tricep_pushdown",
     "bodyView": "back",
     "highlightIds": [
       "arms"
@@ -1711,7 +1797,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "جدا کردن آرنج از بدن."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0201-3ZflifB.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0201-3ZflifB.jpg"
   },
   {
     "id": "rope_pushdown",
@@ -1731,7 +1819,7 @@ export const EXERCISES = [
     ],
     "equipment": "machine",
     "difficulty": "مبتدی",
-    "animType": "curl",
+    "animType": "rope_pushdown",
     "bodyView": "back",
     "highlightIds": [
       "arms"
@@ -1747,7 +1835,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "خم شدن بیش‌ازحد روی طناب."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0200-dU605di.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0200-dU605di.jpg"
   },
   {
     "id": "overhead_tricep",
@@ -1767,7 +1857,7 @@ export const EXERCISES = [
     ],
     "equipment": "dumbbell",
     "difficulty": "متوسط",
-    "animType": "ohp",
+    "animType": "overhead_tricep",
     "bodyView": "back",
     "highlightIds": [
       "arms"
@@ -1783,7 +1873,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "باز شدن بیش‌ازحد آرنج‌ها به طرفین."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0430-PdmaD0N.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0430-PdmaD0N.jpg"
   },
   {
     "id": "skull_crusher",
@@ -1804,7 +1896,7 @@ export const EXERCISES = [
     ],
     "equipment": "barbell",
     "difficulty": "متوسط",
-    "animType": "bench_press",
+    "animType": "skull_crusher",
     "bodyView": "back",
     "highlightIds": [
       "arms"
@@ -1820,7 +1912,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "باز شدن زیاد آرنج‌ها و فشار به مفصل."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0060-h8LFzo9.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0060-h8LFzo9.jpg"
   },
   {
     "id": "plank",
@@ -1857,7 +1951,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "افتادن لگن به پایین یا حبس نفس."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0464-CosupLu.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0464-CosupLu.jpg"
   },
   {
     "id": "side_plank",
@@ -1878,7 +1974,7 @@ export const EXERCISES = [
     ],
     "equipment": "bodyweight",
     "difficulty": "متوسط",
-    "animType": "plank",
+    "animType": "side_plank",
     "bodyView": "front",
     "highlightIds": [
       "core"
@@ -1894,7 +1990,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "افتادن لگن به سمت زمین."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/3544-5VXmnV5.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/3544-5VXmnV5.jpg"
   },
   {
     "id": "crunch",
@@ -1932,7 +2030,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "کشیدن گردن با دست‌ها."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0274-TFqbd8t.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0274-TFqbd8t.jpg"
   },
   {
     "id": "hanging_leg_raise",
@@ -1954,7 +2054,7 @@ export const EXERCISES = [
     ],
     "equipment": "bodyweight",
     "difficulty": "حرفه‌ای",
-    "animType": "crunch",
+    "animType": "hanging_leg_raise",
     "bodyView": "front",
     "highlightIds": [
       "core"
@@ -1970,7 +2070,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "تاب خوردن و استفاده از شتاب بدن."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0472-I3tsCnC.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0472-I3tsCnC.jpg"
   },
   {
     "id": "russian_twist",
@@ -1990,7 +2092,7 @@ export const EXERCISES = [
     ],
     "equipment": "bodyweight",
     "difficulty": "مبتدی",
-    "animType": "crunch",
+    "animType": "russian_twist",
     "bodyView": "front",
     "highlightIds": [
       "core"
@@ -2006,7 +2108,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "فقط دست‌ها را حرکت دادن بدون چرخش تنه."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0687-XVDdcoj.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0687-XVDdcoj.jpg"
   },
   {
     "id": "cable_crunch",
@@ -2026,7 +2130,7 @@ export const EXERCISES = [
     ],
     "equipment": "machine",
     "difficulty": "متوسط",
-    "animType": "crunch",
+    "animType": "cable_crunch",
     "bodyView": "front",
     "highlightIds": [
       "core"
@@ -2042,7 +2146,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "عقب بردن باسن به جای منقبض کردن شکم."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0175-WW95auq.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0175-WW95auq.jpg"
   },
   {
     "id": "mountain_climbers",
@@ -2064,7 +2170,7 @@ export const EXERCISES = [
     ],
     "equipment": "bodyweight",
     "difficulty": "مبتدی",
-    "animType": "pushup",
+    "animType": "mountain_climbers",
     "bodyView": "front",
     "highlightIds": [
       "core",
@@ -2082,7 +2188,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "بالا رفتن بیش‌ازحد باسن یا افتادن کمر."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0630-RJgzwny.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0630-RJgzwny.jpg"
   },
   {
     "id": "running_treadmill",
@@ -2108,7 +2216,7 @@ export const EXERCISES = [
     ],
     "equipment": "machine",
     "difficulty": "مبتدی",
-    "animType": "squat",
+    "animType": "running",
     "bodyView": "front",
     "highlightIds": [
       "legs"
@@ -2125,7 +2233,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "چسبیدن به دسته‌های تردمیل یا گام‌های بیش‌ازحد بلند."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0685-oLrKqDH.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0685-oLrKqDH.jpg"
   },
   {
     "id": "jogging_treadmill",
@@ -2147,7 +2257,7 @@ export const EXERCISES = [
     ],
     "equipment": "machine",
     "difficulty": "مبتدی",
-    "animType": "squat",
+    "animType": "jogging",
     "bodyView": "front",
     "highlightIds": [
       "legs"
@@ -2163,7 +2273,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "شروع با سرعت خیلی زیاد و خستگی زودهنگام."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/3666-rjiM4L3.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/3666-rjiM4L3.jpg"
   },
   {
     "id": "rowing_cardio",
@@ -2187,7 +2299,7 @@ export const EXERCISES = [
     ],
     "equipment": "machine",
     "difficulty": "متوسط",
-    "animType": "row",
+    "animType": "rowing_cardio",
     "bodyView": "back",
     "highlightIds": [
       "back",
@@ -2204,7 +2316,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "کشیدن زودهنگام با بازو و خم کردن کمر."
-    ]
+    ],
+    "gifUrl": null,
+    "thumbUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Rowing_Stationary/0.jpg"
   },
   {
     "id": "cycling_cardio",
@@ -2228,7 +2342,7 @@ export const EXERCISES = [
     ],
     "equipment": "machine",
     "difficulty": "مبتدی",
-    "animType": "squat",
+    "animType": "cycling",
     "bodyView": "front",
     "highlightIds": [
       "legs"
@@ -2244,7 +2358,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "تنظیم بیش‌ازحد پایین یا بالای زین و درد زانو."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/2138-H1PESYI.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/2138-H1PESYI.jpg"
   },
   {
     "id": "elliptical",
@@ -2266,7 +2382,7 @@ export const EXERCISES = [
     ],
     "equipment": "machine",
     "difficulty": "مبتدی",
-    "animType": "squat",
+    "animType": "elliptical",
     "bodyView": "front",
     "highlightIds": [
       "legs"
@@ -2282,7 +2398,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "تکیه دادن بیش‌ازحد وزن بدن روی دسته‌ها."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/2141-rjtuP6X.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/2141-rjtuP6X.jpg"
   },
   {
     "id": "jump_rope",
@@ -2306,7 +2424,7 @@ export const EXERCISES = [
     ],
     "equipment": "bodyweight",
     "difficulty": "متوسط",
-    "animType": "squat",
+    "animType": "jump_rope",
     "bodyView": "front",
     "highlightIds": [
       "legs",
@@ -2323,7 +2441,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "پریدن بیش‌ازحد بلند یا چرخاندن کامل بازوها."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/2612-e1e76I2.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/2612-e1e76I2.jpg"
   },
   {
     "id": "box_jump",
@@ -2346,7 +2466,7 @@ export const EXERCISES = [
     ],
     "equipment": "bodyweight",
     "difficulty": "متوسط",
-    "animType": "squat",
+    "animType": "box_jump",
     "bodyView": "front",
     "highlightIds": [
       "legs"
@@ -2362,7 +2482,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "پریدن پایین با سرعت بدون کنترل (بهتر است پله‌ای پایین بیایید)."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1374-iPm26QU.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/1374-iPm26QU.jpg"
   },
   {
     "id": "bodyweight_squat",
@@ -2384,7 +2506,7 @@ export const EXERCISES = [
     ],
     "equipment": "bodyweight",
     "difficulty": "مبتدی",
-    "animType": "squat",
+    "animType": "bodyweight_squat",
     "bodyView": "front",
     "highlightIds": [
       "legs"
@@ -2400,7 +2522,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "جمع شدن زانوها به داخل یا قوز کردن کمر."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0750-Gu2rNJd.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0750-Gu2rNJd.jpg"
   },
   {
     "id": "bodyweight_lunges",
@@ -2422,7 +2546,7 @@ export const EXERCISES = [
     ],
     "equipment": "bodyweight",
     "difficulty": "مبتدی",
-    "animType": "squat",
+    "animType": "bodyweight_lunges",
     "bodyView": "front",
     "highlightIds": [
       "legs"
@@ -2438,7 +2562,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "کوبیدن زانوی عقب به زمین."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1460-IZVHb27.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/1460-IZVHb27.jpg"
   },
   {
     "id": "inverted_row",
@@ -2461,7 +2587,7 @@ export const EXERCISES = [
     ],
     "equipment": "bodyweight",
     "difficulty": "مبتدی",
-    "animType": "row",
+    "animType": "inverted_row",
     "bodyView": "back",
     "highlightIds": [
       "back",
@@ -2478,7 +2604,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "افتادن لگن به سمت زمین."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0499-bZGHsAZ.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0499-bZGHsAZ.jpg"
   },
   {
     "id": "incline_pushup",
@@ -2500,7 +2628,7 @@ export const EXERCISES = [
     ],
     "equipment": "bodyweight",
     "difficulty": "مبتدی",
-    "animType": "pushup",
+    "animType": "incline_pushup",
     "bodyView": "front",
     "highlightIds": [
       "chest",
@@ -2517,7 +2645,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "خم کردن گردن یا افتادن کمر."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0493-B1EVP9F.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0493-B1EVP9F.jpg"
   },
   {
     "id": "decline_pushup",
@@ -2539,7 +2669,7 @@ export const EXERCISES = [
     ],
     "equipment": "bodyweight",
     "difficulty": "متوسط",
-    "animType": "pushup",
+    "animType": "decline_pushup",
     "bodyView": "front",
     "highlightIds": [
       "chest",
@@ -2556,7 +2686,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "گود کردن کمر در طول حرکت."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0279-i5cEhka.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0279-i5cEhka.jpg"
   },
   {
     "id": "chin_up",
@@ -2580,7 +2712,7 @@ export const EXERCISES = [
     ],
     "equipment": "bodyweight",
     "difficulty": "متوسط",
-    "animType": "pulldown",
+    "animType": "chin_up",
     "bodyView": "back",
     "highlightIds": [
       "back",
@@ -2597,7 +2729,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "ضربه زدن با پاها."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1326-T2mxWqc.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/1326-T2mxWqc.jpg"
   },
   {
     "id": "flutter_kicks",
@@ -2618,7 +2752,7 @@ export const EXERCISES = [
     ],
     "equipment": "bodyweight",
     "difficulty": "مبتدی",
-    "animType": "crunch",
+    "animType": "flutter_kicks",
     "bodyView": "front",
     "highlightIds": [
       "core"
@@ -2634,7 +2768,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "جدا شدن گودی کمر از روی زمین."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0459-UVo2Qs2.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0459-UVo2Qs2.jpg"
   },
   {
     "id": "air_bike",
@@ -2656,7 +2792,7 @@ export const EXERCISES = [
     ],
     "equipment": "bodyweight",
     "difficulty": "مبتدی",
-    "animType": "crunch",
+    "animType": "air_bike",
     "bodyView": "front",
     "highlightIds": [
       "core"
@@ -2672,7 +2808,9 @@ export const EXERCISES = [
     ],
     "mistakes": [
       "کشیدن گردن با دست‌ها و عجله در انجام حرکت."
-    ]
+    ],
+    "gifUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0003-1ZFqTDN.gif",
+    "thumbUrl": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/images/0003-1ZFqTDN.jpg"
   }
 ];
 
