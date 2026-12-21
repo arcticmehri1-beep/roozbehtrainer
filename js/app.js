@@ -266,7 +266,7 @@ function openExerciseModal(exerciseId) {
 
   const hasRealGif = Boolean(ex.gifUrl);
   const hasPhotos = Array.isArray(ex.images) && ex.images.length >= 2;
-  let mode = hasRealGif ? 'gif' : 'svg';
+  let mode = hasRealGif ? 'gif' : hasPhotos ? 'photo' : 'svg';
   let paused = false;
   let slow = false;
   let frameIdx = 0;
@@ -281,13 +281,14 @@ function openExerciseModal(exerciseId) {
 
     if (mode === 'gif' && hasRealGif) {
       slot.innerHTML = `
-        <div class="photo-gif-stage" style="background:#ffffff;">
-          <img src="${ex.gifUrl}" alt="${ex.nameFa}" class="active" id="realGifImg" style="object-fit:contain;" />
-          <div class="anim-phase-badge">گیف واقعی حرکت</div>
+        <div class="photo-gif-stage real-gif-stage">
+          <img src="${ex.gifUrl}" alt="${ex.nameFa}" class="active real-gif-img" id="realGifImg" />
+          <div class="anim-phase-badge">گیف آموزشی حرکت</div>
         </div>
         <div class="anim-controls">
           <div class="btn-row" style="flex-wrap:wrap;">
-            <button class="btn btn-secondary btn-sm" id="switchModeBtn">🦴 شماتیک آفلاین (حرفه‌ای)</button>
+            <button class="btn btn-secondary btn-sm" id="switchModeBtn">🦴 شماتیک آفلاین</button>
+            ${hasPhotos ? `<button class="btn btn-secondary btn-sm" id="switchPhotoBtn">🖼 عکس باشگاه</button>` : ''}
           </div>
           <span class="pill-badge" style="margin:0;">${groupInfo.label}</span>
         </div>
@@ -297,13 +298,20 @@ function openExerciseModal(exerciseId) {
       `;
       const gifEl = document.getElementById('realGifImg');
       gifEl.onerror = () => {
-        mode = 'svg';
+        mode = hasPhotos ? 'photo' : 'svg';
         renderVisual();
       };
       document.getElementById('switchModeBtn').onclick = () => {
         mode = 'svg';
         renderVisual();
       };
+      const pBtn = document.getElementById('switchPhotoBtn');
+      if (pBtn) {
+        pBtn.onclick = () => {
+          mode = 'photo';
+          renderVisual();
+        };
+      }
     } else if (mode === 'photo' && hasPhotos) {
       slot.innerHTML = `
         <div class="photo-gif-stage" id="photoGifStage">

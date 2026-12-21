@@ -720,6 +720,19 @@ html, body {
   opacity: 1;
 }
 
+.real-gif-stage {
+  background: #f8fafc;
+  display: grid;
+  place-items: center;
+}
+
+.real-gif-img {
+  object-fit: contain !important;
+  padding: 6px;
+  transform: scale(1.06);
+  filter: contrast(1.08) saturate(1.12);
+}
+
 .ex-thumb {
   width: 52px;
   height: 52px;
