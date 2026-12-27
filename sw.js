@@ -1,10 +1,11 @@
-const CACHE_NAME = 'fit-trainer-fa-v13';
+const CACHE_NAME = 'fit-trainer-fa-v16';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './manifest.json',
   './icons/icon.svg',
+  './js/icons.js',
   './js/exercises.js',
   './js/animations.js',
   './js/generator.js',

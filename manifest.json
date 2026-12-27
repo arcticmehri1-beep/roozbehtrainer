@@ -1,14 +1,14 @@
 {
-  "name": "مربی من | پرسونال ترینر هوشمند",
-  "short_name": "مربی من",
-  "description": "اپلیکیشن مربی شخصی فارسی با تولید برنامه، ایمپورت و آموزش تصویری حرکات",
+  "name": "روزبه ترینر | مربی هوشمند",
+  "short_name": "روزبه ترینر",
+  "description": "اپلیکیشن مربی شخصی فارسی با برنامه تقویمی شمسی، آموزش تصویری و تحلیل پیشرفت",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",
   "dir": "rtl",
   "lang": "fa",
-  "background_color": "#090d12",
-  "theme_color": "#090d12",
+  "background_color": "#060709",
+  "theme_color": "#060709",
   "icons": [
     {
       "src": "./icons/icon.svg",

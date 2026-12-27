@@ -1,4 +1,5 @@
 import { EXERCISES, MUSCLE_GROUPS, EQUIPMENT_LABELS, findExerciseById } from './exercises.js';
+import { ico } from './icons.js';
 import {
   getExerciseAnimationMarkup,
   startExerciseAnimationLoop,
@@ -27,7 +28,9 @@ import {
   dateToJalaliKey,
   formatJalaliFull,
   jalaliKeyToISO,
-  buildPlanScheduleMap
+  buildPlanScheduleMap,
+  getIranianWeekday,
+  addDaysToJalaliKey
 } from './jalali.js';
 
 const STORAGE_KEY = 'fit_trainer_fa_state_v2';
@@ -69,7 +72,7 @@ let state = loadState();
 let currentTab = 'home';
 let exSearch = '';
 let exFilter = 'all';
-let importMode = 'gemini'; // 'gemini' | 'github' | 'text' | 'file'
+let importMode = 'builder'; // 'builder' | 'gemini' | 'github' | 'text' | 'file'
 let historySubTab = 'calendar'; // 'calendar' | 'report' | 'list'
 let reportRange = '30'; // '7' | '30' | 'all'
 let selectedChartExercise = '';
@@ -103,14 +106,6 @@ function ensurePlanSchedule(plan) {
   return buildPlanScheduleMap(plan, plan.schedule.startDateKey, plan.schedule.weekdays);
 }
 
-// کرنومتر زنده جلسه تمرین
-let sessionWatch = {
-  interval: null,
-  elapsedSec: 0,
-  running: false,
-  key: ''
-};
-
 // کلیدهای API فقط روی localStorage دستگاه خود کاربر ذخیره می‌شوند (هرگز در گیت‌هاب قرار نمی‌گیرند)
 const CREDS_KEY = 'fit_trainer_local_creds_v1';
 function loadLocalCreds() {
@@ -124,41 +119,6 @@ function saveLocalCreds(creds) {
   try {
     localStorage.setItem(CREDS_KEY, JSON.stringify(creds));
   } catch {}
-}
-
-function formatWatch(sec) {
-  const h = Math.floor(sec / 3600);
-  const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
-  const s = String(sec % 60).padStart(2, '0');
-  return toFaDigits(h > 0 ? `${h}:${m}:${s}` : `${m}:${s}`);
-}
-
-function ensureSessionWatch(sKey) {
-  if (sessionWatch.key !== sKey) {
-    sessionWatch.key = sKey;
-    sessionWatch.elapsedSec = (state.sessionMeta[sKey] && state.sessionMeta[sKey].elapsedSec) || 0;
-    sessionWatch.running = true;
-  }
-  if (!sessionWatch.interval && sessionWatch.running) {
-    sessionWatch.interval = setInterval(() => {
-      if (sessionWatch.running) {
-        sessionWatch.elapsedSec++;
-        if (state.sessionMeta[sessionWatch.key]) {
-          state.sessionMeta[sessionWatch.key].elapsedSec = sessionWatch.elapsedSec;
-        }
-        const el = document.getElementById('liveWatchDisplay');
-        if (el) el.textContent = formatWatch(sessionWatch.elapsedSec);
-      }
-    }, 1000);
-  }
-}
-
-function stopSessionWatch() {
-  if (sessionWatch.interval) {
-    clearInterval(sessionWatch.interval);
-    sessionWatch.interval = null;
-  }
-  sessionWatch.running = false;
 }
 let builderForm = {
   goal: 'muscle',
@@ -289,19 +249,26 @@ async function copyText(text, successMsg) {
 }
 
 function setTab(tab) {
+  // backward compatibility for internal calls to 'builder' or 'import'
+  if (tab === 'builder') {
+    importMode = 'builder';
+    tab = 'plans';
+  } else if (tab === 'import') {
+    if (importMode === 'builder') importMode = 'gemini';
+    tab = 'plans';
+  }
   currentTab = tab;
   document.querySelectorAll('.nav-item').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.tab === tab);
   });
   const titles = {
-    home: 'پرسونال ترینر شخصی',
-    workout: 'ثبت کامل جلسه تمرین',
-    builder: 'ساخت برنامه هوشمند',
-    import: 'ایمپورت ماهانه و گیت‌هاب',
-    exercises: 'بانک آموزش تصویری حرکات',
-    history: 'تقویم شمسی و گزارش تمرین'
+    home: 'مربی هوشمند باشگاه',
+    workout: 'جلسه تمرین',
+    plans: 'مدیریت و ساخت برنامه',
+    exercises: 'بانک آموزش حرکات',
+    history: 'تقویم شمسی و گزارش'
   };
-  document.getElementById('headerSubtitle').textContent = titles[tab] || 'مربی من';
+  document.getElementById('headerSubtitle').textContent = titles[tab] || 'روزبه ترینر';
   render();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
@@ -588,7 +555,7 @@ function openSwapModal(exIdx) {
             <h4>${esc(ex.nameFa)}</h4>
             <p>${EQUIPMENT_LABELS[ex.equipment]} • سطح ${ex.difficulty}</p>
           </div>
-          <span style="color:var(--accent); font-size:12px; font-weight:700;">انتخاب</span>
+          <span style="color:var(--volt); font-size:12px; font-weight:700;">انتخاب</span>
         </div>`
         )
         .join('')}
@@ -613,15 +580,45 @@ function openSwapModal(exIdx) {
   document.getElementById('exerciseModal').classList.remove('hidden');
 }
 
-// Render Router
 function render() {
   const main = document.getElementById('appMain');
   if (currentTab === 'home') renderHome(main);
   else if (currentTab === 'workout') renderWorkout(main);
-  else if (currentTab === 'builder') renderBuilder(main);
-  else if (currentTab === 'import') renderImport(main);
+  else if (currentTab === 'plans') renderPlansHub(main);
   else if (currentTab === 'exercises') renderExercises(main);
   else if (currentTab === 'history') renderHistory(main);
+}
+
+function renderPlansHub(main) {
+  const topSeg = `
+    <div class="segmented" style="margin-bottom:2px;">
+      <button class="seg-btn ${importMode === 'builder' ? 'active' : ''}" data-pmode="builder">${ico('spark', 13)} هوشمند</button>
+      <button class="seg-btn ${importMode === 'gemini' ? 'active' : ''}" data-pmode="gemini">${ico('bolt', 13)} جمینای</button>
+      <button class="seg-btn ${importMode === 'github' ? 'active' : ''}" data-pmode="github">${ico('link', 13)} گیت‌هاب</button>
+      <button class="seg-btn ${importMode === 'text' ? 'active' : ''}" data-pmode="text">متن</button>
+      <button class="seg-btn ${importMode === 'file' ? 'active' : ''}" data-pmode="file">${ico('file', 13)} فایل</button>
+    </div>
+  `;
+  const inner = document.createElement('div');
+  inner.style.display = 'flex';
+  inner.style.flexDirection = 'column';
+  inner.style.gap = '14px';
+
+  main.innerHTML = topSeg;
+  main.appendChild(inner);
+
+  if (importMode === 'builder') {
+    renderBuilder(inner);
+  } else {
+    renderImport(inner, true);
+  }
+
+  main.querySelectorAll('[data-pmode]').forEach((btn) => {
+    btn.onclick = () => {
+      importMode = btn.dataset.pmode;
+      renderPlansHub(main);
+    };
+  });
 }
 
 function renderHome(main) {
@@ -630,62 +627,171 @@ function renderHome(main) {
   const totalSessionsInPlan = weeks.reduce((s, w) => s + w.days.length, 0);
   const totalSessionsDone = state.history.length;
   const totalVolume = state.history.reduce((sum, h) => sum + (h.totalVolume || 0), 0);
+  const planDoneCount = weeks.reduce(
+    (sum, w) => sum + w.days.filter((d) => isSessionCompletedInHistory(plan.id, w.title, d.title)).length,
+    0
+  );
+  const planPct = Math.round((planDoneCount / Math.max(1, totalSessionsInPlan)) * 100);
+  const ringCircum = 2 * Math.PI * 28;
+  const ringOffset = ringCircum * (1 - planPct / 100);
+
+  // Weekly rhythm (Sat -> Fri of current Iranian week)
+  const { byDate: plannedByDate } = ensurePlanSchedule(plan);
+  const todayJ = dateToJalali(new Date());
+  const todayKey = jalaliToKey(todayJ.jy, todayJ.jm, todayJ.jd);
+  const todayWd = getIranianWeekday(todayKey);
+  const weekStartKey = addDaysToJalaliKey(todayKey, -todayWd);
+  const doneDateSet = new Set(state.history.map((h) => h.jalaliKey || dateToJalaliKey(h.date)));
+  const thisWeekDays = Array.from({ length: 7 }).map((_, i) => {
+    const k = addDaysToJalaliKey(weekStartKey, i);
+    const jd = Number(k.split('-')[2]);
+    return {
+      key: k,
+      dayNum: jd,
+      wdShort: JALALI_WEEKDAYS_SHORT[i],
+      isToday: k === todayKey,
+      isDone: doneDateSet.has(k),
+      planned: plannedByDate[k] || null
+    };
+  });
+  const doneThisWeek = thisWeekDays.filter((d) => d.isDone).length;
+
+  // Mini 30-day muscle balance & latest session
+  const rep30 = buildAnalyticsReport('30');
+  const topMuscles = rep30.muscles.slice(0, 4);
+  const leastWorked = rep30.totalSets > 0
+    ? [...rep30.muscles].sort((a, b) => a.sets - b.sets)[0]
+    : null;
+  const lastSession = state.history[0] || null;
 
   main.innerHTML = `
     <div class="hero-card">
-      <div class="pill-badge">برنامه فعال • ${plan.source}</div>
-      <div class="hero-title">${plan.name}</div>
+      <div class="hero-top-row">
+        <div style="flex:1; min-width:0;">
+          <div class="hero-kicker"><span class="hero-kicker-dot"></span>برنامه فعال • ${esc(plan.source)}</div>
+          <div class="hero-title">${esc(plan.name)}</div>
+        </div>
+        <div class="hero-ring" title="پیشرفت برنامه">
+          <svg viewBox="0 0 68 68" width="68" height="68">
+            <circle cx="34" cy="34" r="28" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="5.5"/>
+            <circle cx="34" cy="34" r="28" fill="none" stroke="#c8ff3e" stroke-width="5.5"
+              stroke-linecap="round" stroke-dasharray="${ringCircum.toFixed(1)}" stroke-dashoffset="${ringOffset.toFixed(1)}"
+              transform="rotate(-90 34 34)"/>
+          </svg>
+          <span class="hero-ring-val">${toFaDigits(planPct)}%</span>
+        </div>
+      </div>
       <div class="hero-desc">
-        ${weeks.length > 1 ? `<strong>${week.title}</strong> • ` : ''}جلسه بعدی: <strong>${day ? day.title : 'نامشخص'}</strong><br/>
-        ${day ? `شامل ${toFaDigits(day.exercises.length)} حرکت • تمرکز: ${day.focus}` : ''}
+        ${weeks.length > 1 ? `<strong>${esc(week.title)}</strong> • ` : ''}جلسه بعدی: <strong>${day ? esc(day.title) : 'نامشخص'}</strong><br/>
+        ${day ? `${toFaDigits(day.exercises.length)} حرکت • تمرکز: ${esc(day.focus)}` : ''}
       </div>
       <div class="btn-row">
         <button class="btn btn-primary" id="startTodayBtn">
-          <span>شروع این جلسه</span>
-          <span>←</span>
+          <span>شروع جلسه</span>
+          ${ico('arrowLeft', 16)}
         </button>
         ${
           plan.sourceUrl
-            ? `<button class="btn btn-secondary btn-sm" id="syncActivePlanBtn" title="بروزرسانی از لینک">🔄 همگام‌سازی</button>`
+            ? `<button class="btn btn-secondary btn-sm" id="syncActivePlanBtn" title="بروزرسانی از لینک">${ico('sync', 16)}</button>`
             : ''
         }
       </div>
     </div>
 
-    <div class="stats-grid">
-      <div class="stat-box">
-        <div class="stat-val">${toFaDigits(totalSessionsDone)}</div>
+    <div class="stats-strip">
+      <div class="stat-cell">
+        <div class="stat-val accent">${toFaDigits(totalSessionsDone)}</div>
         <div class="stat-lbl">جلسات ثبت‌شده</div>
       </div>
-      <div class="stat-box">
+      <div class="stat-cell">
         <div class="stat-val">${toFaDigits(Math.round(totalVolume))}</div>
         <div class="stat-lbl">حجم کل (kg)</div>
       </div>
-      <div class="stat-box">
-        <div class="stat-val">${toFaDigits(totalSessionsInPlan)}</div>
-        <div class="stat-lbl">${weeks.length > 1 ? `جلسه (${toFaDigits(weeks.length)} هفته)` : 'جلسه برنامه'}</div>
+      <div class="stat-cell">
+        <div class="stat-val">${toFaDigits(planDoneCount)}/${toFaDigits(totalSessionsInPlan)}</div>
+        <div class="stat-lbl">${weeks.length > 1 ? `${toFaDigits(weeks.length)} هفته` : 'پیشرفت'}</div>
       </div>
     </div>
 
-    <div class="section-title">
-      <span>دسترسی سریع</span>
-    </div>
-    <div class="btn-row">
-      <button class="btn btn-secondary" id="goBuilderBtn">✨ برنامه هوشمند</button>
-      <button class="btn btn-secondary" id="goImportBtn">📥 جمینای / ایمپورت</button>
-    </div>
-    <div class="btn-row">
-      <button class="btn btn-secondary" id="goCalendarBtn">📅 تقویم شمسی</button>
-      <button class="btn btn-secondary" id="goReportBtn">📊 گزارش عضلات</button>
+    <!-- Weekly Rhythm Strip (7-day Iranian week) -->
+    <div class="card card-tight">
+      <div class="section-title" style="margin:0 0 11px;">
+        <span>ریتم این هفته</span>
+        <small>${toFaDigits(doneThisWeek)} جلسه انجام شده</small>
+      </div>
+      <div class="week-rhythm">
+        ${thisWeekDays
+          .map((d) => {
+            const cls = [
+              'wr-day',
+              d.isToday ? 'today' : '',
+              d.isDone ? 'done' : '',
+              !d.isDone && d.planned ? 'planned' : ''
+            ]
+              .filter(Boolean)
+              .join(' ');
+            return `<button class="${cls}" data-wr-key="${d.key}" data-wr-week="${d.planned ? d.planned.weekIdx : ''}" data-wr-day="${d.planned ? d.planned.dayIdx : ''}">
+              <span class="wr-wd">${d.wdShort}</span>
+              <span class="wr-num">${toFaDigits(d.dayNum)}</span>
+              <span class="wr-dot"></span>
+            </button>`;
+          })
+          .join('')}
+      </div>
     </div>
 
-    <div class="card" style="padding:13px 15px; border-color:rgba(34,211,238,0.28);">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-        <div style="min-width:0;">
-          <div style="font-size:13px; font-weight:700; color:var(--cyan);">🔗 متصل به گیت‌هاب من</div>
-          <div class="muted" style="direction:ltr; text-align:right; font-size:11px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">arcticmehri1-beep/roozbehtrainer/plan.json</div>
+    <!-- Mini Muscle Balance Snapshot -->
+    <div class="card card-tight">
+      <div class="section-title" style="margin:0 0 10px;">
+        <span>تعادل عضلات (۳۰ روز اخیر)</span>
+        <button class="text-link-btn" id="openFullReportBtn">تحلیل کامل ${ico('chevronLeft', 13)}</button>
+      </div>
+      ${
+        rep30.totalSets > 0
+          ? `<div class="mini-muscle-grid">
+              ${topMuscles
+                .map((m) => {
+                  const pct = Math.round((m.sets / rep30.maxSets) * 100);
+                  return `<div class="mm-item">
+                    <div class="mm-head"><span>${m.label}</span><small>${toFaDigits(m.sets)} ست</small></div>
+                    <div class="muscle-bar-track"><div class="muscle-bar-fill" style="width:${pct}%; background:${m.color};"></div></div>
+                  </div>`;
+                })
+                .join('')}
+            </div>
+            ${
+              leastWorked
+                ? `<div class="muted" style="margin-top:10px; font-size:11.5px;">کمترین تمرکز اخیر: <strong style="color:var(--text);">${leastWorked.label}</strong> (${toFaDigits(leastWorked.sets)} ست)</div>`
+                : ''
+            }`
+          : `<div class="muted" style="line-height:1.7;">هنوز توی ۳۰ روز گذشته ست ثبت‌شده‌ای نداری؛ با ثبت اولین جلسه، تعادل تمرین روی عضلات اینجا نمایش داده می‌شه.</div>`
+      }
+    </div>
+
+    <!-- Latest Session Snapshot -->
+    ${
+      lastSession
+        ? `<div class="card card-tight history-card" id="homeLastSessionCard">
+            <div class="section-title" style="margin:0 0 6px;">
+              <span>آخرین جلسه ثبت‌شده</span>
+              <span class="pill-badge muted">${formatJalaliFull(lastSession.date)}</span>
+            </div>
+            <div style="font-size:14px; font-weight:700;">${esc(lastSession.dayTitle)}</div>
+            <div class="muted" style="margin-top:3px;">${toFaDigits(lastSession.completedSets)} ست • حجم ${toFaDigits(Math.round(lastSession.totalVolume || 0))} kg${lastSession.durationMin ? ` • ${toFaDigits(lastSession.durationMin)} دقیقه` : ''}</div>
+          </div>`
+        : ''
+    }
+
+    <div class="card card-tight">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+          <span class="bento-icon cyan" style="margin:0; width:36px; height:36px;">${ico('link', 16)}</span>
+          <div style="min-width:0;">
+            <div style="font-size:13px; font-weight:700;">گیت‌هاب متصل</div>
+            <div class="muted" style="direction:ltr; text-align:right; font-size:11px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">arcticmehri1-beep/roozbehtrainer</div>
+          </div>
         </div>
-        <button class="btn btn-secondary btn-sm" id="syncRepoQuickBtn">🔄 خواندن</button>
+        <button class="btn btn-secondary btn-sm" id="syncRepoQuickBtn">${ico('sync', 14)} خواندن</button>
       </div>
     </div>
 
@@ -701,14 +807,14 @@ function renderHome(main) {
           return `
         <div class="plan-item ${p.id === plan.id ? 'active' : ''}" data-select-plan="${p.id}">
           <div>
-            <h4>${p.name}</h4>
-            <p>${p.source} • ${toFaDigits(wCount)} هفته • ${toFaDigits(dCount)} جلسه</p>
+            <h4>${esc(p.name)}</h4>
+            <p>${esc(p.source)} • ${toFaDigits(wCount)} هفته • ${toFaDigits(dCount)} جلسه</p>
           </div>
           <div style="display:flex; align-items:center; gap:6px;">
             ${p.id === plan.id ? '<span class="pill-badge" style="margin:0;">فعال</span>' : ''}
             ${
               state.plans.length > 1
-                ? `<button class="icon-btn" style="width:32px;height:32px;" data-delete-plan="${p.id}" title="حذف">🗑</button>`
+                ? `<button class="icon-btn" style="width:34px;height:34px;" data-delete-plan="${p.id}" title="حذف">${ico('trash', 15)}</button>`
                 : ''
             }
           </div>
@@ -719,16 +825,36 @@ function renderHome(main) {
   `;
 
   document.getElementById('startTodayBtn').onclick = () => setTab('workout');
-  document.getElementById('goBuilderBtn').onclick = () => setTab('builder');
-  document.getElementById('goImportBtn').onclick = () => setTab('import');
-  document.getElementById('goCalendarBtn').onclick = () => {
-    historySubTab = 'calendar';
-    setTab('history');
-  };
-  document.getElementById('goReportBtn').onclick = () => {
+  document.getElementById('openFullReportBtn').onclick = () => {
     historySubTab = 'report';
     setTab('history');
   };
+  const lastCard = document.getElementById('homeLastSessionCard');
+  if (lastCard && lastSession) {
+    lastCard.onclick = () => {
+      expandedHistoryIds.add(lastSession.id);
+      historySubTab = 'list';
+      setTab('history');
+    };
+  }
+  main.querySelectorAll('[data-wr-key]').forEach((btn) => {
+    btn.onclick = () => {
+      const k = btn.dataset.wrKey;
+      const wIdx = btn.dataset.wrWeek;
+      const dIdx = btn.dataset.wrDay;
+      if (wIdx !== '' && dIdx !== '') {
+        state.activeWeekIndex = Number(wIdx);
+        state.activeDayIndex = Number(dIdx);
+        workoutTargetDateKey = k;
+        saveState();
+        setTab('workout');
+      } else {
+        selectedJalaliKey = k;
+        historySubTab = 'calendar';
+        setTab('history');
+      }
+    };
+  });
 
   const quickRepoBtn = document.getElementById('syncRepoQuickBtn');
   if (quickRepoBtn) {
@@ -817,10 +943,9 @@ function renderWorkout(main) {
 
   const sKey = getSessionKey(plan.id, state.activeWeekIndex, state.activeDayIndex);
   if (!state.sessionLogs[sKey]) state.sessionLogs[sKey] = {};
-  if (!state.sessionMeta[sKey]) state.sessionMeta[sKey] = { startedAt: new Date().toISOString(), notes: '', elapsedSec: 0 };
+  if (!state.sessionMeta[sKey]) state.sessionMeta[sKey] = { startedAt: new Date().toISOString(), notes: '' };
   const dayLog = state.sessionLogs[sKey];
   const sMeta = state.sessionMeta[sKey];
-  ensureSessionWatch(sKey);
 
   let doneSets = 0;
   let totalSets = 0;
@@ -854,7 +979,7 @@ function renderWorkout(main) {
           )
           .join('')}
       </div>
-      <button class="mini-pill-btn ${showScheduleSettings ? 'active' : ''}" id="toggleSchedSettingsBtn" title="تنظیم تاریخ شروع و روزهای تمرین">⚙ تقویم</button>
+      <button class="mini-pill-btn ${showScheduleSettings ? 'active' : ''}" id="toggleSchedSettingsBtn" title="تنظیم تقویم برنامه">${ico('settings', 13)} تقویم</button>
     </div>
 
     ${
@@ -903,34 +1028,26 @@ function renderWorkout(main) {
         .join('')}
     </div>
 
-    <div class="session-watch-bar">
-      <div>
-        <div class="muted" style="font-size:10.5px;">⏱ زمان واقعی جلسه ${currentSched ? `• ${currentSched.weekdayFull} ${currentSched.shortDate}` : ''}</div>
-        <div class="watch-time" id="liveWatchDisplay">${formatWatch(sessionWatch.elapsedSec)}</div>
-      </div>
-      <div class="watch-actions">
-        <button class="timer-btn" id="toggleWatchBtn">${sessionWatch.running ? '⏸ مکث' : '▶️ ادامه'}</button>
-        <button class="timer-btn ghost" id="resetWatchBtn">↺ صفر</button>
-      </div>
-    </div>
-
-    <div class="card" style="padding:13px 16px;">
+    <div class="card wo-summary-card">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
         <div>
-          <div style="font-size:14.5px; font-weight:800;">
-            ${day.title}
-            ${sessionDoneBefore ? '<span class="session-status-badge">قبلاً ثبت شده ✓</span>' : ''}
+          <div style="font-size:15.5px; font-weight:800;">
+            ${esc(day.title)}
+            ${sessionDoneBefore ? '<span class="session-status-badge">ثبت شده ✓</span>' : ''}
           </div>
-          <div class="muted" style="margin-top:2px;">
-            ${week.title} • ${day.focus}
+          <div class="muted" style="margin-top:3px;">
+            ${esc(week.title)}${currentSched ? ` • ${currentSched.weekdayFull} ${currentSched.shortDate}` : ''} • ${esc(day.focus)}
           </div>
-          ${week.notes ? `<div class="muted" style="color:var(--cyan); margin-top:4px;">💡 ${week.notes}</div>` : ''}
+          ${week.notes ? `<div class="muted" style="color:var(--cyan); margin-top:4px;">💡 ${esc(week.notes)}</div>` : ''}
         </div>
         <span class="pill-badge cyan" style="margin:0;">${toFaDigits(Math.round((doneSets / Math.max(1, totalSets)) * 100))}%</span>
       </div>
-      <div class="muted" style="margin-top:8px; display:flex; gap:12px;">
-        <span>ست‌ها: <strong>${toFaDigits(doneSets)}/${toFaDigits(totalSets)}</strong></span>
-        <span>حجم فعلی: <strong>${toFaDigits(Math.round(liveVolume))} kg</strong></span>
+      <div class="wo-prog-track">
+        <div class="wo-prog-fill" style="width:${Math.round((doneSets / Math.max(1, totalSets)) * 100)}%;"></div>
+      </div>
+      <div class="muted" style="margin-top:8px; display:flex; justify-content:space-between;">
+        <span>ست‌های انجام‌شده: <strong>${toFaDigits(doneSets)} / ${toFaDigits(totalSets)}</strong></span>
+        <span>حجم جلسه: <strong>${toFaDigits(Math.round(liveVolume))} kg</strong></span>
       </div>
     </div>
 
@@ -966,33 +1083,39 @@ function renderWorkout(main) {
             </div>
             ${
               ex
-                ? `<button class="guide-btn" data-open-ex="${ex.id}">🎬 آموزش</button>`
+                ? `<button class="guide-btn" data-open-ex="${ex.id}">${ico('film', 13)} آموزش</button>`
                 : `<span class="muted" style="font-size:11px;">سفارشی</span>`
             }
           </div>
           <div class="wo-tool-row">
-            <button class="mini-pill-btn" data-swap-ex="${exIdx}">⇄ جایگزین هم‌عضله</button>
+            <button class="mini-pill-btn" data-swap-ex="${exIdx}">${ico('swap', 12)} جایگزین</button>
             <button class="mini-pill-btn ${tech !== 'normal' ? 'active' : ''}" data-cycle-tech="${exIdx}">
-              ${tech === 'normal' ? '⚡ نوع ست: عادی' : tech === 'superset' ? '⚡ سوپرست (تغییر)' : '🔻 دراپ‌ست (تغییر)'}
+              ${ico('bolt', 12)} ${tech === 'normal' ? 'عادی' : tech === 'superset' ? 'سوپرست' : 'دراپ‌ست'}
             </button>
+          </div>
+          <div class="set-table-head">
+            <span>ست</span>
+            <span>وزن (kg)</span>
+            <span>تکرار</span>
+            <span>تایید</span>
           </div>
           ${Array.from({ length: item.sets })
             .map((_, sIdx) => {
               const entry = setsLog[sIdx] || { weight: item.targetWeight || '', reps: '', done: false };
               return `
               <div class="set-row ${entry.done ? 'done' : ''}">
-                <div class="set-num">ست ${toFaDigits(sIdx + 1)}</div>
-                <input class="set-input" type="number" step="0.5" placeholder="وزن (kg)" value="${esc(entry.weight)}"
+                <div class="set-num">${toFaDigits(sIdx + 1)}</div>
+                <input class="set-input" type="number" step="0.5" placeholder="0" value="${esc(entry.weight)}"
                   data-log-weight="${exIdx}:${sIdx}" />
-                <input class="set-input" type="text" placeholder="تکرار (${esc(item.reps)})" value="${esc(entry.reps)}"
+                <input class="set-input" type="text" placeholder="${esc(item.reps)}" value="${esc(entry.reps)}"
                   data-log-reps="${exIdx}:${sIdx}" />
-                <button class="set-check" data-toggle-set="${exIdx}:${sIdx}:${item.restSec || 60}">
-                  ${entry.done ? '✓' : '○'}
+                <button class="set-check" data-toggle-set="${exIdx}:${sIdx}:${item.restSec || 60}" aria-label="تایید ست">
+                  ${ico('check', 16)}
                 </button>
               </div>`;
             })
             .join('')}
-          <button class="btn btn-secondary btn-sm" style="align-self:flex-start; margin-top:2px;" data-add-set="${exIdx}">➕ افزودن ست</button>
+          <button class="mini-pill-btn" style="align-self:flex-start; margin-top:2px;" data-add-set="${exIdx}">${ico('plus', 12)} افزودن ست</button>
         </div>`;
       })
       .join('')}
@@ -1088,18 +1211,6 @@ function renderWorkout(main) {
       render();
     };
   });
-
-  document.getElementById('toggleWatchBtn').onclick = (e) => {
-    sessionWatch.running = !sessionWatch.running;
-    e.currentTarget.textContent = sessionWatch.running ? '⏸ مکث' : '▶️ ادامه';
-  };
-  document.getElementById('resetWatchBtn').onclick = () => {
-    sessionWatch.elapsedSec = 0;
-    sMeta.elapsedSec = 0;
-    saveState();
-    const el = document.getElementById('liveWatchDisplay');
-    if (el) el.textContent = formatWatch(0);
-  };
 
   main.querySelectorAll('[data-open-ex]').forEach((btn) => {
     btn.onclick = () => openExerciseModal(btn.dataset.openEx);
@@ -1231,11 +1342,8 @@ function renderWorkout(main) {
 
     const durationMin = Math.max(
       1,
-      Math.round((sessionWatch.elapsedSec || 60) / 60)
+      Math.round((Date.now() - new Date(sMeta.startedAt || Date.now()).getTime()) / 60000)
     );
-    stopSessionWatch();
-    sessionWatch.key = '';
-    sessionWatch.elapsedSec = 0;
 
     let recordIso;
     try {
@@ -1347,7 +1455,7 @@ function renderBuilder(main) {
   };
 }
 
-function renderImport(main) {
+function renderImport(main, embedded = false) {
   const sampleText = `هفته 1
 روز 1 - سینه و پشت بازو
 پرس سینه هالتر 4x10
@@ -1361,12 +1469,16 @@ function renderImport(main) {
 پشت بازو سیم کش 3x12`;
 
   main.innerHTML = `
-    <div class="day-chips">
-      <button class="chip ${importMode === 'gemini' ? 'active' : ''}" data-impmode="gemini">✨ جمینای / JSON ماهانه</button>
-      <button class="chip ${importMode === 'github' ? 'active' : ''}" data-impmode="github">🔗 لینک گیت‌هاب / Gist</button>
-      <button class="chip ${importMode === 'text' ? 'active' : ''}" data-impmode="text">📝 متن ساده</button>
-      <button class="chip ${importMode === 'file' ? 'active' : ''}" data-impmode="file">📂 فایل</button>
-    </div>
+    ${
+      embedded
+        ? ''
+        : `<div class="day-chips">
+            <button class="chip ${importMode === 'gemini' ? 'active' : ''}" data-impmode="gemini">جمینای / JSON</button>
+            <button class="chip ${importMode === 'github' ? 'active' : ''}" data-impmode="github">گیت‌هاب</button>
+            <button class="chip ${importMode === 'text' ? 'active' : ''}" data-impmode="text">متن ساده</button>
+            <button class="chip ${importMode === 'file' ? 'active' : ''}" data-impmode="file">فایل</button>
+          </div>`
+    }
 
     ${
       importMode === 'gemini'
@@ -1841,7 +1953,7 @@ function renderExercises(main) {
             <h4>${esc(ex.nameFa)}</h4>
             <p>${MUSCLE_GROUPS[ex.muscleGroup].label} • ${EQUIPMENT_LABELS[ex.equipment]} • سطح ${ex.difficulty}</p>
           </div>
-          <span style="color:var(--accent); font-size:12px; font-weight:700;">گیف ◀</span>
+          <span class="ex-arrow">${ico('chevronLeft', 18)}</span>
         </div>`
           )
           .join('')
@@ -1983,7 +2095,7 @@ function renderSessionCard(h) {
         ${toFaDigits(h.completedSets)} ست • حجم کل: <strong>${toFaDigits(Math.round(h.totalVolume || 0))} kg</strong>
         ${h.durationMin ? ` • ${toFaDigits(h.durationMin)} دقیقه` : ''}
       </p>
-      <div class="muted" style="color:var(--accent); margin-top:6px; font-size:11.5px;">
+      <div class="muted" style="color:var(--volt); margin-top:6px; font-size:11.5px;">
         ${isOpen ? '▲ بستن جزئیات حرکات' : '▼ مشاهده حرکات و وزن‌های ثبت‌شده'}
       </div>
       ${
@@ -2121,10 +2233,10 @@ function renderHistory(main) {
   });
 
   const subNav = `
-    <div class="day-chips">
-      <button class="chip ${historySubTab === 'calendar' ? 'active' : ''}" data-hsub="calendar">📅 تقویم شمسی</button>
-      <button class="chip ${historySubTab === 'report' ? 'active' : ''}" data-hsub="report">📊 گزارش عضلات</button>
-      <button class="chip ${historySubTab === 'list' ? 'active' : ''}" data-hsub="list">📜 لیست جلسات (${toFaDigits(state.history.length)})</button>
+    <div class="segmented">
+      <button class="seg-btn ${historySubTab === 'calendar' ? 'active' : ''}" data-hsub="calendar">${ico('calendar', 14)} تقویم شمسی</button>
+      <button class="seg-btn ${historySubTab === 'report' ? 'active' : ''}" data-hsub="report">${ico('chart', 14)} گزارش عضلات</button>
+      <button class="seg-btn ${historySubTab === 'list' ? 'active' : ''}" data-hsub="list">لیست (${toFaDigits(state.history.length)})</button>
     </div>
   `;
 
@@ -2145,12 +2257,12 @@ function renderHistory(main) {
       ${subNav}
       <div class="card">
         <div class="cal-header">
-          <button class="icon-btn" id="calPrevBtn" style="width:34px;height:34px;" title="ماه قبل">▶</button>
+          <button class="icon-btn" id="calPrevBtn" style="width:34px;height:34px;" title="ماه قبل">${ico('chevronRight', 16)}</button>
           <div style="text-align:center;">
             <div class="cal-title">${JALALI_MONTHS[calMonth - 1]} ${toFaDigits(calYear)}</div>
             <div class="muted" style="font-size:11px;">${toFaDigits(monthSessionsCount)} جلسه ثبت‌شده • خط‌چین آبی = برنامه آینده</div>
           </div>
-          <button class="icon-btn" id="calNextBtn" style="width:34px;height:34px;" title="ماه بعد">◀</button>
+          <button class="icon-btn" id="calNextBtn" style="width:34px;height:34px;" title="ماه بعد">${ico('chevronLeft', 16)}</button>
         </div>
         <div class="cal-weekdays">
           ${JALALI_WEEKDAYS_SHORT.map((w) => `<div class="cal-wd">${w}</div>`).join('')}
@@ -2246,7 +2358,7 @@ function renderHistory(main) {
         <button class="chip ${reportRange === 'all' ? 'active' : ''}" data-rrange="all">همه زمان‌ها</button>
       </div>
 
-      <div class="stats-grid" style="grid-template-columns: repeat(2, 1fr);">
+      <div class="stats-grid-2">
         <div class="stat-box">
           <div class="stat-val">${toFaDigits(rep.sessionsCount)}</div>
           <div class="stat-lbl">جلسات انجام‌شده</div>
@@ -2386,7 +2498,10 @@ function renderHistory(main) {
 document.querySelectorAll('.nav-item').forEach((btn) => {
   btn.onclick = () => setTab(btn.dataset.tab);
 });
-document.getElementById('openHistoryBtn').onclick = () => setTab('history');
+document.getElementById('openHistoryBtn').onclick = () => {
+  historySubTab = 'report';
+  setTab('history');
+};
 document.getElementById('closeModalBtn').onclick = closeExerciseModal;
 document.getElementById('exerciseModal').onclick = (e) => {
   if (e.target.id === 'exerciseModal') closeExerciseModal();

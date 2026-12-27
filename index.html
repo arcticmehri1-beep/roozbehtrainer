@@ -3,52 +3,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#090d12" />
+  <meta name="theme-color" content="#060709" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>مربی من | پرسونال ترینر هوشمند</title>
+  <title>روزبه ترینر | مربی هوشمند</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top Header -->
+    <!-- Refined Minimalist Header -->
     <header class="app-header">
       <div class="brand">
         <div class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-            <path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/>
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+            <path d="M5 23 L13 8 L17.8 16.5 L26 8" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="26" cy="8" r="2.2" fill="currentColor"/>
+            <line x1="5" y1="26.5" x2="17" y2="26.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
           </svg>
         </div>
-        <div>
-          <h1>مربی من</h1>
-          <span class="brand-sub" id="headerSubtitle">پرسونال ترینر شخصی</span>
+        <div class="brand-text">
+          <h1>روزبه ترینر</h1>
+          <span class="brand-sub" id="headerSubtitle">مربی هوشمند باشگاه</span>
         </div>
       </div>
-      <button class="icon-btn" id="openHistoryBtn" title="تاریخچه تمرین‌ها" aria-label="تاریخچه">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 3v5h5"/>
-          <path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/>
-          <path d="M12 7v5l4 2"/>
+      <button class="header-action-btn" id="openHistoryBtn" title="گزارش پیشرفت" aria-label="گزارش پیشرفت">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 3v18h18"/>
+          <path d="m7 15 4-4 4 3 5-6"/>
         </svg>
       </button>
     </header>
 
     <!-- Main Content Viewport -->
-    <main class="app-main" id="appMain">
-      <!-- Dynamic view rendered by app.js -->
-    </main>
+    <main class="app-main" id="appMain"></main>
 
     <!-- Floating Rest Timer Bar -->
     <div class="rest-timer-bar hidden" id="restTimerBar">
       <div class="timer-info">
         <span class="timer-dot"></span>
         <div>
-          <div class="timer-label">تایمر استراحت</div>
+          <div class="timer-label">استراحت بین ست</div>
           <div class="timer-value" id="restTimerValue">01:00</div>
         </div>
       </div>
@@ -61,46 +61,51 @@
       </div>
     </div>
 
-    <!-- Bottom Navigation -->
+    <!-- Floating Pill Bottom Dock (All 5 Core Destinations 1 Tap Away) -->
     <nav class="bottom-nav" aria-label="ناوبری اصلی">
       <button class="nav-item active" data-tab="home">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M3 10.5 12 3l9 7.5"/>
-          <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>
+          <path d="M5.5 9.8V19.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.8"/>
         </svg>
         <span>خانه</span>
       </button>
       <button class="nav-item" data-tab="workout">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>
         </svg>
         <span>تمرین</span>
       </button>
-      <button class="nav-item" data-tab="builder">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 5v14M5 12h14"/>
+      <button class="nav-item" data-tab="history">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/>
+          <path d="M16 2.5v4M8 2.5v4M3 9.5h18"/>
+          <circle cx="8.5" cy="14" r="1" fill="currentColor" stroke="none"/>
+          <circle cx="12" cy="14" r="1" fill="currentColor" stroke="none"/>
+          <circle cx="15.5" cy="14" r="1" fill="currentColor" stroke="none"/>
         </svg>
-        <span>برنامه</span>
+        <span>تقویم</span>
       </button>
-      <button class="nav-item" data-tab="import">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3v12"/>
-          <path d="m7 10 5 5 5-5"/>
-          <path d="M5 21h14"/>
+      <button class="nav-item" data-tab="plans">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 5h10M9 12h10M9 19h10"/>
+          <circle cx="4.5" cy="5" r="1.2" fill="currentColor" stroke="none"/>
+          <circle cx="4.5" cy="12" r="1.2" fill="currentColor" stroke="none"/>
+          <circle cx="4.5" cy="19" r="1.2" fill="currentColor" stroke="none"/>
         </svg>
-        <span>ایمپورت</span>
+        <span>برنامه‌ها</span>
       </button>
       <button class="nav-item" data-tab="exercises">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m20 20-3.5-3.5"/>
         </svg>
         <span>آموزش</span>
       </button>
     </nav>
   </div>
 
-  <!-- Exercise Tutorial Modal -->
+  <!-- Exercise Tutorial / Swap Bottom Sheet Modal -->
   <div class="modal-backdrop hidden" id="exerciseModal" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-handle"></div>
@@ -109,8 +114,8 @@
           <h2 id="modalExTitle">نام حرکت</h2>
           <span class="modal-sub" id="modalExEn">Exercise Name</span>
         </div>
-        <button class="icon-btn" id="closeModalBtn" aria-label="بستن">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <button class="header-action-btn" id="closeModalBtn" aria-label="بستن">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
             <path d="M18 6 6 18M6 6l12 12"/>
           </svg>
         </button>
