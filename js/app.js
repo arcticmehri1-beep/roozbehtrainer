@@ -29,8 +29,8 @@ import {
   formatJalaliFull,
   jalaliKeyToISO,
   buildPlanScheduleMap,
-  getIranianWeekday,
-  addDaysToJalaliKey
+  addDaysToJalaliKey,
+  getIranianWeekday
 } from './jalali.js';
 
 const STORAGE_KEY = 'fit_trainer_fa_state_v2';
@@ -635,34 +635,45 @@ function renderHome(main) {
   const ringCircum = 2 * Math.PI * 28;
   const ringOffset = ringCircum * (1 - planPct / 100);
 
-  // Weekly rhythm (Sat -> Fri of current Iranian week)
+  // نوار هفته جاری شمسی (شنبه تا جمعه)
   const { byDate: plannedByDate } = ensurePlanSchedule(plan);
+  const historyDateSet = new Set(state.history.map((h) => h.jalaliKey || dateToJalaliKey(h.date)));
   const todayJ = dateToJalali(new Date());
   const todayKey = jalaliToKey(todayJ.jy, todayJ.jm, todayJ.jd);
-  const todayWd = getIranianWeekday(todayKey);
+  const todayWd = getIranianWeekday(todayKey); // 0=Sat..6=Fri
   const weekStartKey = addDaysToJalaliKey(todayKey, -todayWd);
-  const doneDateSet = new Set(state.history.map((h) => h.jalaliKey || dateToJalaliKey(h.date)));
-  const thisWeekDays = Array.from({ length: 7 }).map((_, i) => {
-    const k = addDaysToJalaliKey(weekStartKey, i);
-    const jd = Number(k.split('-')[2]);
+  const weekStrip = Array.from({ length: 7 }).map((_, i) => {
+    const dk = addDaysToJalaliKey(weekStartKey, i);
+    const dayNum = Number(dk.split('-')[2]);
     return {
-      key: k,
-      dayNum: jd,
-      wdShort: JALALI_WEEKDAYS_SHORT[i],
-      isToday: k === todayKey,
-      isDone: doneDateSet.has(k),
-      planned: plannedByDate[k] || null
+      key: dk,
+      dayNum,
+      wd: JALALI_WEEKDAYS_SHORT[i],
+      isToday: dk === todayKey,
+      done: historyDateSet.has(dk),
+      planned: Boolean(plannedByDate[dk]) ? plannedByDate[dk] : null
     };
   });
-  const doneThisWeek = thisWeekDays.filter((d) => d.isDone).length;
+  const doneThisWeek = weekStrip.filter((d) => d.done).length;
+  const plannedThisWeek = weekStrip.filter((d) => d.planned || d.done).length;
 
-  // Mini 30-day muscle balance & latest session
-  const rep30 = buildAnalyticsReport('30');
-  const topMuscles = rep30.muscles.slice(0, 4);
-  const leastWorked = rep30.totalSets > 0
-    ? [...rep30.muscles].sort((a, b) => a.sets - b.sets)[0]
-    : null;
+  // آخرین جلسه ثبت‌شده و برترین رکورد
   const lastSession = state.history[0] || null;
+  let bestPr = null;
+  state.history.forEach((h) => {
+    (h.exercises || []).forEach((exRec) => {
+      (exRec.sets || []).forEach((s) => {
+        if (!s.done) return;
+        const w = parseFloat(s.weight) || 0;
+        if (w > 0 && (!bestPr || w > bestPr.weight)) {
+          bestPr = { name: exRec.name, weight: w, reps: s.reps || '-' };
+        }
+      });
+    });
+  });
+
+  // پیش‌نمایش حرکات جلسه بعدی
+  const nextExercises = day ? day.exercises : [];
 
   main.innerHTML = `
     <div class="hero-card">
@@ -713,74 +724,92 @@ function renderHome(main) {
       </div>
     </div>
 
-    <!-- Weekly Rhythm Strip (7-day Iranian week) -->
     <div class="card card-tight">
-      <div class="section-title" style="margin:0 0 11px;">
-        <span>ریتم این هفته</span>
-        <small>${toFaDigits(doneThisWeek)} جلسه انجام شده</small>
+      <div class="section-title" style="margin-top:0; margin-bottom:10px;">
+        <span>این هفته</span>
+        <small>${toFaDigits(doneThisWeek)} از ${toFaDigits(Math.max(1, plannedThisWeek))} جلسه انجام شده</small>
       </div>
-      <div class="week-rhythm">
-        ${thisWeekDays
+      <div class="week-strip">
+        ${weekStrip
           .map((d) => {
             const cls = [
-              'wr-day',
-              d.isToday ? 'today' : '',
-              d.isDone ? 'done' : '',
-              !d.isDone && d.planned ? 'planned' : ''
+              'week-day-pill',
+              d.isToday ? 'is-today' : '',
+              d.done ? 'done' : '',
+              !d.done && d.planned ? 'planned' : ''
             ]
               .filter(Boolean)
               .join(' ');
-            return `<button class="${cls}" data-wr-key="${d.key}" data-wr-week="${d.planned ? d.planned.weekIdx : ''}" data-wr-day="${d.planned ? d.planned.dayIdx : ''}">
-              <span class="wr-wd">${d.wdShort}</span>
-              <span class="wr-num">${toFaDigits(d.dayNum)}</span>
-              <span class="wr-dot"></span>
+            return `
+            <button class="${cls}" data-home-week-day="${d.key}">
+              <span class="wd-lbl">${d.wd}</span>
+              <span class="wd-num">${d.done ? ico('check', 14) : toFaDigits(d.dayNum)}</span>
             </button>`;
           })
           .join('')}
       </div>
     </div>
 
-    <!-- Mini Muscle Balance Snapshot -->
-    <div class="card card-tight">
-      <div class="section-title" style="margin:0 0 10px;">
-        <span>تعادل عضلات (۳۰ روز اخیر)</span>
-        <button class="text-link-btn" id="openFullReportBtn">تحلیل کامل ${ico('chevronLeft', 13)}</button>
-      </div>
-      ${
-        rep30.totalSets > 0
-          ? `<div class="mini-muscle-grid">
-              ${topMuscles
-                .map((m) => {
-                  const pct = Math.round((m.sets / rep30.maxSets) * 100);
-                  return `<div class="mm-item">
-                    <div class="mm-head"><span>${m.label}</span><small>${toFaDigits(m.sets)} ست</small></div>
-                    <div class="muscle-bar-track"><div class="muscle-bar-fill" style="width:${pct}%; background:${m.color};"></div></div>
+    ${
+      nextExercises.length
+        ? `<div class="card card-tight">
+            <div class="section-title" style="margin-top:0; margin-bottom:10px;">
+              <span>پیش‌نمایش جلسه بعدی</span>
+              <small>${toFaDigits(nextExercises.length)} حرکت</small>
+            </div>
+            <div class="preview-list">
+              ${nextExercises
+                .slice(0, 5)
+                .map((item) => {
+                  const ex = item.exerciseId ? findExerciseById(item.exerciseId) : null;
+                  const name = ex ? ex.nameFa : item.customName || 'حرکت سفارشی';
+                  return `
+                  <div class="preview-row" ${ex ? `data-home-ex="${ex.id}"` : ''}>
+                    ${
+                      ex && ex.images && ex.images[0]
+                        ? `<img class="preview-thumb" src="${ex.images[0]}" alt="${esc(name)}" loading="lazy" />`
+                        : `<span class="preview-thumb-fallback">${ico('dumbbell', 16)}</span>`
+                    }
+                    <div class="preview-info">
+                      <strong>${esc(name)}</strong>
+                      <span>${toFaDigits(item.sets)} ست × ${esc(item.reps)} تکرار</span>
+                    </div>
+                    ${ex ? `<span class="ex-arrow">${ico('chevronLeft', 16)}</span>` : ''}
                   </div>`;
                 })
                 .join('')}
             </div>
             ${
-              leastWorked
-                ? `<div class="muted" style="margin-top:10px; font-size:11.5px;">کمترین تمرکز اخیر: <strong style="color:var(--text);">${leastWorked.label}</strong> (${toFaDigits(leastWorked.sets)} ست)</div>`
+              nextExercises.length > 5
+                ? `<div class="muted" style="text-align:center; margin-top:8px; font-size:11px;">+ ${toFaDigits(nextExercises.length - 5)} حرکت دیگر در صفحه تمرین</div>`
                 : ''
-            }`
-          : `<div class="muted" style="line-height:1.7;">هنوز توی ۳۰ روز گذشته ست ثبت‌شده‌ای نداری؛ با ثبت اولین جلسه، تعادل تمرین روی عضلات اینجا نمایش داده می‌شه.</div>`
-      }
-    </div>
-
-    <!-- Latest Session Snapshot -->
-    ${
-      lastSession
-        ? `<div class="card card-tight history-card" id="homeLastSessionCard">
-            <div class="section-title" style="margin:0 0 6px;">
-              <span>آخرین جلسه ثبت‌شده</span>
-              <span class="pill-badge muted">${formatJalaliFull(lastSession.date)}</span>
-            </div>
-            <div style="font-size:14px; font-weight:700;">${esc(lastSession.dayTitle)}</div>
-            <div class="muted" style="margin-top:3px;">${toFaDigits(lastSession.completedSets)} ست • حجم ${toFaDigits(Math.round(lastSession.totalVolume || 0))} kg${lastSession.durationMin ? ` • ${toFaDigits(lastSession.durationMin)} دقیقه` : ''}</div>
+            }
           </div>`
         : ''
     }
+
+    <div class="insight-grid">
+      <div class="insight-card" id="homeLastSessionCard" style="cursor:pointer;">
+        <div class="insight-head">${ico('calendar', 14)} آخرین تمرین</div>
+        ${
+          lastSession
+            ? `<strong>${esc(lastSession.dayTitle)}</strong>
+               <small>${formatJalaliFull(lastSession.date)} • ${toFaDigits(Math.round(lastSession.totalVolume || 0))} kg</small>`
+            : `<strong>هنوز ثبت نشده</strong>
+               <small>اولین جلسه را شروع کن</small>`
+        }
+      </div>
+      <div class="insight-card" id="homeBestPrCard" style="cursor:pointer;">
+        <div class="insight-head">${ico('award', 14)} قوی‌ترین رکورد</div>
+        ${
+          bestPr
+            ? `<strong class="volt-text">${toFaDigits(bestPr.weight)} kg</strong>
+               <small>${esc(bestPr.name)}</small>`
+            : `<strong>در انتظار ثبت</strong>
+               <small>وزن ست‌ها را وارد کن</small>`
+        }
+      </div>
+    </div>
 
     <div class="card card-tight">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
@@ -825,36 +854,45 @@ function renderHome(main) {
   `;
 
   document.getElementById('startTodayBtn').onclick = () => setTab('workout');
-  document.getElementById('openFullReportBtn').onclick = () => {
-    historySubTab = 'report';
-    setTab('history');
-  };
-  const lastCard = document.getElementById('homeLastSessionCard');
-  if (lastCard && lastSession) {
-    lastCard.onclick = () => {
-      expandedHistoryIds.add(lastSession.id);
-      historySubTab = 'list';
-      setTab('history');
-    };
-  }
-  main.querySelectorAll('[data-wr-key]').forEach((btn) => {
+
+  main.querySelectorAll('[data-home-week-day]').forEach((btn) => {
     btn.onclick = () => {
-      const k = btn.dataset.wrKey;
-      const wIdx = btn.dataset.wrWeek;
-      const dIdx = btn.dataset.wrDay;
-      if (wIdx !== '' && dIdx !== '') {
-        state.activeWeekIndex = Number(wIdx);
-        state.activeDayIndex = Number(dIdx);
+      const k = btn.dataset.homeWeekDay;
+      selectedJalaliKey = k;
+      const planned = plannedByDate[k];
+      if (planned && !historyDateSet.has(k)) {
+        state.activeWeekIndex = planned.weekIdx;
+        state.activeDayIndex = planned.dayIdx;
         workoutTargetDateKey = k;
         saveState();
         setTab('workout');
       } else {
-        selectedJalaliKey = k;
         historySubTab = 'calendar';
         setTab('history');
       }
     };
   });
+
+  main.querySelectorAll('[data-home-ex]').forEach((row) => {
+    row.onclick = () => openExerciseModal(row.dataset.homeEx);
+  });
+
+  const lastCard = document.getElementById('homeLastSessionCard');
+  if (lastCard) {
+    lastCard.onclick = () => {
+      historySubTab = 'list';
+      if (lastSession) expandedHistoryIds.add(lastSession.id);
+      setTab('history');
+    };
+  }
+
+  const prCard = document.getElementById('homeBestPrCard');
+  if (prCard) {
+    prCard.onclick = () => {
+      historySubTab = 'report';
+      setTab('history');
+    };
+  }
 
   const quickRepoBtn = document.getElementById('syncRepoQuickBtn');
   if (quickRepoBtn) {
