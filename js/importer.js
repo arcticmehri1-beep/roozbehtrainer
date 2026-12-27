@@ -80,7 +80,9 @@ function normalizeExerciseItem(ex, counters) {
     reps: String(ex.reps || '10-12'),
     restSec: Number(ex.restSec) || 60,
     note: ex.note ? String(ex.note) : '',
-    targetWeight: ex.targetWeight !== undefined ? String(ex.targetWeight) : ''
+    targetWeight: ex.targetWeight !== undefined ? String(ex.targetWeight) : '',
+    technique: ['superset', 'dropset'].includes(ex.technique) ? ex.technique : 'normal',
+    supersetGroup: ex.supersetGroup ? String(ex.supersetGroup).toUpperCase().slice(0, 2) : ''
   };
 }
 
@@ -467,6 +469,8 @@ ${prefs.join('\n')}
               "reps": "8-12 یا 20 دقیقه",
               "restSec": 75,
               "targetWeight": "",
+              "technique": "normal یا superset یا dropset",
+              "supersetGroup": "در صورت سوپرست مثلاً A یا B",
               "note": "نکته اجرایی، تمپو یا RPE"
             }
           ]
@@ -478,4 +482,94 @@ ${prefs.join('\n')}
 
 لیست کامل ${EXERCISES.length} حرکت استاندارد (بدنسازی، وزن بدن و هوازی) متصل به گیف و آموزش تصویری در اپ من:
 ${catalog}`;
+}
+
+// === تولید مستقیم برنامه با Gemini API و ثبت خودکار در GitHub ===
+export async function generatePlanWithGeminiAPI(apiKey, promptText) {
+  const key = String(apiKey || '').trim();
+  if (!key) throw new Error('لطفاً Gemini API Key را وارد کن.');
+
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`;
+  let res;
+  try {
+    res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: promptText }] }],
+        generationConfig: {
+          temperature: 0.7,
+          responseMimeType: 'application/json'
+        }
+      })
+    });
+  } catch {
+    throw new Error('خطا در اتصال به Gemini API (اینترنت یا محدودیت شبکه را بررسی کن).');
+  }
+
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data?.error?.message || `خطای Gemini API (کد ${res.status}).`);
+  }
+
+  const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+  if (!text) throw new Error('پاسخ خالی از جمینای دریافت شد.');
+  return text;
+}
+
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) {
+    bin += String.fromCharCode(bytes[i]);
+  }
+  return btoa(bin);
+}
+
+export async function commitPlanToGitHub({
+  token,
+  ownerRepo = 'arcticmehri1-beep/roozbehtrainer',
+  filePath = 'plan.json',
+  jsonContent,
+  message = 'Update workout plan from Fit Trainer PWA'
+}) {
+  const t = String(token || '').trim();
+  if (!t) throw new Error('لطفاً GitHub Token را وارد کن.');
+
+  const apiUrl = `https://api.github.com/repos/${ownerRepo}/contents/${filePath}`;
+  const headers = {
+    Authorization: `Bearer ${t}`,
+    Accept: 'application/vnd.github+json',
+    'Content-Type': 'application/json'
+  };
+
+  // گرفتن sha فعلی فایل (اگر وجود داشته باشد)
+  let sha = null;
+  const getRes = await fetch(apiUrl, { headers });
+  if (getRes.ok) {
+    const existing = await getRes.json();
+    sha = existing.sha || null;
+  } else if (getRes.status !== 404) {
+    const err = await getRes.json().catch(() => ({}));
+    throw new Error(err.message || `خطا در خواندن فایل از گیت‌هاب (کد ${getRes.status}).`);
+  }
+
+  const body = {
+    message,
+    content: utf8ToBase64(jsonContent)
+  };
+  if (sha) body.sha = sha;
+
+  const putRes = await fetch(apiUrl, {
+    method: 'PUT',
+    headers,
+    body: JSON.stringify(body)
+  });
+
+  if (!putRes.ok) {
+    const err = await putRes.json().catch(() => ({}));
+    throw new Error(err.message || `خطا در ذخیره روی گیت‌هاب (کد ${putRes.status}).`);
+  }
+
+  return await putRes.json();
 }

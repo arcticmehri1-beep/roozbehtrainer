@@ -868,6 +868,191 @@ html, body {
   font-size: 12.5px;
 }
 
+/* Live Session Stopwatch */
+.session-watch-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(198, 255, 74, 0.12), rgba(34, 211, 238, 0.08));
+  border: 1px solid rgba(198, 255, 74, 0.3);
+}
+.watch-time {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+}
+.watch-actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* Superset / Dropset Badges */
+.wo-card.superset-card {
+  border-inline-start: 4px solid var(--cyan);
+}
+.wo-card.dropset-card {
+  border-inline-start: 4px solid #f59e0b;
+}
+.tech-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  margin-top: 4px;
+  margin-inline-end: 4px;
+}
+.tech-badge.superset {
+  background: rgba(34, 211, 238, 0.16);
+  color: var(--cyan);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+}
+.tech-badge.dropset {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+.wo-tool-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-top: 2px;
+}
+.mini-pill-btn {
+  padding: 5px 9px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mini-pill-btn:hover {
+  color: var(--text);
+  border-color: rgba(198, 255, 74, 0.4);
+}
+.mini-pill-btn.active {
+  color: var(--cyan);
+  border-color: rgba(34, 211, 238, 0.45);
+  background: rgba(34, 211, 238, 0.1);
+}
+
+/* Progressive Overload Chart */
+.chart-box {
+  background: #0c1118;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 8px 6px;
+  margin-top: 10px;
+}
+.chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.chart-legend {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 6px;
+  padding: 0 4px;
+}
+
+/* Scheduled Session Chips (Calendar-linked Workout Tab) */
+.sched-strip {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+.sched-strip::-webkit-scrollbar { display: none; }
+
+.sched-chip {
+  flex: 0 0 auto;
+  min-width: 78px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: inherit;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+.sched-chip .sc-wd {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.sched-chip .sc-date {
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.sched-chip .sc-lbl {
+  font-size: 10px;
+  color: var(--muted);
+}
+.sched-chip.done {
+  border-color: rgba(52, 211, 153, 0.5);
+  background: rgba(52, 211, 153, 0.08);
+}
+.sched-chip.is-today {
+  border-color: var(--cyan);
+}
+.sched-chip.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.sched-chip.active .sc-wd,
+.sched-chip.active .sc-lbl {
+  color: rgba(10, 15, 3, 0.72);
+}
+
+.cal-cell.planned {
+  border-style: dashed;
+  border-color: rgba(34, 211, 238, 0.55);
+  background: rgba(34, 211, 238, 0.08);
+}
+
+.wd-picker {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+.wd-btn {
+  padding: 8px 0;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.wd-btn.active {
+  background: rgba(198, 255, 74, 0.18);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .anim-phase-badge {
   position: absolute;
   top: 10px;
@@ -1038,44 +1223,6 @@ html, body {
   font-size: 13px;
 }
 
-/* SVG Exercise Animations */
-.anim-stage.paused * { animation-play-state: paused !important; }
-.anim-stage.slow .anim-press-vertical,
-.anim-stage.slow .anim-pushup,
-.anim-stage.slow .anim-wing-left,
-.anim-stage.slow .anim-wing-right,
-.anim-stage.slow .anim-pulldown,
-.anim-stage.slow .anim-row,
-.anim-stage.slow .anim-squat,
-.anim-stage.slow .anim-hinge,
-.anim-stage.slow .anim-curl,
-.anim-stage.slow .anim-crunch {
-  animation-duration: 3.6s !important;
-}
-
-.anim-press-vertical { animation: pressVert 2s ease-in-out infinite; }
-.anim-pushup { animation: pushUpMove 2s ease-in-out infinite; }
-.anim-wing-left { animation: wingLeft 2.1s ease-in-out infinite; }
-.anim-wing-right { animation: wingRight 2.1s ease-in-out infinite; }
-.anim-pulldown { animation: pullDownMove 2s ease-in-out infinite; }
-.anim-row { animation: rowMove 1.8s ease-in-out infinite; }
-.anim-squat { animation: squatMove 2.2s ease-in-out infinite; }
-.anim-hinge { animation: hingeMove 2.2s ease-in-out infinite; }
-.anim-curl { animation: curlMove 1.9s ease-in-out infinite; }
-.anim-crunch { animation: crunchMove 1.9s ease-in-out infinite; }
-.anim-breathe { animation: breathe 2.4s ease-in-out infinite; }
-
-@keyframes pressVert { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(28px); } }
-@keyframes pushUpMove { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(24px); } }
-@keyframes wingLeft { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(52deg); } }
-@keyframes wingRight { 0%, 100% { transform: rotate(18deg); } 50% { transform: rotate(-52deg); } }
-@keyframes pullDownMove { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(36px); } }
-@keyframes rowMove { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-28px); } }
-@keyframes squatMove { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(30px); } }
-@keyframes hingeMove { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(42deg); } }
-@keyframes curlMove { 0%, 100% { transform: rotate(75deg); } 50% { transform: rotate(-45deg); } }
-@keyframes crunchMove { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(28deg); } }
-@keyframes breathe { 0%, 100% { opacity: 0.94; } 50% { opacity: 1; } }
 @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.85); } }
 @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
 

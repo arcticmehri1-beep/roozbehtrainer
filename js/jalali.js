@@ -92,3 +92,75 @@ export function firstWeekdayOfJalaliMonth(jy, jm) {
   const jsDay = new Date(gy, gm - 1, gd).getDay(); // 0=Sun..6=Sat
   return (jsDay + 1) % 7; // 0=Sat, 1=Sun, ..., 6=Fri
 }
+
+export const JALALI_WEEKDAYS_FULL = [
+  'شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه'
+];
+
+export function jalaliKeyToDate(key) {
+  const [jy, jm, jd] = String(key).split('-').map(Number);
+  const { gy, gm, gd } = jalaliToGregorian(jy, jm, jd);
+  return new Date(gy, gm - 1, gd, 12, 0, 0);
+}
+
+export function getIranianWeekday(dateOrKey) {
+  const d = typeof dateOrKey === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(dateOrKey)
+    ? jalaliKeyToDate(dateOrKey)
+    : (dateOrKey instanceof Date ? dateOrKey : new Date(dateOrKey));
+  return (d.getDay() + 1) % 7; // 0=Sat..6=Fri
+}
+
+export function addDaysToJalaliKey(key, daysToAdd) {
+  const d = jalaliKeyToDate(key);
+  d.setDate(d.getDate() + daysToAdd);
+  return dateToJalaliKey(d);
+}
+
+export function formatJalaliShort(key) {
+  const { jm, jd } = (() => {
+    const [, m, d] = String(key).split('-').map(Number);
+    return { jm: m, jd: d };
+  })();
+  return `${jd} ${JALALI_MONTHS[jm - 1]}`;
+}
+
+// نگاشت تمام جلسات برنامه چندهفته‌ای روی تاریخ‌های واقعی شمسی
+export function buildPlanScheduleMap(plan, startDateKey, weekdays) {
+  const weeks = plan.weeks && plan.weeks.length ? plan.weeks : [{ days: plan.days || [] }];
+  const sortedWds = [...new Set(weekdays)].sort((a, b) => a - b);
+  if (!sortedWds.length) sortedWds.push(0, 2, 4);
+
+  const map = {}; // key: "w_d" -> { dateKey, shortDate, weekdayIdx, weekdayFull, weekdayShort }
+  const byDate = {}; // key: "YYYY-MM-DD" -> { weekIdx, dayIdx, weekTitle, dayTitle, focus }
+
+  let cursorKey = startDateKey;
+  let guard = 0;
+
+  for (let wIdx = 0; wIdx < weeks.length; wIdx++) {
+    const days = weeks[wIdx].days || [];
+    for (let dIdx = 0; dIdx < days.length; dIdx++) {
+      // پیدا کردن نزدیک‌ترین روز هفته مجاز از cursorKey به بعد
+      while (!sortedWds.includes(getIranianWeekday(cursorKey)) && guard < 400) {
+        cursorKey = addDaysToJalaliKey(cursorKey, 1);
+        guard++;
+      }
+      const wd = getIranianWeekday(cursorKey);
+      const info = {
+        dateKey: cursorKey,
+        shortDate: formatJalaliShort(cursorKey),
+        weekdayIdx: wd,
+        weekdayFull: JALALI_WEEKDAYS_FULL[wd],
+        weekdayShort: JALALI_WEEKDAYS_SHORT[wd],
+        weekIdx: wIdx,
+        dayIdx: dIdx,
+        weekTitle: weeks[wIdx].title || `هفته ${wIdx + 1}`,
+        dayTitle: days[dIdx].title || `جلسه ${dIdx + 1}`,
+        focus: days[dIdx].focus || ''
+      };
+      map[`${wIdx}_${dIdx}`] = info;
+      byDate[cursorKey] = info;
+      cursorKey = addDaysToJalaliKey(cursorKey, 1);
+    }
+  }
+  return { map, byDate };
+}

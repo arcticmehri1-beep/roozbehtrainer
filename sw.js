@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fit-trainer-fa-v10';
+const CACHE_NAME = 'fit-trainer-fa-v13';
 const ASSETS = [
   './',
   './index.html',

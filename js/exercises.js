@@ -239,7 +239,9 @@ export const EXERCISES = [
     "primaryMuscles": [
       "سینه (بخش داخلی و کشش)"
     ],
-    "secondaryMuscles": "[سرشانه جلویی]",
+    "secondaryMuscles": [
+      "سرشانه جلویی"
+    ],
     "equipment": "dumbbell",
     "difficulty": "مبتدی",
     "animType": "fly",
@@ -1106,9 +1108,7 @@ export const EXERCISES = [
     "primaryMuscles": [
       "چهارسر ران (ایزوله)"
     ],
-    "secondaryMuscles": [
-      "-"
-    ],
+    "secondaryMuscles": [],
     "equipment": "machine",
     "difficulty": "مبتدی",
     "animType": "leg_extension",
@@ -1263,9 +1263,7 @@ export const EXERCISES = [
     "primaryMuscles": [
       "دوقلوی ساق پا"
     ],
-    "secondaryMuscles": [
-      "-"
-    ],
+    "secondaryMuscles": [],
     "equipment": "machine",
     "difficulty": "مبتدی",
     "animType": "calf_raise",
@@ -1300,9 +1298,7 @@ export const EXERCISES = [
     "primaryMuscles": [
       "نعل‌اسبی ساق پا"
     ],
-    "secondaryMuscles": [
-      "-"
-    ],
+    "secondaryMuscles": [],
     "equipment": "machine",
     "difficulty": "مبتدی",
     "animType": "seated_calf_raise",
@@ -1852,9 +1848,7 @@ export const EXERCISES = [
     "primaryMuscles": [
       "پشت بازو (سر بلند)"
     ],
-    "secondaryMuscles": [
-      "-"
-    ],
+    "secondaryMuscles": [],
     "equipment": "dumbbell",
     "difficulty": "متوسط",
     "animType": "overhead_tricep",
@@ -1891,9 +1885,7 @@ export const EXERCISES = [
     "primaryMuscles": [
       "پشت بازو (سه‌سر)"
     ],
-    "secondaryMuscles": [
-      "-"
-    ],
+    "secondaryMuscles": [],
     "equipment": "barbell",
     "difficulty": "متوسط",
     "animType": "skull_crusher",

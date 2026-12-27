@@ -195,7 +195,7 @@ export function generateWorkoutPlan({ goal = 'muscle', level = 'intermediate', d
         focus: 'بالاسینه، زیربغل، بازو',
         exercises: [
           item('incline_db_press'),
-          item('cable_fly', '12-15', 3, 50),
+          item('cable_crossover', '12-15', 3, 50),
           item('db_row'),
           item('lateral_raise', '12-15', 3, 45),
           item('bicep_curl', '10-12', 3, 50)
@@ -221,7 +221,7 @@ export function generateWorkoutPlan({ goal = 'muscle', level = 'intermediate', d
         exercises: [
           item('bench_press'),
           item('incline_db_press'),
-          item('cable_fly', '12-15', 3, 50),
+          item('cable_crossover', '12-15', 3, 50),
           item('tricep_pushdown', '10-12', 3, 50)
         ]
       },

@@ -6,7 +6,6 @@ import {
 } from './animations.js';
 import { generateWorkoutPlan, getDefaultSeedPlan } from './generator.js';
 import {
-  DEFAULT_GITHUB_REPO,
   DEFAULT_GITHUB_PLAN_URL,
   parseFreeTextPlan,
   parseJSONPlan,
@@ -14,7 +13,9 @@ import {
   normalizePlanStructure,
   fetchPlanFromUrl,
   getSampleMonthlyJSON,
-  getGeminiMonthlyPrompt
+  getGeminiMonthlyPrompt,
+  generatePlanWithGeminiAPI,
+  commitPlanToGitHub
 } from './importer.js';
 import {
   JALALI_MONTHS,
@@ -25,7 +26,8 @@ import {
   jalaliToKey,
   dateToJalaliKey,
   formatJalaliFull,
-  jalaliKeyToISO
+  jalaliKeyToISO,
+  buildPlanScheduleMap
 } from './jalali.js';
 
 const STORAGE_KEY = 'fit_trainer_fa_state_v2';
@@ -70,14 +72,94 @@ let exFilter = 'all';
 let importMode = 'gemini'; // 'gemini' | 'github' | 'text' | 'file'
 let historySubTab = 'calendar'; // 'calendar' | 'report' | 'list'
 let reportRange = '30'; // '7' | '30' | 'all'
+let selectedChartExercise = '';
 const _nowJ = dateToJalali(new Date());
 let calYear = _nowJ.jy;
 let calMonth = _nowJ.jm;
 let selectedJalaliKey = jalaliToKey(_nowJ.jy, _nowJ.jm, _nowJ.jd);
 let workoutTargetDateKey = selectedJalaliKey;
 let expandedHistoryIds = new Set();
+let showScheduleSettings = false;
 let activeAnimController = null;
 let activePhotoTimer = null;
+
+function defaultWeekdaysForCount(count) {
+  if (count <= 2) return [0, 3]; // شنبه، سه‌شنبه
+  if (count === 3) return [0, 2, 4]; // شنبه، دوشنبه، چهارشنبه
+  if (count === 4) return [0, 1, 3, 4]; // ش، ی، س، چ
+  if (count === 5) return [0, 1, 2, 3, 4]; // ش تا چ
+  return [0, 1, 2, 3, 4, 5]; // ش تا پ
+}
+
+function ensurePlanSchedule(plan) {
+  if (!plan.schedule || !plan.schedule.startDateKey || !Array.isArray(plan.schedule.weekdays)) {
+    const firstWeekDays = (plan.weeks && plan.weeks[0] && plan.weeks[0].days ? plan.weeks[0].days.length : 3);
+    const todayJ = dateToJalali(new Date());
+    plan.schedule = {
+      startDateKey: jalaliToKey(todayJ.jy, todayJ.jm, todayJ.jd),
+      weekdays: defaultWeekdaysForCount(firstWeekDays)
+    };
+  }
+  return buildPlanScheduleMap(plan, plan.schedule.startDateKey, plan.schedule.weekdays);
+}
+
+// کرنومتر زنده جلسه تمرین
+let sessionWatch = {
+  interval: null,
+  elapsedSec: 0,
+  running: false,
+  key: ''
+};
+
+// کلیدهای API فقط روی localStorage دستگاه خود کاربر ذخیره می‌شوند (هرگز در گیت‌هاب قرار نمی‌گیرند)
+const CREDS_KEY = 'fit_trainer_local_creds_v1';
+function loadLocalCreds() {
+  try {
+    return JSON.parse(localStorage.getItem(CREDS_KEY) || '{}');
+  } catch {
+    return {};
+  }
+}
+function saveLocalCreds(creds) {
+  try {
+    localStorage.setItem(CREDS_KEY, JSON.stringify(creds));
+  } catch {}
+}
+
+function formatWatch(sec) {
+  const h = Math.floor(sec / 3600);
+  const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return toFaDigits(h > 0 ? `${h}:${m}:${s}` : `${m}:${s}`);
+}
+
+function ensureSessionWatch(sKey) {
+  if (sessionWatch.key !== sKey) {
+    sessionWatch.key = sKey;
+    sessionWatch.elapsedSec = (state.sessionMeta[sKey] && state.sessionMeta[sKey].elapsedSec) || 0;
+    sessionWatch.running = true;
+  }
+  if (!sessionWatch.interval && sessionWatch.running) {
+    sessionWatch.interval = setInterval(() => {
+      if (sessionWatch.running) {
+        sessionWatch.elapsedSec++;
+        if (state.sessionMeta[sessionWatch.key]) {
+          state.sessionMeta[sessionWatch.key].elapsedSec = sessionWatch.elapsedSec;
+        }
+        const el = document.getElementById('liveWatchDisplay');
+        if (el) el.textContent = formatWatch(sessionWatch.elapsedSec);
+      }
+    }, 1000);
+  }
+}
+
+function stopSessionWatch() {
+  if (sessionWatch.interval) {
+    clearInterval(sessionWatch.interval);
+    sessionWatch.interval = null;
+  }
+  sessionWatch.running = false;
+}
 let builderForm = {
   goal: 'muscle',
   level: 'intermediate',
@@ -150,20 +232,37 @@ function getPreviousPerformance(exerciseId, fallbackName) {
   return null;
 }
 
-function toFaDigits(num) {
-  return String(num).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+function esc(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
-function formatShamsiDate(iso) {
+function playTimerDoneFeedback() {
   try {
-    return new Intl.DateTimeFormat('fa-IR', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric'
-    }).format(new Date(iso));
-  } catch {
-    return iso;
-  }
+    if (navigator.vibrate) navigator.vibrate([180, 90, 180]);
+  } catch {}
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = 880;
+    gain.gain.value = 0.08;
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.18);
+  } catch {}
+}
+
+function toFaDigits(num) {
+  return String(num).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
 }
 
 function showToast(msg) {
@@ -219,6 +318,7 @@ function startRestTimer(seconds = 60) {
     restTimer.remaining--;
     if (restTimer.remaining <= 0) {
       stopRestTimer();
+      playTimerDoneFeedback();
       showToast('⏱ زمان استراحت تموم شد! آماده ست بعدی هستی؟');
       return;
     }
@@ -416,7 +516,11 @@ function openExerciseModal(exerciseId) {
         </div>
         <div class="form-label" style="margin-top:10px;">عضلات کمکی:</div>
         <div class="tag-list">
-          ${ex.secondaryMuscles.map((m) => `<span class="tag sec">${m}</span>`).join('')}
+          ${
+            ex.secondaryMuscles && ex.secondaryMuscles.length
+              ? ex.secondaryMuscles.map((m) => `<span class="tag sec">${esc(m)}</span>`).join('')
+              : `<span class="muted" style="font-size:11px;">حرکت ایزوله (بدون عضله کمکی اصلی)</span>`
+          }
         </div>
       </div>
     </div>
@@ -448,6 +552,65 @@ function openExerciseModal(exerciseId) {
 function closeExerciseModal() {
   stopModalMedia();
   document.getElementById('exerciseModal').classList.add('hidden');
+}
+
+// مودال جایگزین هوشمند حرکت (Swap Exercise هم‌عضله)
+function openSwapModal(exIdx) {
+  const plan = getActivePlan();
+  const { day } = getCurrentWeekAndDay(plan);
+  if (!day || !day.exercises[exIdx]) return;
+  const item = day.exercises[exIdx];
+  const currentEx = item.exerciseId ? findExerciseById(item.exerciseId) : null;
+  const targetGroup = currentEx ? currentEx.muscleGroup : 'chest';
+
+  const candidates = EXERCISES.filter(
+    (e) => e.muscleGroup === targetGroup && e.id !== item.exerciseId
+  );
+
+  stopModalMedia();
+  document.getElementById('modalExTitle').textContent = 'جایگزین هوشمند حرکت';
+  document.getElementById('modalExEn').textContent = `هم‌عضله با: ${currentEx ? currentEx.nameFa : item.customName || 'حرکت'} (${MUSCLE_GROUPS[targetGroup]?.label || ''})`;
+
+  const body = document.getElementById('modalExBody');
+  body.innerHTML = `
+    <p class="muted">اگر دستگاه شلوغ بود، یکی از حرکات هم‌عضله زیر را برای جایگزینی در همین جلسه انتخاب کن:</p>
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      ${candidates
+        .map(
+          (ex) => `
+        <div class="ex-card" data-swap-pick="${ex.id}">
+          ${
+            ex.images && ex.images[0]
+              ? `<img class="ex-thumb" src="${ex.images[0]}" alt="${esc(ex.nameFa)}" loading="lazy" />`
+              : `<div class="ex-dot">🔁</div>`
+          }
+          <div class="ex-info">
+            <h4>${esc(ex.nameFa)}</h4>
+            <p>${EQUIPMENT_LABELS[ex.equipment]} • سطح ${ex.difficulty}</p>
+          </div>
+          <span style="color:var(--accent); font-size:12px; font-weight:700;">انتخاب</span>
+        </div>`
+        )
+        .join('')}
+    </div>
+  `;
+
+  body.querySelectorAll('[data-swap-pick]').forEach((card) => {
+    card.onclick = () => {
+      const picked = findExerciseById(card.dataset.swapPick);
+      if (!picked) return;
+      day.exercises[exIdx].exerciseId = picked.id;
+      day.exercises[exIdx].customName = null;
+      saveState();
+      closeExerciseModal();
+      const sy = window.scrollY;
+      render();
+      window.scrollTo({ top: sy, behavior: 'instant' });
+      showToast(`⇄ جایگزین شد با «${picked.nameFa}»`);
+    };
+  });
+
+  document.getElementById('exerciseModal').classList.remove('hidden');
 }
 
 // Render Router
@@ -629,6 +792,8 @@ function renderHome(main) {
     btn.onclick = (e) => {
       e.stopPropagation();
       const id = btn.dataset.deletePlan;
+      const target = state.plans.find((p) => p.id === id);
+      if (!window.confirm(`برنامه «${target ? target.name : ''}» حذف شود؟`)) return;
       state.plans = state.plans.filter((p) => p.id !== id);
       if (state.activePlanId === id) {
         state.activePlanId = state.plans[0].id;
@@ -652,9 +817,10 @@ function renderWorkout(main) {
 
   const sKey = getSessionKey(plan.id, state.activeWeekIndex, state.activeDayIndex);
   if (!state.sessionLogs[sKey]) state.sessionLogs[sKey] = {};
-  if (!state.sessionMeta[sKey]) state.sessionMeta[sKey] = { startedAt: new Date().toISOString(), notes: '' };
+  if (!state.sessionMeta[sKey]) state.sessionMeta[sKey] = { startedAt: new Date().toISOString(), notes: '', elapsedSec: 0 };
   const dayLog = state.sessionLogs[sKey];
   const sMeta = state.sessionMeta[sKey];
+  ensureSessionWatch(sKey);
 
   let doneSets = 0;
   let totalSets = 0;
@@ -673,31 +839,79 @@ function renderWorkout(main) {
   });
 
   const sessionDoneBefore = isSessionCompletedInHistory(plan.id, week.title, day.title);
+  const { map: schedMap } = ensurePlanSchedule(plan);
+  const todayJ = dateToJalali(new Date());
+  const todayKey = jalaliToKey(todayJ.jy, todayJ.jm, todayJ.jd);
+  const currentSched = schedMap[`${state.activeWeekIndex}_${state.activeDayIndex}`];
 
   main.innerHTML = `
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+      <div class="day-chips" style="flex:1; padding-bottom:0;">
+        ${weeks
+          .map(
+            (w, wi) =>
+              `<button class="chip ${wi === state.activeWeekIndex ? 'active' : ''}" data-week-idx="${wi}">${w.title.split('—')[0].trim()}</button>`
+          )
+          .join('')}
+      </div>
+      <button class="mini-pill-btn ${showScheduleSettings ? 'active' : ''}" id="toggleSchedSettingsBtn" title="تنظیم تاریخ شروع و روزهای تمرین">⚙ تقویم</button>
+    </div>
+
     ${
-      weeks.length > 1
-        ? `<div class="day-chips">
-            ${weeks
-              .map(
-                (w, wi) =>
-                  `<button class="chip ${wi === state.activeWeekIndex ? 'active' : ''}" data-week-idx="${wi}">${w.title.split('—')[0].trim()}</button>`
-              )
-              .join('')}
+      showScheduleSettings
+        ? `<div class="card" style="padding:13px 14px; border-color:rgba(34,211,238,0.35);">
+            <div style="font-size:13px; font-weight:700; color:var(--cyan); margin-bottom:8px;">📅 تنظیم برنامه روی تقویم شمسی</div>
+            <div class="form-group">
+              <label class="form-label" for="planStartKeyInput">تاریخ شروع برنامه (شمسی)</label>
+              <div style="display:flex; gap:8px;">
+                <input class="form-input" id="planStartKeyInput" style="direction:ltr; text-align:center;" value="${esc(plan.schedule.startDateKey)}" placeholder="1405-10-06" />
+                <button class="btn btn-secondary btn-sm" id="setStartTodayBtn">امروز</button>
+              </div>
+            </div>
+            <div class="form-label" style="margin-bottom:6px;">روزهای رفتن به باشگاه در هفته:</div>
+            <div class="wd-picker">
+              ${JALALI_WEEKDAYS_SHORT.map((lbl, wdIdx) => {
+                const on = plan.schedule.weekdays.includes(wdIdx);
+                return `<button class="wd-btn ${on ? 'active' : ''}" data-wd-toggle="${wdIdx}">${lbl}</button>`;
+              }).join('')}
+            </div>
           </div>`
         : ''
     }
 
-    <div class="day-chips">
+    <div class="sched-strip">
       ${days
         .map((d, i) => {
           const completed = isSessionCompletedInHistory(plan.id, week.title, d.title);
+          const sc = schedMap[`${state.activeWeekIndex}_${i}`];
+          const isToday = sc && sc.dateKey === todayKey;
+          const classes = [
+            'sched-chip',
+            i === state.activeDayIndex ? 'active' : '',
+            completed ? 'done' : '',
+            isToday ? 'is-today' : ''
+          ]
+            .filter(Boolean)
+            .join(' ');
           return `
-        <button class="chip ${i === state.activeDayIndex ? 'active' : ''}" data-day-idx="${i}">
-          ${d.title.split('—')[0].trim()} ${completed ? '✓' : ''}
+        <button class="${classes}" data-day-idx="${i}">
+          <span class="sc-wd">${sc ? sc.weekdayFull : `روز ${toFaDigits(i + 1)}`}${isToday ? ' • امروز' : ''}</span>
+          <span class="sc-date">${sc ? sc.shortDate : d.title.split('—')[0].trim()}</span>
+          <span class="sc-lbl">${d.title.split('—')[0].trim()} ${completed ? '✓' : ''}</span>
         </button>`;
         })
         .join('')}
+    </div>
+
+    <div class="session-watch-bar">
+      <div>
+        <div class="muted" style="font-size:10.5px;">⏱ زمان واقعی جلسه ${currentSched ? `• ${currentSched.weekdayFull} ${currentSched.shortDate}` : ''}</div>
+        <div class="watch-time" id="liveWatchDisplay">${formatWatch(sessionWatch.elapsedSec)}</div>
+      </div>
+      <div class="watch-actions">
+        <button class="timer-btn" id="toggleWatchBtn">${sessionWatch.running ? '⏸ مکث' : '▶️ ادامه'}</button>
+        <button class="timer-btn ghost" id="resetWatchBtn">↺ صفر</button>
+      </div>
     </div>
 
     <div class="card" style="padding:13px 16px;">
@@ -726,19 +940,27 @@ function renderWorkout(main) {
         const name = ex ? ex.nameFa : item.customName || 'حرکت سفارشی';
         const setsLog = dayLog[exIdx] || [];
         const prev = getPreviousPerformance(item.exerciseId, name);
+        const tech = item.technique || 'normal';
+        const techBadge =
+          tech === 'superset'
+            ? `<span class="tech-badge superset">⚡ سوپرست${item.supersetGroup ? ` ${esc(item.supersetGroup)}` : ''}</span>`
+            : tech === 'dropset'
+            ? `<span class="tech-badge dropset">🔻 دراپ‌ست</span>`
+            : '';
         return `
-        <div class="wo-card">
+        <div class="wo-card ${tech === 'superset' ? 'superset-card' : tech === 'dropset' ? 'dropset-card' : ''}">
           <div class="wo-head">
             <div style="display:flex; gap:10px; align-items:flex-start; flex:1; min-width:0;">
               ${
                 ex && ex.images && ex.images[0]
-                  ? `<img class="wo-thumb" src="${ex.images[0]}" alt="${name}" loading="lazy" data-open-ex="${ex.id}" />`
+                  ? `<img class="wo-thumb" src="${ex.images[0]}" alt="${esc(name)}" loading="lazy" data-open-ex="${ex.id}" />`
                   : ''
               }
               <div style="min-width:0;">
-                <div class="wo-title">${name}</div>
-                <div class="wo-meta">${toFaDigits(item.sets)} ست × ${item.reps} تکرار • استراحت ${toFaDigits(item.restSec || 60)} ثانیه</div>
-                ${item.note ? `<div class="muted" style="color:var(--cyan); margin-top:2px;">${item.note}</div>` : ''}
+                <div class="wo-title">${esc(name)}</div>
+                <div class="wo-meta">${toFaDigits(item.sets)} ست × ${esc(item.reps)} تکرار • استراحت ${toFaDigits(item.restSec || 60)} ثانیه</div>
+                ${techBadge}
+                ${item.note ? `<div class="muted" style="color:var(--cyan); margin-top:2px;">${esc(item.note)}</div>` : ''}
                 ${prev ? `<div class="prev-weight-hint">📈 رکورد جلسه قبل: ${prev}</div>` : ''}
               </div>
             </div>
@@ -748,15 +970,21 @@ function renderWorkout(main) {
                 : `<span class="muted" style="font-size:11px;">سفارشی</span>`
             }
           </div>
+          <div class="wo-tool-row">
+            <button class="mini-pill-btn" data-swap-ex="${exIdx}">⇄ جایگزین هم‌عضله</button>
+            <button class="mini-pill-btn ${tech !== 'normal' ? 'active' : ''}" data-cycle-tech="${exIdx}">
+              ${tech === 'normal' ? '⚡ نوع ست: عادی' : tech === 'superset' ? '⚡ سوپرست (تغییر)' : '🔻 دراپ‌ست (تغییر)'}
+            </button>
+          </div>
           ${Array.from({ length: item.sets })
             .map((_, sIdx) => {
               const entry = setsLog[sIdx] || { weight: item.targetWeight || '', reps: '', done: false };
               return `
               <div class="set-row ${entry.done ? 'done' : ''}">
                 <div class="set-num">ست ${toFaDigits(sIdx + 1)}</div>
-                <input class="set-input" type="number" step="0.5" placeholder="وزن (kg)" value="${entry.weight}"
+                <input class="set-input" type="number" step="0.5" placeholder="وزن (kg)" value="${esc(entry.weight)}"
                   data-log-weight="${exIdx}:${sIdx}" />
-                <input class="set-input" type="text" placeholder="تکرار (${item.reps})" value="${entry.reps}"
+                <input class="set-input" type="text" placeholder="تکرار (${esc(item.reps)})" value="${esc(entry.reps)}"
                   data-log-reps="${exIdx}:${sIdx}" />
                 <button class="set-check" data-toggle-set="${exIdx}:${sIdx}:${item.restSec || 60}">
                   ${entry.done ? '✓' : '○'}
@@ -764,6 +992,7 @@ function renderWorkout(main) {
               </div>`;
             })
             .join('')}
+          <button class="btn btn-secondary btn-sm" style="align-self:flex-start; margin-top:2px;" data-add-set="${exIdx}">➕ افزودن ست</button>
         </div>`;
       })
       .join('')}
@@ -787,10 +1016,64 @@ function renderWorkout(main) {
     <button class="btn btn-primary" id="finishWorkoutBtn">🏁 پایان و ثبت کامل جلسه در تاریخچه</button>
   `;
 
+  document.getElementById('toggleSchedSettingsBtn').onclick = () => {
+    showScheduleSettings = !showScheduleSettings;
+    render();
+  };
+
+  const pStartInp = document.getElementById('planStartKeyInput');
+  if (pStartInp) {
+    pStartInp.onchange = () => {
+      const val = pStartInp.value.trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(val)) {
+        plan.schedule.startDateKey = val;
+        const fresh = ensurePlanSchedule(plan);
+        const sc = fresh.map[`${state.activeWeekIndex}_${state.activeDayIndex}`];
+        if (sc) workoutTargetDateKey = sc.dateKey;
+        saveState();
+        render();
+        showToast('تاریخ‌های برنامه روی تقویم شمسی بروزرسانی شد.');
+      }
+    };
+  }
+  const setStartTodayBtn = document.getElementById('setStartTodayBtn');
+  if (setStartTodayBtn) {
+    setStartTodayBtn.onclick = () => {
+      plan.schedule.startDateKey = todayKey;
+      const fresh = ensurePlanSchedule(plan);
+      const sc = fresh.map[`${state.activeWeekIndex}_${state.activeDayIndex}`];
+      if (sc) workoutTargetDateKey = sc.dateKey;
+      saveState();
+      render();
+    };
+  }
+  main.querySelectorAll('[data-wd-toggle]').forEach((btn) => {
+    btn.onclick = () => {
+      const wd = Number(btn.dataset.wdToggle);
+      const list = plan.schedule.weekdays;
+      if (list.includes(wd)) {
+        if (list.length <= 1) {
+          showToast('حداقل یک روز تمرین در هفته باید انتخاب باشه.');
+          return;
+        }
+        plan.schedule.weekdays = list.filter((x) => x !== wd);
+      } else {
+        plan.schedule.weekdays = [...list, wd].sort((a, b) => a - b);
+      }
+      const fresh = ensurePlanSchedule(plan);
+      const sc = fresh.map[`${state.activeWeekIndex}_${state.activeDayIndex}`];
+      if (sc) workoutTargetDateKey = sc.dateKey;
+      saveState();
+      render();
+    };
+  });
+
   main.querySelectorAll('[data-week-idx]').forEach((btn) => {
     btn.onclick = () => {
       state.activeWeekIndex = Number(btn.dataset.weekIdx);
       state.activeDayIndex = 0;
+      const sc = schedMap[`${state.activeWeekIndex}_0`];
+      if (sc) workoutTargetDateKey = sc.dateKey;
       saveState();
       render();
     };
@@ -799,13 +1082,47 @@ function renderWorkout(main) {
   main.querySelectorAll('[data-day-idx]').forEach((btn) => {
     btn.onclick = () => {
       state.activeDayIndex = Number(btn.dataset.dayIdx);
+      const sc = schedMap[`${state.activeWeekIndex}_${state.activeDayIndex}`];
+      if (sc) workoutTargetDateKey = sc.dateKey;
       saveState();
       render();
     };
   });
 
+  document.getElementById('toggleWatchBtn').onclick = (e) => {
+    sessionWatch.running = !sessionWatch.running;
+    e.currentTarget.textContent = sessionWatch.running ? '⏸ مکث' : '▶️ ادامه';
+  };
+  document.getElementById('resetWatchBtn').onclick = () => {
+    sessionWatch.elapsedSec = 0;
+    sMeta.elapsedSec = 0;
+    saveState();
+    const el = document.getElementById('liveWatchDisplay');
+    if (el) el.textContent = formatWatch(0);
+  };
+
   main.querySelectorAll('[data-open-ex]').forEach((btn) => {
     btn.onclick = () => openExerciseModal(btn.dataset.openEx);
+  });
+
+  main.querySelectorAll('[data-swap-ex]').forEach((btn) => {
+    btn.onclick = () => openSwapModal(Number(btn.dataset.swapEx));
+  });
+
+  main.querySelectorAll('[data-cycle-tech]').forEach((btn) => {
+    btn.onclick = () => {
+      const idx = Number(btn.dataset.cycleTech);
+      const cur = day.exercises[idx].technique || 'normal';
+      const next = cur === 'normal' ? 'superset' : cur === 'superset' ? 'dropset' : 'normal';
+      day.exercises[idx].technique = next;
+      if (next === 'superset' && !day.exercises[idx].supersetGroup) {
+        day.exercises[idx].supersetGroup = 'A';
+      }
+      saveState();
+      const sy = window.scrollY;
+      render();
+      window.scrollTo({ top: sy, behavior: 'instant' });
+    };
   });
 
   const notesInp = document.getElementById('sessionNotesInput');
@@ -856,6 +1173,18 @@ function renderWorkout(main) {
     };
   });
 
+  main.querySelectorAll('[data-add-set]').forEach((btn) => {
+    btn.onclick = () => {
+      const exIdx = Number(btn.dataset.addSet);
+      day.exercises[exIdx].sets = Number(day.exercises[exIdx].sets || 3) + 1;
+      saveState();
+      const sy = window.scrollY;
+      render();
+      window.scrollTo({ top: sy, behavior: 'instant' });
+      showToast('یک ست جدید به این حرکت اضافه شد.');
+    };
+  });
+
   main.querySelectorAll('[data-toggle-set]').forEach((btn) => {
     btn.onclick = () => {
       const [exIdx, sIdx, restSec] = btn.dataset.toggleSet.split(':').map(Number);
@@ -863,7 +1192,9 @@ function renderWorkout(main) {
       entry.done = !entry.done;
       saveState();
       if (entry.done) startRestTimer(restSec || 60);
+      const sy = window.scrollY;
       render();
+      window.scrollTo({ top: sy, behavior: 'instant' });
     };
   });
 
@@ -900,8 +1231,11 @@ function renderWorkout(main) {
 
     const durationMin = Math.max(
       1,
-      Math.round((Date.now() - new Date(sMeta.startedAt || Date.now()).getTime()) / 60000)
+      Math.round((sessionWatch.elapsedSec || 60) / 60)
     );
+    stopSessionWatch();
+    sessionWatch.key = '';
+    sessionWatch.elapsedSec = 0;
 
     let recordIso;
     try {
@@ -1129,6 +1463,23 @@ function renderImport(main) {
           <textarea class="form-textarea" id="impJsonText" style="direction:ltr; text-align:left; font-family:monospace; font-size:11.5px;" placeholder='{"name":"برنامه ۱ ماهه","weeks":[...]}'></textarea>
         </div>
         <button class="btn btn-primary" id="parseJsonBtn">📥 تبدیل و فعال‌سازی برنامه ماهانه</button>
+      </div>
+
+      <div class="card" style="border-color:rgba(34,211,238,0.35);">
+        <div class="pill-badge cyan">⚡ تمام‌اتوماتیک (اختیاری)</div>
+        <h3 style="font-size:15px; margin-bottom:6px;">تولید مستقیم با Gemini API + ثبت در گیت‌هاب</h3>
+        <p class="muted" style="margin-bottom:10px;">
+          کلیدها فقط توی حافظه مرورگر خودت ذخیره می‌شن (هرگز روی گیت‌هاب آپلود نمی‌شن). اگر توکن گیت‌هاب هم بدی، مستقیم داخل <code>plan.json</code> ریپازیتوری کامیت می‌شه!
+        </p>
+        <div class="form-group">
+          <label class="form-label" for="geminiApiKeyInput">Gemini API Key</label>
+          <input class="form-input" id="geminiApiKeyInput" type="password" style="direction:ltr; text-align:left;" placeholder="AIza..." value="${esc(loadLocalCreds().geminiKey || '')}" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ghTokenInput">GitHub Token (اختیاری برای کامیت خودکار)</label>
+          <input class="form-input" id="ghTokenInput" type="password" style="direction:ltr; text-align:left;" placeholder="github_pat_..." value="${esc(loadLocalCreds().ghToken || '')}" />
+        </div>
+        <button class="btn btn-primary" id="autoGeminiBtn">🚀 تولید مستقیم برنامه با جمینای</button>
       </div>`
         : ''
     }
@@ -1203,6 +1554,17 @@ function renderImport(main) {
           <button class="btn btn-secondary" id="exportPlanBtn">📤 خروجی JSON برنامه فعلی</button>
           <button class="btn btn-secondary" id="downloadSampleBtn">📄 دانلود نمونه ۱ ماهه JSON</button>
         </div>
+      </div>
+
+      <div class="card" style="border-color:rgba(198,255,74,0.28);">
+        <div class="pill-badge cyan">امنیت اطلاعات (بکاپ کامل)</div>
+        <h3 style="font-size:15px; margin-bottom:6px;">پشتیبان‌گیری و بازیابی کل داده‌ها</h3>
+        <p class="muted" style="margin-bottom:12px;">چون اطلاعات روی حافظه مرورگر ذخیره می‌شه، هر از گاهی یک بکاپ کامل از همه‌ی برنامه‌ها، تاریخچه و رکوردها بگیر.</p>
+        <input type="file" id="restoreBackupInput" accept=".json" class="hidden" />
+        <div class="btn-row">
+          <button class="btn btn-primary" id="backupAllBtn">💾 دانلود بکاپ کامل</button>
+          <button class="btn btn-secondary" id="restoreAllBtn">♻️ بازیابی بکاپ</button>
+        </div>
       </div>`
         : ''
     }
@@ -1254,6 +1616,38 @@ function renderImport(main) {
         activateImportedPlan(res);
       } catch (err) {
         showToast('⚠️ JSON نامعتبر: ' + err.message);
+      }
+    };
+
+    document.getElementById('autoGeminiBtn').onclick = async () => {
+      const btn = document.getElementById('autoGeminiBtn');
+      const geminiKey = document.getElementById('geminiApiKeyInput').value.trim();
+      const ghToken = document.getElementById('ghTokenInput').value.trim();
+      saveLocalCreds({ geminiKey, ghToken });
+
+      btn.disabled = true;
+      btn.textContent = '⏳ در حال طراحی برنامه توسط جمینای...';
+      try {
+        const promptText = getGeminiMonthlyPrompt(promptOpts);
+        const rawJson = await generatePlanWithGeminiAPI(geminiKey, promptText);
+        document.getElementById('impJsonText').value = rawJson;
+        const res = parseJSONPlan(rawJson);
+
+        if (ghToken) {
+          btn.textContent = '⏳ در حال ذخیره plan.json در گیت‌هاب...';
+          await commitPlanToGitHub({
+            token: ghToken,
+            jsonContent: JSON.stringify(res.plan, null, 2),
+            message: `Auto-generated plan: ${res.plan.name}`
+          });
+          res.plan.sourceUrl = DEFAULT_GITHUB_PLAN_URL;
+          showToast('🚀 برنامه ساخته شد و مستقیم روی گیت‌هاب ذخیره شد!');
+        }
+        activateImportedPlan(res);
+      } catch (err) {
+        showToast('⚠️ ' + err.message);
+        btn.disabled = false;
+        btn.textContent = '🚀 تولید مستقیم برنامه با جمینای';
       }
     };
   }
@@ -1345,6 +1739,51 @@ function renderImport(main) {
       downloadBlob('monthly-sample-plan.json', getSampleMonthlyJSON());
       showToast('فایل نمونه ۱ ماهه دانلود شد.');
     };
+
+    document.getElementById('backupAllBtn').onclick = () => {
+      const payload = {
+        app: 'fit-trainer-fa',
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        state
+      };
+      downloadBlob(`roozbehtrainer-backup-${selectedJalaliKey}.json`, JSON.stringify(payload, null, 2));
+      showToast('✅ بکاپ کامل همه‌ی برنامه‌ها و تاریخچه دانلود شد!');
+    };
+
+    const restoreInput = document.getElementById('restoreBackupInput');
+    document.getElementById('restoreAllBtn').onclick = () => restoreInput.click();
+    restoreInput.onchange = () => {
+      const file = restoreInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ''));
+          const nextState = parsed && parsed.state ? parsed.state : parsed;
+          if (!nextState || !Array.isArray(nextState.plans) || !nextState.plans.length) {
+            throw new Error('فایل بکاپ معتبر نیست.');
+          }
+          if (!window.confirm('تمام اطلاعات فعلی با فایل بکاپ جایگزین شود؟')) return;
+          nextState.plans = nextState.plans.map(normalizePlanStructure);
+          state = {
+            activeWeekIndex: 0,
+            activeDayIndex: 0,
+            history: [],
+            sessionLogs: {},
+            sessionMeta: {},
+            savedUrls: [DEFAULT_GITHUB_PLAN_URL],
+            ...nextState
+          };
+          saveState();
+          showToast('♻️ بازیابی بکاپ با موفقیت انجام شد!');
+          setTab('home');
+        } catch (err) {
+          showToast('⚠️ خطا در بازیابی بکاپ: ' + err.message);
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    };
   }
 }
 
@@ -1359,21 +1798,10 @@ function renderExercises(main) {
     cardio: '🫀'
   };
 
-  const filtered = EXERCISES.filter((ex) => {
-    const matchGroup = exFilter === 'all' || ex.muscleGroup === exFilter;
-    const q = exSearch.trim().toLowerCase();
-    const matchQuery =
-      !q ||
-      ex.nameFa.toLowerCase().includes(q) ||
-      ex.nameEn.toLowerCase().includes(q) ||
-      ex.aliases.some((a) => a.toLowerCase().includes(q));
-    return matchGroup && matchQuery;
-  });
-
   main.innerHTML = `
-    <input class="form-input" id="exSearchInput" placeholder="🔍 جستجوی حرکت (فارسی یا انگلیسی)..." value="${exSearch}" />
+    <input class="form-input" id="exSearchInput" placeholder="🔍 جستجوی حرکت (فارسی یا انگلیسی)..." value="${esc(exSearch)}" />
 
-    <div class="day-chips">
+    <div class="day-chips" id="exFilterChips">
       <button class="chip ${exFilter === 'all' ? 'active' : ''}" data-ex-filter="all">همه (${toFaDigits(EXERCISES.length)})</button>
       ${Object.entries(MUSCLE_GROUPS)
         .map(
@@ -1383,51 +1811,62 @@ function renderExercises(main) {
         .join('')}
     </div>
 
-    <div style="display:flex; flex-direction:column; gap:9px;">
-      ${
-        filtered.length
-          ? filtered
-              .map(
-                (ex) => `
-          <div class="ex-card" data-open-ex="${ex.id}">
-            ${
-              ex.images && ex.images[0]
-                ? `<img class="ex-thumb" src="${ex.images[0]}" alt="${ex.nameFa}" loading="lazy" />`
-                : `<div class="ex-dot">${icons[ex.muscleGroup] || '🏋️'}</div>`
-            }
-            <div class="ex-info">
-              <h4>${ex.nameFa}</h4>
-              <p>${MUSCLE_GROUPS[ex.muscleGroup].label} • ${EQUIPMENT_LABELS[ex.equipment]} • سطح ${ex.difficulty}</p>
-            </div>
-            <span style="color:var(--accent); font-size:12px; font-weight:700;">گیف ◀</span>
-          </div>`
-              )
-              .join('')
-          : `<div class="empty-state">حرکتی با این فیلتر پیدا نشد.</div>`
-      }
-    </div>
+    <div id="exListContainer" style="display:flex; flex-direction:column; gap:9px;"></div>
   `;
 
-  const sInp = document.getElementById('exSearchInput');
-  sInp.oninput = () => {
-    exSearch = sInp.value;
-    renderExercises(main);
-    const nextInp = document.getElementById('exSearchInput');
-    if (nextInp) {
-      nextInp.focus();
-      nextInp.setSelectionRange(exSearch.length, exSearch.length);
-    }
+  const paintList = () => {
+    const container = document.getElementById('exListContainer');
+    if (!container) return;
+    const filtered = EXERCISES.filter((ex) => {
+      const matchGroup = exFilter === 'all' || ex.muscleGroup === exFilter;
+      const q = exSearch.trim().toLowerCase();
+      const matchQuery =
+        !q ||
+        ex.nameFa.toLowerCase().includes(q) ||
+        ex.nameEn.toLowerCase().includes(q) ||
+        ex.aliases.some((a) => a.toLowerCase().includes(q));
+      return matchGroup && matchQuery;
+    });
+    container.innerHTML = filtered.length
+      ? filtered
+          .map(
+            (ex) => `
+        <div class="ex-card" data-open-ex="${ex.id}">
+          ${
+            ex.images && ex.images[0]
+              ? `<img class="ex-thumb" src="${ex.images[0]}" alt="${esc(ex.nameFa)}" loading="lazy" />`
+              : `<div class="ex-dot">${icons[ex.muscleGroup] || '🏋️'}</div>`
+          }
+          <div class="ex-info">
+            <h4>${esc(ex.nameFa)}</h4>
+            <p>${MUSCLE_GROUPS[ex.muscleGroup].label} • ${EQUIPMENT_LABELS[ex.equipment]} • سطح ${ex.difficulty}</p>
+          </div>
+          <span style="color:var(--accent); font-size:12px; font-weight:700;">گیف ◀</span>
+        </div>`
+          )
+          .join('')
+      : `<div class="empty-state">حرکتی با این فیلتر پیدا نشد.</div>`;
+
+    container.querySelectorAll('[data-open-ex]').forEach((card) => {
+      card.onclick = () => openExerciseModal(card.dataset.openEx);
+    });
+  };
+
+  paintList();
+
+  document.getElementById('exSearchInput').oninput = (e) => {
+    exSearch = e.target.value;
+    paintList();
   };
 
   main.querySelectorAll('[data-ex-filter]').forEach((btn) => {
     btn.onclick = () => {
       exFilter = btn.dataset.exFilter;
-      renderExercises(main);
+      main.querySelectorAll('[data-ex-filter]').forEach((b) =>
+        b.classList.toggle('active', b.dataset.exFilter === exFilter)
+      );
+      paintList();
     };
-  });
-
-  main.querySelectorAll('[data-open-ex]').forEach((card) => {
-    card.onclick = () => openExerciseModal(card.dataset.openEx);
   });
 }
 
@@ -1579,6 +2018,100 @@ function renderSessionCard(h) {
     </div>`;
 }
 
+function renderProgressiveChartHTML() {
+  // جمع‌آوری تمام حرکاتی که حداقل یک ست وزن‌دار ثبت شده دارند
+  const seriesMap = new Map();
+  const chrono = [...state.history].sort((a, b) => new Date(a.date) - new Date(b.date));
+  chrono.forEach((h) => {
+    const label = formatJalaliFull(h.date).split(' ').slice(0, 2).join(' ');
+    (h.exercises || []).forEach((exRec) => {
+      const doneWeighted = (exRec.sets || []).filter((s) => s.done && parseFloat(s.weight) > 0);
+      if (!doneWeighted.length) return;
+      const maxW = Math.max(...doneWeighted.map((s) => parseFloat(s.weight)));
+      if (!seriesMap.has(exRec.name)) seriesMap.set(exRec.name, []);
+      seriesMap.get(exRec.name).push({ label, weight: maxW });
+    });
+  });
+
+  const exNames = Array.from(seriesMap.keys());
+  if (!exNames.length) {
+    return `
+      <div class="card">
+        <div class="section-title" style="margin-bottom:6px;">📈 نمودار پیشرفت وزن (Progressive Overload)</div>
+        <div class="muted">با ثبت وزن در جلسات تمرینی، نمودار رشد رکورد هر حرکت اینجا کشیده می‌شه.</div>
+      </div>`;
+  }
+
+  if (!selectedChartExercise || !seriesMap.has(selectedChartExercise)) {
+    selectedChartExercise = exNames[0];
+  }
+  const pts = seriesMap.get(selectedChartExercise);
+  const weights = pts.map((p) => p.weight);
+  const minW = Math.min(...weights);
+  const maxW = Math.max(...weights);
+  const span = Math.max(1, maxW - minW);
+  const W = 320;
+  const H = 135;
+  const padX = 24;
+  const padY = 18;
+  const innerW = W - padX * 2;
+  const innerH = H - padY * 2;
+
+  const coords = pts.map((p, i) => {
+    const x = pts.length === 1 ? W / 2 : padX + (i / (pts.length - 1)) * innerW;
+    const y = padY + innerH - ((p.weight - minW) / span) * innerH;
+    return { x, y, ...p };
+  });
+
+  const linePath = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
+  const areaPath =
+    coords.length > 1
+      ? `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${(H - padY).toFixed(1)} L ${coords[0].x.toFixed(1)} ${(H - padY).toFixed(1)} Z`
+      : '';
+
+  const delta = pts.length > 1 ? pts[pts.length - 1].weight - pts[0].weight : 0;
+
+  return `
+    <div class="card">
+      <div class="section-title" style="margin-bottom:8px;">
+        <span>📈 نمودار پیشرفت وزن</span>
+        <span class="pill-badge" style="margin:0;">${delta > 0 ? `+${toFaDigits(delta)} kg 🚀` : delta < 0 ? `${toFaDigits(delta)} kg` : 'ثابت'}</span>
+      </div>
+      <select class="form-select" id="chartExerciseSelect">
+        ${exNames
+          .map((n) => `<option value="${esc(n)}" ${n === selectedChartExercise ? 'selected' : ''}>${esc(n)}</option>`)
+          .join('')}
+      </select>
+      <div class="chart-box">
+        <svg class="chart-svg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="poGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#c6ff4a" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#c6ff4a" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <line x1="${padX}" y1="${padY}" x2="${W - padX}" y2="${padY}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3"/>
+          <line x1="${padX}" y1="${H - padY}" x2="${W - padX}" y2="${H - padY}" stroke="rgba(255,255,255,0.08)"/>
+          ${areaPath ? `<path d="${areaPath}" fill="url(#poGrad)"/>` : ''}
+          ${coords.length > 1 ? `<path d="${linePath}" fill="none" stroke="#c6ff4a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
+          ${coords
+            .map(
+              (c) => `
+            <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.5" fill="#c6ff4a" stroke="#0c1118" stroke-width="2"/>
+            <text x="${c.x.toFixed(1)}" y="${(c.y - 9).toFixed(1)}" fill="#e2e8f0" font-size="9.5" text-anchor="middle" font-family="Vazirmatn, sans-serif">${toFaDigits(c.weight)}</text>
+          `
+            )
+            .join('')}
+        </svg>
+        <div class="chart-legend">
+          <span>شروع: ${pts[0].label} (${toFaDigits(pts[0].weight)} kg)</span>
+          <span>بیشترین: ${toFaDigits(maxW)} kg</span>
+          <span>آخرین: ${pts[pts.length - 1].label}</span>
+        </div>
+      </div>
+    </div>`;
+}
+
 function renderHistory(main) {
   const byDate = {};
   state.history.forEach((h) => {
@@ -1596,11 +2129,14 @@ function renderHistory(main) {
   `;
 
   if (historySubTab === 'calendar') {
+    const activePlan = getActivePlan();
+    const { byDate: plannedByDate } = ensurePlanSchedule(activePlan);
     const todayJ = dateToJalali(new Date());
     const todayKey = jalaliToKey(todayJ.jy, todayJ.jm, todayJ.jd);
     const dim = jalaliMonthLength(calYear, calMonth);
     const offset = firstWeekdayOfJalaliMonth(calYear, calMonth);
     const selectedSessions = byDate[selectedJalaliKey] || [];
+    const selectedPlanned = plannedByDate[selectedJalaliKey] || null;
     const monthSessionsCount = Object.entries(byDate).filter(([k]) =>
       k.startsWith(`${calYear}-${String(calMonth).padStart(2, '0')}-`)
     ).reduce((s, [, arr]) => s + arr.length, 0);
@@ -1612,7 +2148,7 @@ function renderHistory(main) {
           <button class="icon-btn" id="calPrevBtn" style="width:34px;height:34px;" title="ماه قبل">▶</button>
           <div style="text-align:center;">
             <div class="cal-title">${JALALI_MONTHS[calMonth - 1]} ${toFaDigits(calYear)}</div>
-            <div class="muted" style="font-size:11px;">${toFaDigits(monthSessionsCount)} جلسه باشگاه در این ماه</div>
+            <div class="muted" style="font-size:11px;">${toFaDigits(monthSessionsCount)} جلسه ثبت‌شده • خط‌چین آبی = برنامه آینده</div>
           </div>
           <button class="icon-btn" id="calNextBtn" style="width:34px;height:34px;" title="ماه بعد">◀</button>
         </div>
@@ -1626,10 +2162,12 @@ function renderHistory(main) {
               const d = i + 1;
               const k = jalaliToKey(calYear, calMonth, d);
               const count = (byDate[k] || []).length;
+              const isPlanned = Boolean(plannedByDate[k]) && count === 0;
               const classes = [
                 'cal-cell',
                 k === todayKey ? 'today' : '',
                 count > 0 ? 'has-workout' : '',
+                isPlanned ? 'planned' : '',
                 k === selectedJalaliKey ? 'selected' : ''
               ]
                 .filter(Boolean)
@@ -1648,11 +2186,34 @@ function renderHistory(main) {
         <button class="btn btn-primary btn-sm" id="logOnSelectedDateBtn">➕ ثبت تمرین این روز</button>
       </div>
       ${
+        selectedPlanned
+          ? `<div class="card" style="border-color:rgba(34,211,238,0.45); display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <div>
+                <div style="font-size:12px; font-weight:700; color:var(--cyan);">📌 جلسه برنامه‌ریزی‌شده این روز</div>
+                <div style="font-size:13.5px; font-weight:700; margin-top:2px;">${esc(selectedPlanned.dayTitle)}</div>
+                <div class="muted">${esc(selectedPlanned.weekTitle)} • ${esc(selectedPlanned.focus)}</div>
+              </div>
+              <button class="btn btn-secondary btn-sm" id="openPlannedSessionBtn">▶️ شروع</button>
+            </div>`
+          : ''
+      }
+      ${
         selectedSessions.length
           ? selectedSessions.map(renderSessionCard).join('')
           : `<div class="card empty-state" style="padding:20px;">در این تاریخ هنوز تمرینی ثبت نشده.</div>`
       }
     `;
+
+    const openPlannedBtn = document.getElementById('openPlannedSessionBtn');
+    if (openPlannedBtn && selectedPlanned) {
+      openPlannedBtn.onclick = () => {
+        state.activeWeekIndex = selectedPlanned.weekIdx;
+        state.activeDayIndex = selectedPlanned.dayIdx;
+        workoutTargetDateKey = selectedJalaliKey;
+        saveState();
+        setTab('workout');
+      };
+    }
 
     document.getElementById('calPrevBtn').onclick = () => {
       calMonth--;
@@ -1741,8 +2302,8 @@ function renderHistory(main) {
                   .map(
                     (p) => `
                   <div class="pr-row">
-                    <span>${p.name}</span>
-                    <span class="pr-val">${toFaDigits(p.weight)} kg × ${p.reps}</span>
+                    <span>${esc(p.name)}</span>
+                    <span class="pr-val">${toFaDigits(p.weight)} kg × ${esc(p.reps)}</span>
                   </div>`
                   )
                   .join('')}
@@ -1750,7 +2311,17 @@ function renderHistory(main) {
             : `<div class="muted">با ثبت وزن در جلسات تمرینی، رکوردهای شخصی اینجا نمایش داده می‌شن.</div>`
         }
       </div>
+
+      ${renderProgressiveChartHTML()}
     `;
+
+    const chartSel = document.getElementById('chartExerciseSelect');
+    if (chartSel) {
+      chartSel.onchange = () => {
+        selectedChartExercise = chartSel.value;
+        renderHistory(main);
+      };
+    }
 
     main.querySelectorAll('[data-rrange]').forEach((btn) => {
       btn.onclick = () => {
@@ -1786,6 +2357,7 @@ function renderHistory(main) {
     const clearBtn = document.getElementById('clearHistoryBtn');
     if (clearBtn) {
       clearBtn.onclick = () => {
+        if (!window.confirm('تمام تاریخچه جلسات تمرین پاک شود؟ این کار قابل بازگشت نیست.')) return;
         state.history = [];
         saveState();
         renderHistory(main);
